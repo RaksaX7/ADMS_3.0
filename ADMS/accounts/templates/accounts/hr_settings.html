@@ -1,0 +1,186 @@
+{% extends 'accounts/base_hr.html' %}
+
+{% block title %}Settings | HR Admin Panel{% endblock %}
+{% block header_title %}Settings{% endblock %}
+{% block header_subtitle %}Manage your account and system preferences{% endblock %}
+
+{% block content %}
+<div class="space-y-5 pb-6">
+
+    <!-- Header info handled by base_hr block header... -->
+    
+    <!-- Tab bar (Visual only, functional tabs would need JS or individual views) -->
+    <div class="flex items-center gap-1 p-1 rounded-xl w-fit" style="background: #071424; border: 1px solid #0f2a45;">
+        
+        <button class="flex items-center gap-2 px-5 py-2.5 text-sm rounded-lg font-medium transition-all"
+                style="background: rgba(6,182,212,0.15); color: #22d3ee; border: 1px solid rgba(6,182,212,0.3);">
+            <i data-lucide="user" class="w-4 h-4"></i>
+            Profile
+        </button>
+
+        <button class="flex items-center gap-2 px-5 py-2.5 text-sm rounded-lg font-medium transition-all"
+                style="background: transparent; color: #4a7aa0; border: 1px solid transparent;">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            Notifications
+        </button>
+
+        <button class="flex items-center gap-2 px-5 py-2.5 text-sm rounded-lg font-medium transition-all"
+                style="background: transparent; color: #4a7aa0; border: 1px solid transparent;">
+            <i data-lucide="palette" class="w-4 h-4"></i>
+            Appearance
+        </button>
+
+        <button class="flex items-center gap-2 px-5 py-2.5 text-sm rounded-lg font-medium transition-all"
+                style="background: transparent; color: #4a7aa0; border: 1px solid transparent;">
+            <i data-lucide="shield" class="w-4 h-4"></i>
+            Security
+        </button>
+
+    </div>
+
+    <!-- Profile Tab Content -->
+    <div class="space-y-5">
+        
+        <!-- Personal Information Section -->
+        <div class="rounded-xl overflow-hidden" style="background: #0a1628; border: 1px solid #0f2a45;">
+            <div class="px-6 py-4" style="border-bottom: 1px solid #0f2a45;">
+                <h3 class="text-white text-sm font-semibold">Personal Information</h3>
+            </div>
+            <div class="p-6 space-y-5">
+                
+                <!-- Avatar block -->
+                <div class="flex items-center gap-4 pb-5" style="border-bottom: 1px solid #0f2a45;">
+                    <div class="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold text-cyan-400"
+                         style="background: rgba(6,182,212,0.15); border: 2px solid rgba(6,182,212,0.3);">
+                        HA
+                    </div>
+                    <div>
+                        <p class="text-white font-semibold">HR Admin</p>
+                        <p class="text-xs mt-0.5" style="color: #4a7aa0;">admin@company.com · System Administrator</p>
+                        <button class="mt-2 px-3 py-1 text-xs rounded-lg transition-all hover:bg-cyan-500/20"
+                                style="background: rgba(6,182,212,0.1); color: #22d3ee; border: 1px solid rgba(6,182,212,0.2);">
+                            Change Avatar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Fields -->
+                <div class="flex items-center justify-between gap-6">
+                    <div class="min-w-0">
+                        <label class="text-slate-200 text-sm font-medium block">Full Name</label>
+                        <p class="text-xs mt-0.5" style="color: #4a7aa0;">Your display name in the system</p>
+                    </div>
+                    <div class="shrink-0 w-72">
+                        <input type="text" value="HR Admin" 
+                               class="w-full px-3 py-2.5 text-sm rounded-lg focus:outline-none text-slate-200"
+                               style="background: #071424; border: 1px solid #0f2a45;">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-6">
+                    <div class="min-w-0">
+                        <label class="text-slate-200 text-sm font-medium block">Email Address</label>
+                        <p class="text-xs mt-0.5" style="color: #4a7aa0;">Used for notifications and login</p>
+                    </div>
+                    <div class="shrink-0 w-72">
+                        <input type="email" value="admin@company.com" 
+                               class="w-full px-3 py-2.5 text-sm rounded-lg focus:outline-none text-slate-200"
+                               style="background: #071424; border: 1px solid #0f2a45;">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-6">
+                    <div class="min-w-0">
+                        <label class="text-slate-200 text-sm font-medium block">Phone Number</label>
+                        <p class="text-xs mt-0.5" style="color: #4a7aa0;">Optional contact number</p>
+                    </div>
+                    <div class="shrink-0 w-72">
+                        <input type="tel" placeholder="+1 (555) 000-0000" 
+                               class="w-full px-3 py-2.5 text-sm rounded-lg focus:outline-none text-slate-200 placeholder-slate-500"
+                               style="background: #071424; border: 1px solid #0f2a45;">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-6">
+                    <div class="min-w-0">
+                        <label class="text-slate-200 text-sm font-medium block">Job Title</label>
+                        <p class="text-xs mt-0.5" style="color: #4a7aa0;">Your role in the organization</p>
+                    </div>
+                    <div class="shrink-0 w-72">
+                        <input type="text" value="HR Administrator" 
+                               class="w-full px-3 py-2.5 text-sm rounded-lg focus:outline-none text-slate-200"
+                               style="background: #071424; border: 1px solid #0f2a45;">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Company Information Section -->
+        <div class="rounded-xl overflow-hidden" style="background: #0a1628; border: 1px solid #0f2a45;">
+            <div class="px-6 py-4" style="border-bottom: 1px solid #0f2a45;">
+                <h3 class="text-white text-sm font-semibold">Company Information</h3>
+            </div>
+            <div class="p-6 space-y-5">
+                
+                <div class="flex items-center justify-between gap-6">
+                    <div class="min-w-0">
+                        <label class="text-slate-200 text-sm font-medium block">Company Name</label>
+                        <p class="text-xs mt-0.5" style="color: #4a7aa0;">Organization name displayed in reports</p>
+                    </div>
+                    <div class="shrink-0 w-72">
+                        <input type="text" value="Acme Corporation" 
+                               class="w-full px-3 py-2.5 text-sm rounded-lg focus:outline-none text-slate-200"
+                               style="background: #071424; border: 1px solid #0f2a45;">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-6">
+                    <div class="min-w-0">
+                        <label class="text-slate-200 text-sm font-medium block">Working Hours</label>
+                        <p class="text-xs mt-0.5" style="color: #4a7aa0;">Standard daily working hours</p>
+                    </div>
+                    <div class="shrink-0 w-72">
+                        <div class="flex items-center gap-2">
+                            <input type="time" value="09:00" 
+                                   class="flex-1 px-3 py-2.5 text-sm rounded-lg focus:outline-none text-slate-200"
+                                   style="background: #071424; border: 1px solid #0f2a45;">
+                            <span class="text-slate-500 text-sm">to</span>
+                            <input type="time" value="17:00" 
+                                   class="flex-1 px-3 py-2.5 text-sm rounded-lg focus:outline-none text-slate-200"
+                                   style="background: #071424; border: 1px solid #0f2a45;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-6">
+                    <div class="min-w-0">
+                        <label class="text-slate-200 text-sm font-medium block">Late Threshold</label>
+                        <p class="text-xs mt-0.5" style="color: #4a7aa0;">Minutes after start time considered 'late'</p>
+                    </div>
+                    <div class="shrink-0 w-72">
+                        <div class="flex items-center gap-2">
+                            <input type="number" value="15" 
+                                   class="flex-1 px-3 py-2.5 text-sm rounded-lg focus:outline-none text-slate-200"
+                                   style="background: #071424; border: 1px solid #0f2a45;">
+                            <span class="text-slate-500 text-sm w-16">minutes</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Save Button -->
+        <div class="flex justify-end">
+            <button class="flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-medium text-white hover:opacity-90 transition-all"
+                    style="background: linear-gradient(135deg, #06b6d4, #0891b2);">
+                <i data-lucide="save" class="w-4 h-4"></i>
+                Save Changes
+            </button>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

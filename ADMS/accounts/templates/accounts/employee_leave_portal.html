@@ -1,0 +1,664 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}Leave Portal - ADMS{% endblock %}
+
+{% block extra_css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary-500: #6366f1;
+    --primary-600: #4f46e5;
+    --primary-700: #4338ca;
+    --neon-blue: #00d4ff;
+    --neon-purple: #a855f7;
+    --neon-green: #22c55e;
+    --neon-orange: #f97316;
+    --bg-primary: #0f0f1a;
+    --bg-secondary: #1a1a2e;
+    --bg-card: rgba(26, 26, 46, 0.8);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.8);
+    --text-muted: rgba(255, 255, 255, 0.5);
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --transition-base: 300ms ease;
+}
+
+.mobile-dashboard {
+    font-family: var(--font-family);
+    background: var(--bg-primary);
+    min-height: 100vh;
+    color: var(--text-primary);
+    overflow-x: hidden;
+}
+
+/* Hide navbar */
+.navbar {
+    display: none !important;
+}
+
+/* Header */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--glass-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.back-btn {
+    width: 40px;
+    height: 40px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: var(--transition-base);
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+.page-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Content */
+.leave-content {
+    padding: 24px;
+    padding-bottom: 100px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Leave Balance Cards */
+.leave-balance-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.balance-card {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 20px 16px;
+    text-align: center;
+    transition: var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.balance-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+}
+
+.balance-card.annual::before {
+    background: linear-gradient(90deg, var(--neon-green), #10b981);
+}
+
+.balance-card.sick::before {
+    background: linear-gradient(90deg, var(--neon-blue), #3b82f6);
+}
+
+.balance-card.personal::before {
+    background: linear-gradient(90deg, var(--neon-orange), #f59e0b);
+}
+
+.balance-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--glass-shadow);
+}
+
+.balance-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    font-size: 1.2rem;
+}
+
+.balance-card.annual .balance-icon {
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--neon-green);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.balance-card.sick .balance-icon {
+    background: rgba(0, 212, 255, 0.15);
+    color: var(--neon-blue);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+.balance-card.personal .balance-icon {
+    background: rgba(249, 115, 22, 0.15);
+    color: var(--neon-orange);
+    border: 1px solid rgba(249, 115, 22, 0.3);
+}
+
+.balance-value {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.balance-card.annual .balance-value {
+    color: var(--neon-green);
+}
+
+.balance-card.sick .balance-value {
+    color: var(--neon-blue);
+}
+
+.balance-card.personal .balance-value {
+    color: var(--neon-orange);
+}
+
+.balance-unit {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.balance-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 8px;
+}
+
+/* Quick Request Section */
+.quick-request {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-title i {
+    color: var(--primary-500);
+}
+
+.request-types {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.request-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 16px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: var(--transition-base);
+    text-decoration: none;
+    color: var(--text-secondary);
+}
+
+.request-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--glass-shadow);
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.request-btn i {
+    font-size: 1.5rem;
+    color: var(--primary-500);
+}
+
+.request-btn span {
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+/* Info Alert */
+.info-alert {
+    background: rgba(13, 202, 240, 0.1);
+    border: 1px solid rgba(13, 202, 240, 0.2);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.info-alert i {
+    color: #0dcaf0;
+    font-size: 1.2rem;
+    margin-top: 2px;
+}
+
+.info-alert p {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.5;
+}
+
+/* Leave History */
+.leave-history {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.history-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.history-header h4 {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.history-header a {
+    font-size: 0.75rem;
+    color: var(--primary-500);
+    text-decoration: none;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    transition: var(--transition-base);
+}
+
+.history-item:not(:last-child) {
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.history-item:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.history-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.history-icon.annual {
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--neon-green);
+}
+
+.history-icon.sick {
+    background: rgba(0, 212, 255, 0.15);
+    color: var(--neon-blue);
+}
+
+.history-icon.personal {
+    background: rgba(249, 115, 22, 0.15);
+    color: var(--neon-orange);
+}
+
+.history-details {
+    flex: 1;
+}
+
+.history-details h5 {
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.history-details p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.history-status {
+    font-size: 0.65rem;
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.history-status.approved {
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--neon-green);
+}
+
+.history-status.pending {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--neon-orange);
+}
+
+.history-status.rejected {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 32px 24px;
+}
+
+.empty-state i {
+    font-size: 2.5rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.empty-state p {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+/* Bottom Nav */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--glass-border);
+    padding: 8px 0;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+    z-index: 100;
+    backdrop-filter: blur(20px);
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 16px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: var(--transition-base);
+    border-radius: var(--radius-md);
+    min-width: 64px;
+}
+
+.nav-item i {
+    font-size: 1.2rem;
+}
+
+.nav-item span {
+    font-size: 0.65rem;
+}
+
+.nav-item.active,
+.nav-item:hover {
+    color: var(--primary-500);
+}
+
+.nav-item.active {
+    background: rgba(99, 102, 241, 0.1);
+}
+
+.scan-btn {
+    background: linear-gradient(135deg, #22c55e, #16a34a) !important;
+    border-radius: 50% !important;
+    width: 56px !important;
+    height: 56px !important;
+    min-width: 56px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 3px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 6px 25px rgba(34, 197, 94, 0.4) !important;
+    transform: translateY(-12px) !important;
+    margin: 0 5px !important;
+}
+
+.scan-btn i {
+    font-size: 1.3rem !important;
+    color: white !important;
+    margin: 0 !important;
+}
+
+.scan-btn span {
+    display: none !important;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.balance-card,
+.request-btn {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+.balance-card:nth-child(1) { animation-delay: 0.1s; }
+.balance-card:nth-child(2) { animation-delay: 0.2s; }
+.balance-card:nth-child(3) { animation-delay: 0.3s; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="mobile-dashboard">
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-left">
+            <a href="{% url 'user_dashboard' %}" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <h1 class="page-title">Leave Portal</h1>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="leave-content">
+        <!-- Leave Balance Cards -->
+        <div class="leave-balance-grid">
+            <div class="balance-card annual">
+                <div class="balance-icon">
+                    <i class="fas fa-umbrella-beach"></i>
+                </div>
+                <div class="balance-value">{{ leave_balance.annual|default:"12" }}</div>
+                <div class="balance-unit">days</div>
+                <div class="balance-label">Annual Leave</div>
+            </div>
+            <div class="balance-card sick">
+                <div class="balance-icon">
+                    <i class="fas fa-medkit"></i>
+                </div>
+                <div class="balance-value">{{ leave_balance.sick|default:"10" }}</div>
+                <div class="balance-unit">days</div>
+                <div class="balance-label">Sick Leave</div>
+            </div>
+            <div class="balance-card personal">
+                <div class="balance-icon">
+                    <i class="fas fa-user-clock"></i>
+                </div>
+                <div class="balance-value">{{ leave_balance.personal|default:"5" }}</div>
+                <div class="balance-unit">days</div>
+                <div class="balance-label">Personal Leave</div>
+            </div>
+        </div>
+
+        <!-- Info Alert -->
+        <div class="info-alert">
+            <i class="fas fa-info-circle"></i>
+            <p>Leave requests must be submitted at least 3 days in advance. For emergency leave, please contact HR directly.</p>
+        </div>
+
+        <!-- Quick Request Section -->
+        <div class="quick-request">
+            <h3 class="section-title">
+                <i class="fas fa-plus-circle"></i> Request Leave
+            </h3>
+            <div class="request-types">
+                <a href="#" class="request-btn" onclick="showLeaveAlert()">
+                    <i class="fas fa-umbrella-beach"></i>
+                    <span>Annual Leave</span>
+                </a>
+                <a href="#" class="request-btn" onclick="showLeaveAlert()">
+                    <i class="fas fa-medkit"></i>
+                    <span>Sick Leave</span>
+                </a>
+                <a href="#" class="request-btn" onclick="showLeaveAlert()">
+                    <i class="fas fa-user-clock"></i>
+                    <span>Personal Leave</span>
+                </a>
+                <a href="#" class="request-btn" onclick="showLeaveAlert()">
+                    <i class="fas fa-clock"></i>
+                    <span>Half Day</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Leave History -->
+        <div class="leave-history">
+            <div class="history-header">
+                <h4><i class="fas fa-history me-2"></i>Recent Requests</h4>
+            </div>
+            <div class="history-item">
+                <div class="history-icon annual">
+                    <i class="fas fa-umbrella-beach"></i>
+                </div>
+                <div class="history-details">
+                    <h5>Annual Leave</h5>
+                    <p>Feb 25 - Feb 27, 2026 (3 days)</p>
+                </div>
+                <span class="history-status pending">Pending</span>
+            </div>
+            <div class="history-item">
+                <div class="history-icon sick">
+                    <i class="fas fa-medkit"></i>
+                </div>
+                <div class="history-details">
+                    <h5>Sick Leave</h5>
+                    <p>Feb 10, 2026 (1 day)</p>
+                </div>
+                <span class="history-status approved">Approved</span>
+            </div>
+            <div class="history-item">
+                <div class="history-icon personal">
+                    <i class="fas fa-user-clock"></i>
+                </div>
+                <div class="history-details">
+                    <h5>Personal Leave</h5>
+                    <p>Jan 15, 2026 (1 day)</p>
+                </div>
+                <span class="history-status approved">Approved</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="{% url 'user_dashboard' %}" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="{% url 'employee_attendance_history' %}" class="nav-item">
+            <i class="fas fa-history"></i>
+            <span>History</span>
+        </a>
+        <a href="#" onclick="openQRScanner()" class="nav-item scan-btn">
+            <i class="fas fa-qrcode"></i>
+            <span>Scan</span>
+        </a>
+        <a href="{% url 'employee_leave_portal' %}" class="nav-item active">
+            <i class="fas fa-umbrella-beach"></i>
+            <span>Leave</span>
+        </a>
+        <a href="{% url 'employee_profile' %}" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+</div>
+
+<script>
+function showLeaveAlert() {
+    if (typeof Swal !== 'undefined') {
+        Swal.fire({
+            icon: 'info',
+            title: 'Coming Soon',
+            text: 'Leave request form is under development. Please contact HR for leave requests.',
+            confirmButtonText: 'OK'
+        });
+    } else {
+        alert('Leave request form is under development. Please contact HR for leave requests.');
+    }
+}
+</script>
+{% endblock %}

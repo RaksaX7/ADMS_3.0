@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shift Management - HR ADMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --sidebar-width: 260px;
+            --navbar-height: 70px;
+            --bg-color: #0B1120;
+            --sidebar-bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.6);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-cyan: #06b6d4;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-purple: #8b5cf6;
+            --accent-blue: #3b82f6;
+        }
+        * { box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-primary); margin: 0; padding: 0; }
+        .layout-container { display: flex; min-height: 100vh; }
+        .sidebar { width: var(--sidebar-width); background: var(--sidebar-bg); border-right: 1px solid var(--card-border); position: fixed; top: 0; left: 0; height: 100vh; z-index: 50; overflow-y: auto; }
+        .sidebar-header { padding: 20px; border-bottom: 1px solid var(--card-border); }
+        .sidebar-brand { display: flex; align-items: center; gap: 12px; }
+        .brand-logo { width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald)); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; }
+        .brand-text { font-weight: 700; font-size: 16px; color: var(--text-primary); }
+        .brand-subtext { font-size: 11px; color: var(--text-secondary); }
+        .sidebar-section { padding: 16px 12px; }
+        .sidebar-section-title { font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--text-secondary); padding: 0 12px; margin-bottom: 8px; letter-spacing: 0.05em; }
+        .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: var(--text-secondary); text-decoration: none; margin-bottom: 4px; transition: all 0.2s ease; font-size: 14px; }
+        .nav-item:hover { background: rgba(255, 255, 255, 0.05); color: var(--text-primary); }
+        .nav-item.active { background: rgba(6, 182, 212, 0.15); color: var(--accent-cyan); border-left: 3px solid var(--accent-cyan); }
+        .nav-icon { width: 20px; text-align: center; }
+        .main-content { flex: 1; margin-left: var(--sidebar-width); background: var(--bg-color); }
+        .top-navbar { height: var(--navbar-height); background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(10px); border-bottom: 1px solid var(--card-border); display: flex; align-items: center; justify-content: space-between; padding: 0 32px; position: sticky; top: 0; z-index: 40; }
+        .navbar-left { display: flex; flex-direction: column; }
+        .navbar-title { font-size: 18px; font-weight: 600; color: var(--text-primary); }
+        .navbar-subtitle { font-size: 12px; color: var(--text-secondary); }
+        .navbar-right { display: flex; align-items: center; gap: 16px; }
+        .search-box { display: flex; align-items: center; gap: 8px; background: rgba(30, 41, 59, 0.8); border: 1px solid var(--card-border); border-radius: 8px; padding: 8px 12px; color: var(--text-secondary); font-size: 14px; width: 240px; }
+        .icon-btn { width: 36px; height: 36px; border-radius: 8px; background: rgba(30, 41, 59, 0.8); border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; color: var(--text-secondary); cursor: pointer; position: relative; transition: all 0.2s; }
+        .icon-btn:hover { background: rgba(255, 255, 255, 0.1); color: var(--text-primary); }
+        .notification-badge { position: absolute; top: -4px; right: -4px; width: 18px; height: 18px; background: var(--accent-red); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; color: white; }
+        .user-menu { display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: rgba(30, 41, 59, 0.8); border: 1px solid var(--card-border); border-radius: 8px; cursor: pointer; }
+        .user-avatar { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 12px; }
+        .user-name { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+        .content-area { padding: 24px 32px; }
+        .page-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
+        .page-header-left h1 { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+        .page-header-left p { font-size: 14px; color: var(--text-secondary); }
+        .btn-primary { display: flex; align-items: center; gap: 8px; padding: 10px 20px; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald)); border: none; border-radius: 8px; color: white; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(6, 182, 212, 0.3); }
+        .shifts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+        .shift-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 20px; transition: all 0.2s; height: 100%; display: flex; flex-direction: column; }
+        .shift-card:hover { border-color: rgba(255, 255, 255, 0.15); }
+        .shift-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+        .shift-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+        .shift-icon.green { background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald); }
+        .shift-icon.blue { background: rgba(59, 130, 246, 0.15); color: var(--accent-blue); }
+        .shift-icon.amber { background: rgba(245, 158, 11, 0.15); color: var(--accent-amber); }
+        .shift-icon.purple { background: rgba(139, 92, 246, 0.15); color: var(--accent-purple); }
+        .shift-title { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+        .shift-time { font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; }
+        .shift-employees { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; }
+        .shift-days { display: flex; gap: 4px; margin-bottom: 16px; align-items: center; flex-wrap: nowrap; justify-content: space-between; }
+        .day-pill { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; flex-shrink: 0; white-space: nowrap; min-width: 28px; text-align: center; }
+        .day-pill.active { background: rgba(16, 185, 129, 0.2); color: var(--accent-emerald); }
+        .day-pill.inactive { background: rgba(255, 255, 255, 0.05); color: var(--text-secondary); }
+        .btn-assign { width: 100%; padding: 10px; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 8px; color: var(--accent-cyan); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; margin-top: auto; }
+        .btn-assign:hover { background: rgba(6, 182, 212, 0.2); }
+        .schedule-section { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 20px; }
+        .schedule-header { margin-bottom: 20px; }
+        .schedule-header h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+        .schedule-header p { font-size: 12px; color: var(--text-secondary); }
+        .schedule-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+        .schedule-table th { text-align: center; padding: 12px 8px; font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--text-secondary); border-bottom: 1px solid var(--card-border); letter-spacing: 0.05em; }
+        .schedule-table td { padding: 12px 8px; font-size: 13px; border-bottom: 1px solid var(--card-border); text-align: center; }
+        .schedule-table th:first-child, .schedule-table td:first-child { text-align: left; width: 140px; }
+        .schedule-table th:not(:first-child):not(:last-child), .schedule-table td:not(:first-child):not(:last-child) { width: 80px; }
+        .schedule-table th:last-child, .schedule-table td:last-child { width: 60px; }
+        .schedule-table tr:hover { background: rgba(255, 255, 255, 0.02); }
+        .shift-cell { display: flex; align-items: center; gap: 8px; }
+        .shift-dot { width: 8px; height: 8px; border-radius: 50%; }
+        .shift-dot.green { background: var(--accent-emerald); }
+        .shift-dot.blue { background: var(--accent-blue); }
+        .shift-dot.amber { background: var(--accent-amber); }
+        .shift-dot.purple { background: var(--accent-purple); }
+        .count-badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .count-badge.green { background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald); }
+        .count-badge.blue { background: rgba(59, 130, 246, 0.15); color: var(--accent-blue); }
+        .count-badge.amber { background: rgba(245, 158, 11, 0.15); color: var(--accent-amber); }
+        .count-badge.purple { background: rgba(139, 92, 246, 0.15); color: var(--accent-purple); }
+        .count-badge.empty { background: transparent; color: var(--text-secondary); }
+        @media (max-width: 1024px) { .shifts-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .sidebar { transform: translateX(-100%); } .main-content { margin-left: 0; } .shifts-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="layout-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <div class="brand-logo"><i class="fas fa-users"></i></div>
+                    <div>
+                        <div class="brand-text">HR ADMS</div>
+                        <div class="brand-subtext">Admin Panel</div>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Main Menu</div>
+                <a href="{% url 'hr_dashboard' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="{% url 'hr_employees' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-users"></i></span>
+                    <span>Employees</span>
+                </a>
+                <a href="{% url 'hr_attendance' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-clock"></i></span>
+                    <span>Attendance</span>
+                </a>
+                <a href="{% url 'hr_leave_management' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-calendar-minus"></i></span>
+                    <span>Leave Requests</span>
+                </a>
+                <a href="{% url 'hr_departments' %}" class="nav-item active">
+                    <span class="nav-icon"><i class="fas fa-briefcase"></i></span>
+                    <span>Shift Management</span>
+                </a>
+                <a href="{% url 'hr_payroll' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-calendar-alt"></i></span>
+                    <span>Holiday Calendar</span>
+                </a>
+                <a href="{% url 'hr_reports' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-chart-bar"></i></span>
+                    <span>Reports</span>
+                </a>
+                <a href="{% url 'hr_performance' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-shield-alt"></i></span>
+                    <span>Audit Logs</span>
+                </a>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">System</div>
+                <a href="{% url 'hr_settings' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-cog"></i></span>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <nav class="top-navbar">
+                <div class="navbar-left">
+                    <div class="navbar-title">Shift Management</div>
+                    <div class="navbar-subtitle">Saturday, February 28, 2026 — HR Administration System</div>
+                </div>
+                <div class="navbar-right">
+                    <div class="search-box"><i class="fas fa-search"></i><span>Search...</span></div>
+                    <button class="icon-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">4</span>
+                    </button>
+                    <div class="user-menu">
+                        <div class="user-avatar">H</div>
+                        <span class="user-name">HR Admin</span>
+                        <i class="fas fa-chevron-down" style="font-size: 10px; color: var(--text-secondary);"></i>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="content-area">
+                <div class="page-header">
+                    <div class="page-header-left">
+                        <h1>Shift Management</h1>
+                        <p>Manage shift schedules and employee assignments</p>
+                    </div>
+                    <button class="btn-primary" onclick="createShift()">
+                        <i class="fas fa-plus"></i> Create Shift
+                    </button>
+                </div>
+
+                <div class="shifts-grid">
+                    <div class="shift-card" data-shift="morning">
+                        <div class="shift-header">
+                            <div class="shift-icon green"><i class="fas fa-clock"></i></div>
+                            <i class="fas fa-ellipsis-h" style="color: var(--text-secondary); cursor: pointer;"></i>
+                        </div>
+                        <div class="shift-title">Morning Shift</div>
+                        <div class="shift-time">07:00 — 15:00</div>
+                        <div class="shift-employees"><i class="fas fa-user-friends"></i> 45 employees</div>
+                        <div class="assigned-employees" style="margin-bottom: 16px;">
+                            <div class="detail-label" style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">Assigned Employees:</div>
+                            <div class="employee-chips" style="display: flex; flex-wrap: wrap; gap: 6px;">
+                                <!-- Employee chips will be added here dynamically -->
+                            </div>
+                        </div>
+                        <div class="shift-days">
+                            <span class="day-pill active">Mon</span>
+                            <span class="day-pill active">Tue</span>
+                            <span class="day-pill active">Wed</span>
+                            <span class="day-pill active">Thu</span>
+                            <span class="day-pill active">Fri</span>
+                            <span class="day-pill inactive">Sat</span>
+                            <span class="day-pill inactive">Sun</span>
+                        </div>
+                        <button class="btn-assign" onclick="assignEmployees('morning')">Assign Employees</button>
+                    </div>
+
+                    <div class="shift-card" data-shift="day">
+                        <div class="shift-header">
+                            <div class="shift-icon blue"><i class="fas fa-clock"></i></div>
+                            <i class="fas fa-ellipsis-h" style="color: var(--text-secondary); cursor: pointer;"></i>
+                        </div>
+                        <div class="shift-title">Day Shift</div>
+                        <div class="shift-time">09:00 — 17:00</div>
+                        <div class="shift-employees"><i class="fas fa-user-friends"></i> 120 employees</div>
+                        <div class="assigned-employees" style="margin-bottom: 16px;">
+                            <div class="detail-label" style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">Assigned Employees:</div>
+                            <div class="employee-chips" style="display: flex; flex-wrap: wrap; gap: 6px;">
+                                <!-- Employee chips will be added here dynamically -->
+                            </div>
+                        </div>
+                        <div class="shift-days">
+                            <span class="day-pill active">Mon</span>
+                            <span class="day-pill active">Tue</span>
+                            <span class="day-pill active">Wed</span>
+                            <span class="day-pill active">Thu</span>
+                            <span class="day-pill active">Fri</span>
+                            <span class="day-pill inactive">Sat</span>
+                            <span class="day-pill inactive">Sun</span>
+                        </div>
+                        <button class="btn-assign" onclick="assignEmployees('day')">Assign Employees</button>
+                    </div>
+
+                    <div class="shift-card" data-shift="evening">
+                        <div class="shift-header">
+                            <div class="shift-icon amber"><i class="fas fa-clock"></i></div>
+                            <i class="fas fa-ellipsis-h" style="color: var(--text-secondary); cursor: pointer;"></i>
+                        </div>
+                        <div class="shift-title">Evening Shift</div>
+                        <div class="shift-time">14:00 — 22:00</div>
+                        <div class="shift-employees"><i class="fas fa-user-friends"></i> 52 employees</div>
+                        <div class="assigned-employees" style="margin-bottom: 16px;">
+                            <div class="detail-label" style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">Assigned Employees:</div>
+                            <div class="employee-chips" style="display: flex; flex-wrap: wrap; gap: 6px;">
+                                <!-- Employee chips will be added here dynamically -->
+                            </div>
+                        </div>
+                        <div class="shift-days">
+                            <span class="day-pill active">Mon</span>
+                            <span class="day-pill active">Tue</span>
+                            <span class="day-pill active">Wed</span>
+                            <span class="day-pill active">Thu</span>
+                            <span class="day-pill active">Fri</span>
+                            <span class="day-pill inactive">Sat</span>
+                            <span class="day-pill inactive">Sun</span>
+                        </div>
+                        <button class="btn-assign" onclick="assignEmployees('evening')">Assign Employees</button>
+                    </div>
+
+                    <div class="shift-card" data-shift="night">
+                        <div class="shift-header">
+                            <div class="shift-icon purple"><i class="fas fa-clock"></i></div>
+                            <i class="fas fa-ellipsis-h" style="color: var(--text-secondary); cursor: pointer;"></i>
+                        </div>
+                        <div class="shift-title">Night Shift</div>
+                        <div class="shift-time">22:00 — 06:00</div>
+                        <div class="shift-employees"><i class="fas fa-user-friends"></i> 30 employees</div>
+                        <div class="assigned-employees" style="margin-bottom: 16px;">
+                            <div class="detail-label" style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">Assigned Employees:</div>
+                            <div class="employee-chips" style="display: flex; flex-wrap: wrap; gap: 6px;">
+                                <!-- Employee chips will be added here dynamically -->
+                            </div>
+                        </div>
+                        <div class="shift-days">
+                            <span class="day-pill active">Mon</span>
+                            <span class="day-pill active">Tue</span>
+                            <span class="day-pill active">Wed</span>
+                            <span class="day-pill active">Thu</span>
+                            <span class="day-pill active">Fri</span>
+                            <span class="day-pill active">Sat</span>
+                            <span class="day-pill active">Sun</span>
+                        </div>
+                        <button class="btn-assign" onclick="assignEmployees('night')">Assign Employees</button>
+                    </div>
+                </div>
+
+                <div class="schedule-section">
+                    <div class="schedule-header">
+                        <h3>Weekly Schedule Overview</h3>
+                        <p>Employee count per shift per day — Feb 23-Mar 1, 2026</p>
+                    </div>
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Shift</th>
+                                <th>Mon</th>
+                                <th>Tue</th>
+                                <th>Wed</th>
+                                <th>Thu</th>
+                                <th>Fri</th>
+                                <th>Sat</th>
+                                <th>Sun</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="shift-cell">
+                                        <div class="shift-dot green"></div>
+                                        <span>Morning Shift</span>
+                                    </div>
+                                </td>
+                                <td><span class="count-badge green">12</span></td>
+                                <td><span class="count-badge green">11</span></td>
+                                <td><span class="count-badge green">12</span></td>
+                                <td><span class="count-badge green">12</span></td>
+                                <td><span class="count-badge green">11</span></td>
+                                <td><span class="count-badge empty">—</span></td>
+                                <td><span class="count-badge empty">—</span></td>
+                                <td><span class="count-badge green">58</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="shift-cell">
+                                        <div class="shift-dot blue"></div>
+                                        <span>Day Shift</span>
+                                    </div>
+                                </td>
+                                <td><span class="count-badge blue">30</span></td>
+                                <td><span class="count-badge blue">28</span></td>
+                                <td><span class="count-badge blue">30</span></td>
+                                <td><span class="count-badge blue">29</span></td>
+                                <td><span class="count-badge blue">30</span></td>
+                                <td><span class="count-badge empty">—</span></td>
+                                <td><span class="count-badge empty">—</span></td>
+                                <td><span class="count-badge blue">147</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="shift-cell">
+                                        <div class="shift-dot amber"></div>
+                                        <span>Evening Shift</span>
+                                    </div>
+                                </td>
+                                <td><span class="count-badge amber">15</span></td>
+                                <td><span class="count-badge amber">14</span></td>
+                                <td><span class="count-badge amber">15</span></td>
+                                <td><span class="count-badge amber">14</span></td>
+                                <td><span class="count-badge amber">14</span></td>
+                                <td><span class="count-badge empty">—</span></td>
+                                <td><span class="count-badge empty">—</span></td>
+                                <td><span class="count-badge amber">72</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="shift-cell">
+                                        <div class="shift-dot purple"></div>
+                                        <span>Night Shift</span>
+                                    </div>
+                                </td>
+                                <td><span class="count-badge purple">8</span></td>
+                                <td><span class="count-badge purple">8</span></td>
+                                <td><span class="count-badge purple">8</span></td>
+                                <td><span class="count-badge purple">8</span></td>
+                                <td><span class="count-badge purple">8</span></td>
+                                <td><span class="count-badge purple">8</span></td>
+                                <td><span class="count-badge purple">8</span></td>
+                                <td><span class="count-badge purple">56</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Employee Assignment Modal -->
+    <div class="modal-overlay" id="assignEmployeeModal" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000;">
+        <div class="modal-container" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; width: 90%; max-width: 600px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);">
+            <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--card-border);">
+                <h3 class="modal-title" style="font-size: 18px; font-weight: 600; color: var(--text-primary);">Assign Employees to <span id="modalShiftName">Shift</span></h3>
+                <button class="modal-close" onclick="hideAssignModal()" style="width: 32px; height: 32px; border-radius: 8px; border: none; background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" style="padding: 24px;">
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label class="form-label" style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: var(--text-primary);">Search Employees</label>
+                    <input type="text" id="employeeSearch" class="form-input" placeholder="Type employee name..." oninput="filterEmployees(this.value)" style="width: 100%; padding: 12px 16px; border: 1px solid var(--card-border); border-radius: 8px; background: rgba(30, 41, 59, 0.8); color: var(--text-primary); font-size: 14px;">
+                </div>
+                
+                <div class="employee-list" style="max-height: 300px; overflow-y: auto; border: 1px solid var(--card-border); border-radius: 8px; padding: 12px;">
+                    <div class="employee-item" data-employee="Emma Thompson" style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 8px; margin-bottom: 8px; background: rgba(30, 41, 59, 0.5); cursor: pointer; transition: all 0.2s;">
+                        <input type="checkbox" id="emp1" style="width: 18px; height: 18px;">
+                        <div class="employee-avatar" style="width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 12px;">ET</div>
+                        <div class="employee-info">
+                            <div class="employee-name" style="font-weight: 500; color: var(--text-primary);">Emma Thompson</div>
+                            <div class="employee-dept" style="font-size: 12px; color: var(--text-secondary);">Engineering</div>
+                        </div>
+                    </div>
+                    
+                    <div class="employee-item" data-employee="James Wilson" style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 8px; margin-bottom: 8px; background: rgba(30, 41, 59, 0.5); cursor: pointer; transition: all 0.2s;">
+                        <input type="checkbox" id="emp2" style="width: 18px; height: 18px;">
+                        <div class="employee-avatar" style="width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 12px;">JW</div>
+                        <div class="employee-info">
+                            <div class="employee-name" style="font-weight: 500; color: var(--text-primary);">James Wilson</div>
+                            <div class="employee-dept" style="font-size: 12px; color: var(--text-secondary);">Marketing</div>
+                        </div>
+                    </div>
+                    
+                    <div class="employee-item" data-employee="Sarah Chen" style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 8px; margin-bottom: 8px; background: rgba(30, 41, 59, 0.5); cursor: pointer; transition: all 0.2s;">
+                        <input type="checkbox" id="emp3" style="width: 18px; height: 18px;">
+                        <div class="employee-avatar" style="width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, var(--accent-emerald), var(--accent-green)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 12px;">SC</div>
+                        <div class="employee-info">
+                            <div class="employee-name" style="font-weight: 500; color: var(--text-primary);">Sarah Chen</div>
+                            <div class="employee-dept" style="font-size: 12px; color: var(--text-secondary);">HR</div>
+                        </div>
+                    </div>
+                    
+                    <div class="employee-item" data-employee="Michael Brown" style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 8px; margin-bottom: 8px; background: rgba(30, 41, 59, 0.5); cursor: pointer; transition: all 0.2s;">
+                        <input type="checkbox" id="emp4" style="width: 18px; height: 18px;">
+                        <div class="employee-avatar" style="width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, var(--accent-amber), var(--accent-orange)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 12px;">MB</div>
+                        <div class="employee-info">
+                            <div class="employee-name" style="font-weight: 500; color: var(--text-primary);">Michael Brown</div>
+                            <div class="employee-dept" style="font-size: 12px; color: var(--text-secondary);">Finance</div>
+                        </div>
+                    </div>
+                    
+                    <div class="employee-item" data-employee="Jessica Davis" style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 8px; margin-bottom: 8px; background: rgba(30, 41, 59, 0.5); cursor: pointer; transition: all 0.2s;">
+                        <input type="checkbox" id="emp5" style="width: 18px; height: 18px;">
+                        <div class="employee-avatar" style="width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 12px;">JD</div>
+                        <div class="employee-info">
+                            <div class="employee-name" style="font-weight: 500; color: var(--text-primary);">Jessica Davis</div>
+                            <div class="employee-dept" style="font-size: 12px; color: var(--text-secondary);">Operations</div>
+                        </div>
+                    </div>
+                    
+                    <div class="employee-item" data-employee="Robert Johnson" style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 8px; margin-bottom: 8px; background: rgba(30, 41, 59, 0.5); cursor: pointer; transition: all 0.2s;">
+                        <input type="checkbox" id="emp6" style="width: 18px; height: 18px;">
+                        <div class="employee-avatar" style="width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, var(--accent-red), var(--accent-pink)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 12px;">RJ</div>
+                        <div class="employee-info">
+                            <div class="employee-name" style="font-weight: 500; color: var(--text-primary);">Robert Johnson</div>
+                            <div class="employee-dept" style="font-size: 12px; color: var(--text-secondary);">IT</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 12px; padding: 20px 24px; border-top: 1px solid var(--card-border); background: rgba(30, 41, 59, 0.5);">
+                <button type="button" class="btn btn-secondary" onclick="hideAssignModal()" style="padding: 10px 20px; background: transparent; border: 1px solid var(--card-border); border-radius: 8px; color: var(--text-secondary); font-size: 14px; font-weight: 500; cursor: pointer;">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="confirmAssignment()" style="padding: 10px 20px; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald)); border: none; border-radius: 8px; color: white; font-size: 14px; font-weight: 500; cursor: pointer;">Assign Selected</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global storage for each shift's assigned employees - ISOLATED PER SHIFT
+        const shiftEmployees = {
+            'morning': [],
+            'day': [],
+            'evening': [],
+            'night': []
+        };
+        
+        // Assign employees to shift
+        function assignEmployees(shiftType) {
+            console.log(`Assigning employees to ${shiftType} shift`);
+            showToast(`Opening employee assignment for ${shiftType} shift...`, 'info');
+            document.getElementById('assignEmployeeModal').style.display = 'flex';
+            document.getElementById('modalShiftName').textContent = shiftType;
+        }
+        
+        function hideAssignModal() {
+            document.getElementById('assignEmployeeModal').style.display = 'none';
+        }
+        
+        function filterEmployees(query) {
+            const employeeList = document.querySelector('.employee-list');
+            const employeeItems = employeeList.children;
+            
+            for (let i = 0; i < employeeItems.length; i++) {
+                const employeeItem = employeeItems[i];
+                const employeeName = employeeItem.querySelector('.employee-name').textContent.toLowerCase();
+                
+                if (query.length === 0 || employeeName.includes(query.toLowerCase())) {
+                    employeeItem.style.display = 'flex';
+                } else {
+                    employeeItem.style.display = 'none';
+                }
+            }
+        }
+        
+        function confirmAssignment() {
+            const employeeList = document.querySelector('.employee-list');
+            const employeeItems = employeeList.children;
+            const selectedEmployees = [];
+            
+            for (let i = 0; i < employeeItems.length; i++) {
+                const employeeItem = employeeItems[i];
+                const checkbox = employeeItem.querySelector('input[type="checkbox"]');
+                
+                if (checkbox.checked) {
+                    const employeeName = employeeItem.querySelector('.employee-name').textContent;
+                    selectedEmployees.push(employeeName);
+                }
+            }
+            
+            if (selectedEmployees.length > 0) {
+                console.log(`Assigning ${selectedEmployees.length} employees to shift...`);
+                showToast(`Assigning ${selectedEmployees.length} employees to shift...`, 'info');
+                
+                // Get the current shift type
+                const shiftName = document.getElementById('modalShiftName').textContent;
+                
+                // Update the shift card with new employee count
+                updateShiftCard(shiftName, selectedEmployees);
+                
+                // Show success message and close modal
+                setTimeout(() => {
+                    showToast(`${selectedEmployees.length} employees assigned successfully!`, 'success');
+                    hideAssignModal();
+                }, 1000);
+            } else {
+                showToast('Please select at least one employee to assign.', 'error');
+            }
+        }
+        
+        function updateShiftCard(shiftName, employees) {
+            console.log('=== FIXED updateShiftCard called ===');
+            console.log('shiftName:', shiftName);
+            console.log('employees:', employees);
+            console.log('Current shiftEmployees:', shiftEmployees);
+            
+            // Validate shift name
+            const validShifts = ['morning', 'day', 'evening', 'night'];
+            if (!validShifts.includes(shiftName)) {
+                console.error('Invalid shift name:', shiftName);
+                showToast('Error: Invalid shift name', 'error');
+                return;
+            }
+            
+            // Find the specific shift card using data attributes for precise targeting
+            const targetCard = document.querySelector(`.shift-card[data-shift="${shiftName}"]`);
+            
+            if (!targetCard) {
+                console.error('Target card not found for shift:', shiftName);
+                showToast('Error: Could not find shift card', 'error');
+                return;
+            }
+            
+            console.log('Found target card:', targetCard.querySelector('.shift-title').textContent);
+            
+            // Update the isolated storage for this specific shift
+            if (!shiftEmployees[shiftName]) {
+                shiftEmployees[shiftName] = [];
+            }
+            
+            // Add new employees to the existing list for this shift
+            const newEmployees = employees.filter(emp => !shiftEmployees[shiftName].includes(emp));
+            shiftEmployees[shiftName] = [...shiftEmployees[shiftName], ...newEmployees];
+            
+            console.log(`Updated ${shiftName} shift employees:`, shiftEmployees[shiftName]);
+            
+            // Update employee count
+            const countElement = targetCard.querySelector('.shift-employees');
+            if (countElement) {
+                const currentCount = shiftEmployees[shiftName].length;
+                console.log(`Count: ${currentCount} employees`);
+                countElement.innerHTML = `<i class="fas fa-user-friends"></i> ${currentCount} employees`;
+            }
+            
+            // Clear and add chips with proper isolation
+            const chipsContainer = targetCard.querySelector('.employee-chips');
+            if (chipsContainer) {
+                chipsContainer.innerHTML = '';
+                
+                shiftEmployees[shiftName].forEach(employee => {
+                    const chip = document.createElement('div');
+                    chip.style.cssText = `
+                        display: inline-flex;
+                        align-items: center;
+                        padding: 8px 12px;
+                        background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald));
+                        color: white;
+                        border-radius: 20px;
+                        font-size: 12px;
+                        font-weight: 500;
+                        box-shadow: 0 2px 8px rgba(6, 182, 212, 0.3);
+                        transition: all 0.2s ease;
+                        margin: 2px;
+                        animation: fadeIn 0.3s ease;
+                    `;
+                    
+                    const initials = employee.split(' ').map(n => n[0]).join('').toUpperCase();
+                    chip.innerHTML = `
+                        <div style="
+                            width: 20px;
+                            height: 20px;
+                            border-radius: 50%;
+                            background: rgba(255, 255, 255, 0.2);
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            color: white;
+                            font-size: 10px;
+                            font-weight: 600;
+                            margin-right: 6px;
+                        ">${initials}</div>
+                        <span>${employee}</span>
+                        <button class="remove-employee" onclick="removeEmployee('${shiftName}', '${employee.replace(/'/g, "\\'")}', event)" style="
+                            background: rgba(255, 255, 255, 0.2);
+                            border: none;
+                            color: white;
+                            border-radius: 50%;
+                            width: 16px;
+                            height: 16px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-size: 10px;
+                            margin-left: 6px;
+                            cursor: pointer;
+                            transition: all 0.2s;
+                        " title="Remove employee">×</button>
+                    `;
+                    
+                    chipsContainer.appendChild(chip);
+                });
+            }
+            
+            // Add visual feedback
+            targetCard.style.animation = 'pulse 0.5s ease';
+            setTimeout(() => {
+                targetCard.style.animation = '';
+            }, 500);
+            
+            // Update schedule table
+            updateScheduleTable(shiftName, shiftEmployees[shiftName].length);
+            
+            console.log('=== FIXED updateShiftCard completed ===');
+        }
+        
+        function removeEmployee(shiftName, employeeName, event) {
+            event.stopPropagation();
+            console.log(`Removing ${employeeName} from ${shiftName} shift`);
+            
+            // Remove from isolated storage
+            if (shiftEmployees[shiftName]) {
+                shiftEmployees[shiftName] = shiftEmployees[shiftName].filter(emp => emp !== employeeName);
+                
+                // Update the UI
+                updateShiftCard(shiftName, []);
+                showToast(`${employeeName} removed from ${shiftName} shift`, 'info');
+            }
+        }
+        
+        function updateScheduleTable(shiftName, count) {
+            // Update the schedule table with new counts
+            const table = document.querySelector('.schedule-table tbody');
+            const rows = table.querySelectorAll('tr');
+            
+            rows.forEach(row => {
+                const shiftCell = row.querySelector('.shift-cell span');
+                if (!shiftCell) return;
+                
+                const shiftTitle = shiftCell.textContent.trim();
+                let targetRow = null;
+                
+                if (shiftName === 'morning' && shiftTitle === 'Morning Shift') {
+                    targetRow = row;
+                } else if (shiftName === 'day' && shiftTitle === 'Day Shift') {
+                    targetRow = row;
+                } else if (shiftName === 'evening' && shiftTitle === 'Evening Shift') {
+                    targetRow = row;
+                } else if (shiftName === 'night' && shiftTitle === 'Night Shift') {
+                    targetRow = row;
+                }
+                
+                if (targetRow) {
+                    const countCells = targetRow.querySelectorAll('.count-badge');
+                    // Update all day cells except the last one (Total)
+                    for (let i = 0; i < countCells.length - 1; i++) {
+                        const cell = countCells[i];
+                        if (cell.textContent !== '—') {
+                            cell.textContent = count;
+                        }
+                    }
+                    
+                    // Update total
+                    const totalCell = countCells[countCells.length - 1];
+                    totalCell.textContent = count * 5; // Assuming 5 working days
+                    break;
+                }
+            });
+        }
+        
+        function createShift() {
+            console.log('Creating new shift...');
+            showToast('Opening shift creation form...', 'info');
+            
+            // Here you would typically open a modal to create new shift
+            setTimeout(() => {
+                showToast('Shift created successfully!', 'success');
+            }, 1000);
+        }
+        
+        // Edit shift
+        function editShift(shiftType) {
+            console.log(`Editing ${shiftType} shift...`);
+            showToast(`Opening ${shiftType} shift editor...`, 'info');
+        }
+        
+        // View shift details
+        function viewShiftDetails(shiftType) {
+            console.log(`Viewing ${shiftType} shift details...`);
+            showToast(`Loading ${shiftType} shift details...`, 'info');
+        }
+        
+        // Search functionality
+        function searchShifts(query) {
+            const allShifts = document.querySelectorAll('.shift-card');
+            let visibleCount = 0;
+            
+            allShifts.forEach(shift => {
+                const shiftTitle = shift.querySelector('.shift-title').textContent.toLowerCase();
+                const employees = shift.querySelector('.shift-employees').textContent.toLowerCase();
+                
+                if (query.length === 0 || shiftTitle.includes(query.toLowerCase()) || employees.includes(query.toLowerCase())) {
+                    shift.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    shift.style.display = 'none';
+                }
+            });
+            
+            // Show "no results" message if needed
+            const existingNoResults = document.getElementById('noShiftResults');
+            if (existingNoResults) {
+                existingNoResults.remove();
+            }
+            
+            if (visibleCount === 0 && query.length > 0) {
+                const noResultsDiv = document.createElement('div');
+                noResultsDiv.id = 'noShiftResults';
+                noResultsDiv.style.cssText = `
+                    text-align: center;
+                    padding: 60px 20px;
+                    color: var(--text-secondary);
+                    grid-column: 1 / -1;
+                `;
+                noResultsDiv.innerHTML = `
+                    <div style="font-size: 48px; margin-bottom: 16px; opacity: 0.5;">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--text-primary);">No Shifts Found</h3>
+                    <p style="font-size: 14px; margin-bottom: 24px;">No shifts found matching "${query}"</p>
+                    <button class="btn-primary" onclick="clearSearch()">Clear Search</button>
+                `;
+                
+                const shiftsGrid = document.querySelector('.shifts-grid');
+                shiftsGrid.appendChild(noResultsDiv);
+            }
+        }
+        
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            searchShifts('');
+        }
+        
+        // Toast notification system
+        function showToast(message, type = 'info') {
+            // Remove existing toast
+            const existingToast = document.querySelector('.toast');
+            if (existingToast) {
+                existingToast.remove();
+            }
+            
+            // Create toast container if it doesn't exist
+            let toastContainer = document.getElementById('toastContainer');
+            if (!toastContainer) {
+                toastContainer = document.createElement('div');
+                toastContainer.id = 'toastContainer';
+                toastContainer.style.cssText = `
+                    position: fixed;
+                    bottom: 24px;
+                    right: 24px;
+                    z-index: 300;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 12px;
+                `;
+                document.body.appendChild(toastContainer);
+            }
+            
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 16px 20px;
+                background: rgba(30, 41, 59, 0.95);
+                border: 1px solid var(--card-border);
+                border-radius: 12px;
+                box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+                max-width: 400px;
+                animation: slideIn 0.3s ease;
+            `;
+            
+            if (type === 'success') {
+                toast.style.borderLeft = '3px solid var(--accent-emerald)';
+            } else if (type === 'error') {
+                toast.style.borderLeft = '3px solid var(--accent-red)';
+            } else {
+                toast.style.borderLeft = '3px solid var(--accent-cyan)';
+            }
+            
+            const icon = type === 'success' ? 'check-circle' : 
+                        type === 'error' ? 'exclamation-circle' : 'info-circle';
+            
+            const iconColor = type === 'success' ? 'var(--accent-emerald)' : 
+                            type === 'error' ? 'var(--accent-red)' : 'var(--accent-cyan)';
+            
+            toast.innerHTML = `
+                <div style="
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 14px;
+                    background: ${type === 'success' ? 'rgba(16, 185, 129, 0.15)' : type === 'error' ? 'rgba(239, 68, 68, 0.15)' : 'rgba(6, 182, 212, 0.15)'};
+                    color: ${iconColor};
+                "><i class="fas fa-${icon}"></i></div>
+                <span style="color: var(--text-primary);">${message}</span>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideIn 0.3s ease reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+        
+        // Add slideIn animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: scale(0.9);
+                }
+                to {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.02); }
+                100% { transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Initialize search functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add search input if it doesn't exist
+            const searchBox = document.querySelector('.search-box');
+            if (searchBox && !searchBox.querySelector('input')) {
+                searchBox.innerHTML = `
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search shifts or employees..." oninput="searchShifts(this.value)">
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

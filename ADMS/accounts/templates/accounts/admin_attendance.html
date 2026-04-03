@@ -1,0 +1,42 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Attendance QR Session - ADMS{% endblock %}
+
+{% block content %}
+<div class="container-fluid text-center">
+    <h1 class="mb-4">Attendance QR Code</h1>
+    <p class="text-secondary mb-4">Scan this QR code to mark attendance.</p>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="glass-card p-4">
+                <div id="qr-code-container" class="mb-3">
+                    <img src="data:image/png;base64,{{ qr_code_image }}" alt="QR Code" class="img-fluid">
+                </div>
+                <button id="regenerate-qr" class="btn btn-primary">Regenerate QR Code</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('regenerate-qr').addEventListener('click', function() {
+    fetch('{% url "admin_attendance" %}', {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': '{{ csrf_token }}',
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({'regenerate': true})
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.qr_code_image) {
+            document.querySelector('#qr-code-container img').src = 'data:image/png;base64,' + data.qr_code_image;
+        }
+    });
+});
+</script>
+{% endblock %}

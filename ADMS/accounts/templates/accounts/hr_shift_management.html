@@ -1,0 +1,295 @@
+{% extends 'accounts/base_hr.html' %}
+
+{% block title %}Shift Management | HR Admin Panel{% endblock %}
+{% block header_title %}Shift Management{% endblock %}
+{% block header_subtitle %}Manage shift schedules and employee assignments{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+    <!-- Header / Actions -->
+    <div class="flex items-center justify-between">
+        <div>
+            <!-- Handled by base_hr.html -->
+        </div>
+        <button class="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-white hover:opacity-90 transition-all"
+                style="background: linear-gradient(135deg, #06b6d4, #0891b2);">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            Create Shift
+        </button>
+    </div>
+
+    <!-- Shift Cards (Static Data Match) -->
+    <div class="grid grid-cols-4 gap-4">
+        
+        <!-- Morning Shift -->
+        <div class="rounded-xl p-5 transition-all cursor-pointer" style="background: #0a1628; border: 1px solid #0f2a45;">
+            <div class="flex items-center justify-between mb-3">
+                <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: rgba(34,211,238,0.2);">
+                    <i data-lucide="clock" class="w-5 h-5" style="color: #22d3ee;"></i>
+                </div>
+                <button class="p-1.5 rounded-lg text-slate-500 hover:text-slate-200 transition-colors">
+                    <i data-lucide="edit" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+            <h3 class="text-white font-semibold text-sm">Morning Shift</h3>
+            <p class="text-xs mt-0.5 font-mono" style="color: #22d3ee;">09:00 — 17:00</p>
+            <div class="mt-3 flex items-center gap-1.5">
+                <i data-lucide="users" class="w-3.5 h-3.5" style="color: #4a7aa0;"></i>
+                <span class="text-xs text-slate-400">45 employees</span>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-1">
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: rgba(34,211,238,0.2); color: #22d3ee;">Mon</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: rgba(34,211,238,0.2); color: #22d3ee;">Tue</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: rgba(34,211,238,0.2); color: #22d3ee;">Wed</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: rgba(34,211,238,0.2); color: #22d3ee;">Thu</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: rgba(34,211,238,0.2); color: #22d3ee;">Fri</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: #071424; color: #2a5070;">Sat</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: #071424; color: #2a5070;">Sun</span>
+            </div>
+            <button class="mt-4 w-full py-2 rounded-lg text-xs font-medium transition-all"
+                    style="background: rgba(34,211,238,0.15); color: #22d3ee; border: 1px solid rgba(34,211,238,0.3);">
+                Assign Employees
+            </button>
+        </div>
+
+        <!-- Evening Shift -->
+        <div class="rounded-xl p-5 transition-all cursor-pointer" style="background: #0a1628; border: 1px solid #0f2a45;">
+            <div class="flex items-center justify-between mb-3">
+                <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: rgba(245,158,11,0.2);">
+                    <i data-lucide="clock" class="w-5 h-5" style="color: #f59e0b;"></i>
+                </div>
+                <button class="p-1.5 rounded-lg text-slate-500 hover:text-slate-200 transition-colors">
+                    <i data-lucide="edit" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+            <h3 class="text-white font-semibold text-sm">Evening Shift</h3>
+            <p class="text-xs mt-0.5 font-mono" style="color: #f59e0b;">16:00 — 00:00</p>
+            <div class="mt-3 flex items-center gap-1.5">
+                <i data-lucide="users" class="w-3.5 h-3.5" style="color: #4a7aa0;"></i>
+                <span class="text-xs text-slate-400">30 employees</span>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-1">
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: rgba(245,158,11,0.2); color: #f59e0b;">Mon</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: rgba(245,158,11,0.2); color: #f59e0b;">Tue</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: rgba(245,158,11,0.2); color: #f59e0b;">Wed</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: rgba(245,158,11,0.2); color: #f59e0b;">Thu</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: rgba(245,158,11,0.2); color: #f59e0b;">Fri</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: #071424; color: #2a5070;">Sat</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: #071424; color: #2a5070;">Sun</span>
+            </div>
+            <button class="mt-4 w-full py-2 rounded-lg text-xs font-medium transition-all"
+                    style="background: rgba(245,158,11,0.15); color: #f59e0b; border: 1px solid rgba(245,158,11,0.3);">
+                Assign Employees
+            </button>
+        </div>
+
+        <!-- Night Shift -->
+        <div class="rounded-xl p-5 transition-all cursor-pointer" style="background: #0a1628; border: 1px solid #0f2a45;">
+            <div class="flex items-center justify-between mb-3">
+                <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: rgba(139,92,246,0.2);">
+                    <i data-lucide="clock" class="w-5 h-5" style="color: #8b5cf6;"></i>
+                </div>
+                <button class="p-1.5 rounded-lg text-slate-500 hover:text-slate-200 transition-colors">
+                    <i data-lucide="edit" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+            <h3 class="text-white font-semibold text-sm">Night Shift</h3>
+            <p class="text-xs mt-0.5 font-mono" style="color: #8b5cf6;">00:00 — 08:00</p>
+            <div class="mt-3 flex items-center gap-1.5">
+                <i data-lucide="users" class="w-3.5 h-3.5" style="color: #4a7aa0;"></i>
+                <span class="text-xs text-slate-400">15 employees</span>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-1">
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: rgba(139,92,246,0.2); color: #8b5cf6;">Mon</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: rgba(139,92,246,0.2); color: #8b5cf6;">Tue</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: rgba(139,92,246,0.2); color: #8b5cf6;">Wed</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: rgba(139,92,246,0.2); color: #8b5cf6;">Thu</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: rgba(139,92,246,0.2); color: #8b5cf6;">Fri</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: #071424; color: #2a5070;">Sat</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: #071424; color: #2a5070;">Sun</span>
+            </div>
+            <button class="mt-4 w-full py-2 rounded-lg text-xs font-medium transition-all"
+                    style="background: rgba(139,92,246,0.15); color: #8b5cf6; border: 1px solid rgba(139,92,246,0.3);">
+                Assign Employees
+            </button>
+        </div>
+
+        <!-- Weekend Shift -->
+        <div class="rounded-xl p-5 transition-all cursor-pointer" style="background: #0a1628; border: 1px solid #0f2a45;">
+            <div class="flex items-center justify-between mb-3">
+                <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: rgba(239,68,68,0.2);">
+                    <i data-lucide="clock" class="w-5 h-5" style="color: #ef4444;"></i>
+                </div>
+                <button class="p-1.5 rounded-lg text-slate-500 hover:text-slate-200 transition-colors">
+                    <i data-lucide="edit" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+            <h3 class="text-white font-semibold text-sm">Weekend Shift</h3>
+            <p class="text-xs mt-0.5 font-mono" style="color: #ef4444;">10:00 — 18:00</p>
+            <div class="mt-3 flex items-center gap-1.5">
+                <i data-lucide="users" class="w-3.5 h-3.5" style="color: #4a7aa0;"></i>
+                <span class="text-xs text-slate-400">22 employees</span>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-1">
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: #071424; color: #2a5070;">Mon</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: #071424; color: #2a5070;">Tue</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: #071424; color: #2a5070;">Wed</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: #071424; color: #2a5070;">Thu</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: #071424; color: #2a5070;">Fri</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: rgba(239,68,68,0.2); color: #ef4444;">Sat</span>
+                <span class="px-1.5 py-0.5 rounded text-xs" style="background: rgba(239,68,68,0.2); color: #ef4444;">Sun</span>
+            </div>
+            <button class="mt-4 w-full py-2 rounded-lg text-xs font-medium transition-all"
+                    style="background: rgba(239,68,68,0.15); color: #ef4444; border: 1px solid rgba(239,68,68,0.3);">
+                Assign Employees
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Weekly Schedule Grid -->
+    <div class="rounded-xl overflow-hidden" style="background: #0a1628; border: 1px solid #0f2a45;">
+        <div class="px-5 py-4" style="border-bottom: 1px solid #0f2a45;">
+            <h3 class="text-white text-sm font-semibold">Weekly Schedule Overview</h3>
+            <p class="text-xs mt-0.5" style="color: #4a7aa0;">Employee count per shift per day — Feb 23–Mar 1, 2026</p>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead>
+                    <tr style="background: #071424;">
+                        <th class="text-left px-5 py-3 text-xs font-semibold uppercase tracking-wider" style="color: #3a6080; width: 160px;">Shift</th>
+                        <th class="text-center px-4 py-3 text-xs font-semibold uppercase tracking-wider" style="color: #3a6080;">Mon</th>
+                        <th class="text-center px-4 py-3 text-xs font-semibold uppercase tracking-wider" style="color: #3a6080;">Tue</th>
+                        <th class="text-center px-4 py-3 text-xs font-semibold uppercase tracking-wider" style="color: #3a6080;">Wed</th>
+                        <th class="text-center px-4 py-3 text-xs font-semibold uppercase tracking-wider" style="color: #3a6080;">Thu</th>
+                        <th class="text-center px-4 py-3 text-xs font-semibold uppercase tracking-wider" style="color: #3a6080;">Fri</th>
+                        <th class="text-center px-4 py-3 text-xs font-semibold uppercase tracking-wider" style="color: #3a6080;">Sat</th>
+                        <th class="text-center px-4 py-3 text-xs font-semibold uppercase tracking-wider" style="color: #3a6080;">Sun</th>
+                        <th class="text-center px-4 py-3 text-xs font-semibold uppercase tracking-wider" style="color: #3a6080;">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr class="hover:bg-white/[0.02] transition-colors" style="border-bottom: 1px solid #0f2a45;">
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full" style="background: #22d3ee;"></span>
+                                <div>
+                                    <p class="text-slate-200 text-sm font-medium">Morning Shift</p>
+                                    <p class="text-xs font-mono" style="color: #22d3ee;">09:00–17:00</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3.5 text-center">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-semibold" style="background: rgba(34,211,238,0.15); color: #22d3ee;">12</span>
+                        </td>
+                        <td class="px-4 py-3.5 text-center">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-semibold" style="background: rgba(34,211,238,0.15); color: #22d3ee;">11</span>
+                        </td>
+                        <td class="px-4 py-3.5 text-center">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-semibold" style="background: rgba(34,211,238,0.15); color: #22d3ee;">12</span>
+                        </td>
+                        <td class="px-4 py-3.5 text-center">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-semibold" style="background: rgba(34,211,238,0.15); color: #22d3ee;">12</span>
+                        </td>
+                        <td class="px-4 py-3.5 text-center">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-semibold" style="background: rgba(34,211,238,0.15); color: #22d3ee;">11</span>
+                        </td>
+                        <td class="px-4 py-3.5 text-center"><span class="text-slate-700 text-sm">—</span></td>
+                        <td class="px-4 py-3.5 text-center"><span class="text-slate-700 text-sm">—</span></td>
+                        <td class="px-4 py-3.5 text-center"><span class="text-sm font-bold text-white">58</span></td>
+                    </tr>
+
+                    <tr class="hover:bg-white/[0.02] transition-colors" style="border-bottom: 1px solid #0f2a45;">
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full" style="background: #f59e0b;"></span>
+                                <div>
+                                    <p class="text-slate-200 text-sm font-medium">Evening Shift</p>
+                                    <p class="text-xs font-mono" style="color: #f59e0b;">16:00–00:00</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3.5 text-center">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-semibold" style="background: rgba(245,158,11,0.15); color: #f59e0b;">30</span>
+                        </td>
+                        <td class="px-4 py-3.5 text-center">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-semibold" style="background: rgba(245,158,11,0.15); color: #f59e0b;">28</span>
+                        </td>
+                        <td class="px-4 py-3.5 text-center">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-semibold" style="background: rgba(245,158,11,0.15); color: #f59e0b;">30</span>
+                        </td>
+                        <td class="px-4 py-3.5 text-center">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-semibold" style="background: rgba(245,158,11,0.15); color: #f59e0b;">29</span>
+                        </td>
+                        <td class="px-4 py-3.5 text-center">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-semibold" style="background: rgba(245,158,11,0.15); color: #f59e0b;">30</span>
+                        </td>
+                        <td class="px-4 py-3.5 text-center"><span class="text-slate-700 text-sm">—</span></td>
+                        <td class="px-4 py-3.5 text-center"><span class="text-slate-700 text-sm">—</span></td>
+                        <td class="px-4 py-3.5 text-center"><span class="text-sm font-bold text-white">147</span></td>
+                    </tr>
+
+                    <tr class="hover:bg-white/[0.02] transition-colors" style="border-bottom: 1px solid #0f2a45;">
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full" style="background: #8b5cf6;"></span>
+                                <div>
+                                    <p class="text-slate-200 text-sm font-medium">Night Shift</p>
+                                    <p class="text-xs font-mono" style="color: #8b5cf6;">00:00–08:00</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3.5 text-center">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-semibold" style="background: rgba(139,92,246,0.15); color: #8b5cf6;">15</span>
+                        </td>
+                        <td class="px-4 py-3.5 text-center">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-semibold" style="background: rgba(139,92,246,0.15); color: #8b5cf6;">14</span>
+                        </td>
+                        <td class="px-4 py-3.5 text-center">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-semibold" style="background: rgba(139,92,246,0.15); color: #8b5cf6;">15</span>
+                        </td>
+                        <td class="px-4 py-3.5 text-center">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-semibold" style="background: rgba(139,92,246,0.15); color: #8b5cf6;">14</span>
+                        </td>
+                        <td class="px-4 py-3.5 text-center">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-semibold" style="background: rgba(139,92,246,0.15); color: #8b5cf6;">14</span>
+                        </td>
+                        <td class="px-4 py-3.5 text-center"><span class="text-slate-700 text-sm">—</span></td>
+                        <td class="px-4 py-3.5 text-center"><span class="text-slate-700 text-sm">—</span></td>
+                        <td class="px-4 py-3.5 text-center"><span class="text-sm font-bold text-white">72</span></td>
+                    </tr>
+
+                    <tr class="hover:bg-white/[0.02] transition-colors" style="border-bottom: none;">
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full" style="background: #ef4444;"></span>
+                                <div>
+                                    <p class="text-slate-200 text-sm font-medium">Weekend Shift</p>
+                                    <p class="text-xs font-mono" style="color: #ef4444;">10:00–18:00</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3.5 text-center"><span class="text-slate-700 text-sm">—</span></td>
+                        <td class="px-4 py-3.5 text-center"><span class="text-slate-700 text-sm">—</span></td>
+                        <td class="px-4 py-3.5 text-center"><span class="text-slate-700 text-sm">—</span></td>
+                        <td class="px-4 py-3.5 text-center"><span class="text-slate-700 text-sm">—</span></td>
+                        <td class="px-4 py-3.5 text-center"><span class="text-slate-700 text-sm">—</span></td>
+                        <td class="px-4 py-3.5 text-center">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-semibold" style="background: rgba(239,68,68,0.15); color: #ef4444;">22</span>
+                        </td>
+                        <td class="px-4 py-3.5 text-center">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-semibold" style="background: rgba(239,68,68,0.15); color: #ef4444;">22</span>
+                        </td>
+                        <td class="px-4 py-3.5 text-center"><span class="text-sm font-bold text-white">44</span></td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,442 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}Glass Dashboard - Attendance Management System{% endblock %}
+
+{% block content %}
+<!-- Glass Dashboard Container -->
+<div class="container-fluid glass-dashboard py-4">
+    <div class="row">
+        <!-- Dashboard Header -->
+        <div class="col-12 mb-4">
+            <div class="glass-card p-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="display-6 text-white fw-bold mb-2">
+                            <i class="fas fa-chart-line me-2"></i>Dashboard
+                        </h1>
+                        <p class="text-white-50 mb-0">Welcome back, {{ user.get_full_name|default:user.username }}</p>
+                    </div>
+                    <div class="glass-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards Row -->
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="glass-stat">
+                <div class="glass-stat-icon glass-stat-icon-present">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3 class="text-white fw-bold mb-1">{{ stats.present|default:"0" }}</h3>
+                <p class="text-white-50 mb-0">Present Today</p>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="glass-stat">
+                <div class="glass-stat-icon glass-stat-icon-absent">
+                    <i class="fas fa-times-circle"></i>
+                </div>
+                <h3 class="text-white fw-bold mb-1">{{ stats.absent|default:"0" }}</h3>
+                <p class="text-white-50 mb-0">Absent Today</p>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="glass-stat">
+                <div class="status-icon status-icon-late">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3 class="text-white fw-bold mb-1">{{ stats.late|default:"0" }}</h3>
+                <p class="text-white-50 mb-0">Late Today</p>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="glass-stat">
+                <div class="status-icon status-icon-leave">
+                    <i class="fas fa-calendar-times"></i>
+                </div>
+                <h3 class="text-white fw-bold mb-1">{{ stats.on_leave|default:"0" }}</h3>
+                <p class="text-white-50 mb-0">On Leave</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Row -->
+    <div class="row">
+        <!-- User Dashboard Section (Camera-First QR Scanner) -->
+        {% if user.employee.role == "USER" %}
+        <div class="col-lg-8 mb-4">
+            <div class="glass-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="text-white fw-bold">
+                        <i class="fas fa-qrcode me-2"></i>QR Attendance Scanner
+                    </h2>
+                    <div class="d-flex gap-2">
+                        <button id="startCameraBtn" class="glass-btn glass-btn-success">
+                            <i class="fas fa-camera me-1"></i>Start Camera
+                        </button>
+                        <button id="stopCameraBtn" class="glass-btn glass-btn-danger" style="display: none;">
+                            <i class="fas fa-stop me-1"></i>Stop Camera
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Camera Container -->
+                <div class="camera-container mb-4">
+                    <div class="camera-overlay"></div>
+                    <div class="scan-line"></div>
+                    <div id="qr-reader" style="width: 100%; max-width: 500px; margin: 0 auto;"></div>
+                    <div id="cameraStatus" class="text-center mt-3">
+                        <div class="glass-status-card-pending">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <span>Camera ready - Click "Start Camera" to begin scanning</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Status -->
+                <div id="attendanceResult" class="mb-4" style="display: none;">
+                    <div class="glass-alert glass-alert-success">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle me-2"></i>
+                            <div>
+                                <strong>Attendance Marked Successfully!</strong>
+                                <div id="attendanceDetails" class="small mt-1"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Instructions -->
+                <div class="glass-card p-3">
+                    <h5 class="text-white mb-3">
+                        <i class="fas fa-lightbulb me-2"></i>How to Scan
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-4 mb-2">
+                            <div class="d-flex align-items-center">
+                                <div class="glass-avatar me-3" style="width: 40px; height: 40px; font-size: 0.9rem;">
+                                    <span class="fw-bold">1</span>
+                                </div>
+                                <span class="text-white-50">Click "Start Camera"</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <div class="d-flex align-items-center">
+                                <div class="glass-avatar me-3" style="width: 40px; height: 40px; font-size: 0.9rem;">
+                                    <span class="fw-bold">2</span>
+                                </div>
+                                <span class="text-white-50">Position QR code in frame</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <div class="d-flex align-items-center">
+                                <div class="glass-avatar me-3" style="width: 40px; height: 40px; font-size: 0.9rem;">
+                                    <span class="fw-bold">3</span>
+                                </div>
+                                <span class="text-white-50">Wait for confirmation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Admin/HR Dashboard Section -->
+        {% if user.employee.role in "ADMIN,HR,CEO" %}
+        <div class="col-lg-8 mb-4">
+            <div class="glass-card p-4">
+                <h2 class="text-white fw-bold mb-4">
+                    <i class="fas fa-tachometer-alt me-2"></i>Quick Actions
+                </h2>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <a href="{% url 'generate_qr_session' %}" class="glass-btn glass-btn-primary w-100">
+                            <i class="fas fa-qrcode me-2"></i>Generate QR Session
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <a href="{% url 'employees' %}" class="glass-btn glass-btn-info w-100">
+                            <i class="fas fa-users me-2"></i>Manage Employees
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <a href="{% url 'attendance' %}" class="glass-btn glass-btn-success w-100">
+                            <i class="fas fa-calendar-check me-2"></i>View Attendance
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Sidebar - User Info & Quick Stats -->
+        <div class="col-lg-4 mb-4">
+            <!-- User Information Card -->
+            <div class="glass-card p-4 mb-4">
+                <h5 class="text-white fw-bold mb-3">
+                    <i class="fas fa-user-circle me-2"></i>Your Info
+                </h5>
+                <div class="d-flex align-items-center mb-3">
+                    <div class="glass-avatar me-3">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-white mb-0">{{ user.get_full_name|default:user.username }}</h6>
+                        <small class="text-white-50">{{ user.employee.get_role_display }}</small>
+                    </div>
+                </div>
+                <div class="row text-center">
+                    <div class="col-6">
+                        <div class="glass-stat p-3">
+                            <h4 class="text-white fw-bold mb-1">{{ week_stats.total|default:"0" }}</h4>
+                            <small class="text-white-50">This Week</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="glass-stat p-3">
+                            <h4 class="text-white fw-bold mb-1">{{ week_stats.present|default:"0" }}</h4>
+                            <small class="text-white-50">Present</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Today's Status -->
+            <div class="glass-card p-4">
+                <h5 class="text-white fw-bold mb-3">
+                    <i class="fas fa-calendar-day me-2"></i>Today's Status
+                </h5>
+                {% if today_attendance %}
+                    <div class="glass-status-card-present">
+                        <div class="d-flex align-items-center">
+                            <div class="status-icon status-icon-present me-3">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-white mb-1">Present</h6>
+                                <small class="text-white-50">{{ today_attendance.time|time:"h:i A" }}</small>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="glass-status-card-pending">
+                        <div class="d-flex align-items-center">
+                            <div class="status-icon status-icon-late me-3">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-white mb-1">Not Marked</h6>
+                                <small class="text-white-50">Scan QR to mark attendance</small>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="row">
+        <div class="col-12">
+            <div class="glass-card p-4">
+                <h4 class="text-white fw-bold mb-4">
+                    <i class="fas fa-history me-2"></i>Recent Activity
+                </h4>
+                {% if recent_activities %}
+                    {% for activity in recent_activities %}
+                    <div class="glass-activity">
+                        <div class="glass-activity-icon glass-activity-icon-present">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="glass-activity-content">
+                            <div class="glass-activity-title">Attendance Marked</div>
+                            <div class="glass-activity-subtitle">{{ activity.employee.get_full_name|default:activity.employee.user.username }}</div>
+                            <div class="glass-activity-time">{{ activity.date|date:"M d, Y" }} at {{ activity.time|time:"h:i A" }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-inbox fa-2x text-white-50 mb-3"></i>
+                        <p class="text-white-50">No recent activity to display</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- QR Code Scanner -->
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const html5QrCode = new Html5Qrcode("qr-reader");
+    const startCameraBtn = document.getElementById('startCameraBtn');
+    const stopCameraBtn = document.getElementById('stopCameraBtn');
+    const cameraStatus = document.getElementById('cameraStatus');
+    const attendanceResult = document.getElementById('attendanceResult');
+    const attendanceDetails = document.getElementById('attendanceDetails');
+
+    let isScanning = false;
+
+    // Start camera function
+    function startCamera() {
+        if (isScanning) return;
+
+        const config = { 
+            fps: 10, 
+            qrbox: { width: 250, height: 250 } 
+        };
+
+        html5QrCode.start(
+            { facingMode: "environment" },
+            config,
+            onScanSuccess,
+            onScanFailure
+        ).then(() => {
+            isScanning = true;
+            startCameraBtn.style.display = 'none';
+            stopCameraBtn.style.display = 'inline-block';
+            cameraStatus.innerHTML = `
+                <div class="glass-status-card-present">
+                    <i class="fas fa-video me-2"></i>
+                    <span>Camera active - Position QR code in the frame</span>
+                </div>
+            `;
+        }).catch(err => {
+            console.error("Camera error:", err);
+            cameraStatus.innerHTML = `
+                <div class="glass-status-card-absent">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <span>Camera error: ${err.message}</span>
+                </div>
+            `;
+        });
+    }
+
+    // Stop camera function
+    function stopCamera() {
+        if (!isScanning) return;
+
+        html5QrCode.stop().then(() => {
+            isScanning = false;
+            startCameraBtn.style.display = 'inline-block';
+            stopCameraBtn.style.display = 'none';
+            cameraStatus.innerHTML = `
+                <div class="glass-status-card-pending">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <span>Camera stopped - Click "Start Camera" to resume</span>
+                </div>
+            `;
+        }).catch(err => {
+            console.error("Stop camera error:", err);
+        });
+    }
+
+    // QR scan success
+    function onScanSuccess(decodedText, decodedResult) {
+        console.log("QR Code detected:", decodedText);
+        
+        // Extract session token from URL or use direct token
+        let sessionToken = decodedText;
+        if (decodedText.includes('/')) {
+            const parts = decodedText.split('/');
+            sessionToken = parts[parts.length - 1];
+        }
+
+        // Stop camera while processing
+        stopCamera();
+
+        // Mark attendance
+        markAttendance(sessionToken);
+    }
+
+    // QR scan failure
+    function onScanFailure(error) {
+        // Ignore scan failures, they're normal when no QR is in frame
+    }
+
+    // Mark attendance via AJAX
+    function markAttendance(sessionToken) {
+        cameraStatus.innerHTML = `
+            <div class="glass-status-card-pending">
+                <i class="fas fa-spinner fa-spin me-2"></i>
+                <span>Processing attendance...</span>
+            </div>
+        `;
+
+        fetch(`/qr-scan/${sessionToken}/`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showAttendanceResult(data, 'success');
+                    // Reload page after 3 seconds to update stats
+                    setTimeout(() => location.reload(), 3000);
+                } else {
+                    showAttendanceResult(data, 'error');
+                }
+            })
+            .catch(error => {
+                console.error("Attendance error:", error);
+                showAttendanceResult({ message: "Network error occurred" }, 'error');
+            });
+    }
+
+    // Show attendance result
+    function showAttendanceResult(data, type) {
+        attendanceResult.style.display = 'block';
+        
+        if (type === 'success') {
+            attendanceResult.innerHTML = `
+                <div class="glass-alert glass-alert-success">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-check-circle me-2"></i>
+                        <div>
+                            <strong>Attendance Marked Successfully!</strong>
+                            <div class="small mt-1">
+                                Status: ${data.status} | Time: ${data.time} | Date: ${data.date}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        } else {
+            attendanceResult.innerHTML = `
+                <div class="glass-alert glass-alert-danger">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <div>
+                            <strong>Attendance Failed</strong>
+                            <div class="small mt-1">${data.message}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Auto-hide result after 5 seconds
+        setTimeout(() => {
+            attendanceResult.style.display = 'none';
+        }, 5000);
+    }
+
+    // Event listeners
+    startCameraBtn.addEventListener('click', startCamera);
+    stopCameraBtn.addEventListener('click', stopCamera);
+
+    // Auto-start camera if attendance not marked
+    {% if not today_attendance %}
+    setTimeout(startCamera, 1000);
+    {% endif %}
+});
+</script>
+{% endblock %}

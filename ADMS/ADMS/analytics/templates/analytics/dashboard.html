@@ -1,0 +1,139 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Analytics Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="mt-4">Analytics Dashboard</h1>
+
+    <!-- Line Chart: Overall Attendance Trends -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <i class="fas fa-chart-line me-1"></i>
+            Overall Attendance Trends
+        </div>
+        <div class="card-body" style="height: 400px;">
+            <canvas id="attendanceLineChart"></canvas>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Pie Chart: Attendance Status Distribution -->
+        <div class="col-lg-6">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-chart-pie me-1"></i>
+                    Attendance Status (Last 30 Days)
+                </div>
+                <div class="card-body" style="height: 400px;">
+                    <canvas id="attendancePieChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bar Chart: Attendance by Department -->
+        <div class="col-lg-6">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar me-1"></i>
+                    Attendance by Department
+                </div>
+                <div class="card-body" style="height: 400px;">
+                    <canvas id="departmentBarChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // 1. Line Chart: Overall Attendance Trends
+        const lineCtx = document.getElementById('attendanceLineChart').getContext('2d');
+        new Chart(lineCtx, {
+            type: 'line',
+            data: {
+                labels: {{ line_chart_labels|safe }},
+                datasets: [
+                    {
+                        label: 'Present',
+                        data: {{ present_data|safe }},
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Absent',
+                        data: {{ absent_data|safe }},
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Late',
+                        data: {{ late_data|safe }},
+                        borderColor: 'rgba(255, 206, 86, 1)',
+                        backgroundColor: 'rgba(255, 206, 86, 0.2)',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+
+        // 2. Pie Chart: Attendance Status Distribution
+        const pieCtx = document.getElementById('attendancePieChart').getContext('2d');
+        new Chart(pieCtx, {
+            type: 'pie',
+            data: {
+                labels: {{ pie_chart_labels|safe }},
+                datasets: [{
+                    data: {{ pie_chart_data|safe }},
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(75, 192, 192, 0.7)',
+                        'rgba(255, 206, 86, 0.7)',
+                        'rgba(54, 162, 235, 0.7)',
+                    ]
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+            }
+        });
+
+        // 3. Bar Chart: Attendance by Department
+        const barCtx = document.getElementById('departmentBarChart').getContext('2d');
+        new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: {{ bar_chart_labels|safe }},
+                datasets: [
+                    {
+                        label: 'Present',
+                        data: {{ dept_present_data|safe }},
+                        backgroundColor: 'rgba(75, 192, 192, 0.7)'
+                    },
+                    {
+                        label: 'Late',
+                        data: {{ dept_late_data|safe }},
+                        backgroundColor: 'rgba(255, 206, 86, 0.7)'
+                    }
+                ]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

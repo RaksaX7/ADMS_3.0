@@ -1,0 +1,109 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}Admin Analytics - ADMS{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="mb-4">Admin Analytics</h1>
+
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            <div class="glass-card">
+                <div class="card-body">
+                    <h5 class="card-title">Attendance Status Distribution</h5>
+                    <canvas id="attendanceStatusChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 mb-4">
+            <div class="glass-card">
+                <div class="card-body">
+                    <h5 class="card-title">Attendance Over Time</h5>
+                    <canvas id="attendanceOverTimeChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Chart.js Global Configuration
+    Chart.defaults.color = 'rgba(255, 255, 255, 0.7)';
+    Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.2)';
+
+    // Attendance Status Chart
+    const attendanceStatusCtx = document.getElementById('attendanceStatusChart').getContext('2d');
+    new Chart(attendanceStatusCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Present', 'Late', 'Absent'],
+            datasets: [{
+                label: 'Attendance Status',
+                data: [{{ present_count }}, {{ late_count }}, {{ absent_count }}],
+                backgroundColor: [
+                    'rgba(46, 204, 113, 0.7)',
+                    'rgba(241, 196, 15, 0.7)',
+                    'rgba(231, 76, 60, 0.7)'
+                ],
+                borderColor: [
+                    '#2ecc71',
+                    '#f1c40f',
+                    '#e74c3c'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'top',
+                }
+            }
+        }
+    });
+
+    // Attendance Over Time Chart
+    const attendanceOverTimeCtx = document.getElementById('attendanceOverTimeChart').getContext('2d');
+    new Chart(attendanceOverTimeCtx, {
+        type: 'line',
+        data: {
+            labels: {{ dates|safe }},
+            datasets: [{
+                label: 'Present',
+                data: {{ present_over_time|safe }},
+                borderColor: '#2ecc71',
+                backgroundColor: 'rgba(46, 204, 113, 0.1)',
+                fill: true,
+                tension: 0.3
+            }, {
+                label: 'Late',
+                data: {{ late_over_time|safe }},
+                borderColor: '#f1c40f',
+                backgroundColor: 'rgba(241, 196, 15, 0.1)',
+                fill: true,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                x: {
+                    grid: {
+                        display: false
+                    }
+                },
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

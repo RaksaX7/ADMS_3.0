@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shift Management Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .test-section { margin: 20px 0; padding: 15px; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0,0.1); }
+        .test-btn { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .test-btn:hover { background: #0056b3; }
+        .result { margin: 10px 0; padding: 10px; background: #f8f9fa; border-left: 4px solid #007bff; }
+        .error { border-left-color: #dc3545; background: #f8d7da; }
+        .success { border-left-color: #28a745; background: #d4edda; }
+        .shift-card { margin: 10px 0; padding: 15px; background: white; border: 1px solid #ddd; border-radius: 8px; }
+        .employee-chip { display: inline-flex; align-items: center; padding: 8px 12px; background: linear-gradient(135deg, #06b6d4, #10b981); color: white; border-radius: 20px; font-size: 12px; font-weight: 500; margin: 2px; }
+    </style>
+</head>
+<body>
+    <h1>Shift Management Functionality Test</h1>
+    
+    <div class="test-section">
+        <h2>Test Employee Assignment</h2>
+        <p>Click the buttons below to test assigning employees to different shifts:</p>
+        
+        <button class="test-btn" onclick="testMorningShift()">Test Morning Shift Assignment</button>
+        <button class="test-btn" onclick="testDayShift()">Test Day Shift Assignment</button>
+        <button class="test-btn" onclick="testEveningShift()">Test Evening Shift Assignment</button>
+        <button class="test-btn" onclick="testNightShift()">Test Night Shift Assignment</button>
+        <button class="test-btn" onclick="testAllShifts()">Test All Shifts Sequentially</button>
+        <button class="test-btn" onclick="clearAllAssignments()">Clear All Assignments</button>
+        <button class="test-btn" onclick="testCrossContamination()">Test Cross-Contamination Prevention</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>Mock Shift Cards</h2>
+        <div id="shiftCards"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test Results</h2>
+        <div id="testResults"></div>
+    </div>
+
+    <script>
+        // Global storage for each shift's assigned employees
+        const shiftEmployees = {
+            morning: [],
+            day: [],
+            evening: [],
+            night: []
+        };
+        
+        function createMockShiftCards() {
+            const shifts = [
+                { name: 'Morning Shift', type: 'morning', employees: 45 },
+                { name: 'Day Shift', type: 'day', employees: 120 },
+                { name: 'Evening Shift', type: 'evening', employees: 52 },
+                { name: 'Night Shift', type: 'night', employees: 30 }
+            ];
+            
+            const container = document.getElementById('shiftCards');
+            container.innerHTML = '';
+            
+            shifts.forEach(shift => {
+                const card = document.createElement('div');
+                card.className = 'shift-card';
+                card.innerHTML = `
+                    <h3>${shift.name}</h3>
+                    <div class="shift-employees"><i class="fas fa-user-friends"></i> <span class="count">${shift.employees}</span> employees</div>
+                    <div class="assigned-employees" style="margin-bottom: 16px;">
+                        <div class="detail-label" style="font-size: 12px; color: #666; margin-bottom: 8px;">Assigned Employees:</div>
+                        <div class="employee-chips" style="display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px; border: 1px dashed #ddd; padding: 10px; border-radius: 4px;">
+                            <!-- Employee chips will be added here -->
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function log(message, type = 'info') {
+            const results = document.getElementById('testResults');
+            const div = document.createElement('div');
+            div.className = `result ${type}`;
+            div.innerHTML = `<strong>${new Date().toLocaleTimeString()}:</strong> ${message}`;
+            results.appendChild(div);
+            results.scrollTop = results.scrollHeight;
+        }
+
+        function updateShiftCard(shiftName, employees) {
+            log(`Testing updateShiftCard with shift: ${shiftName}, employees: ${employees.join(', ')}`, 'info');
+            
+            // Store employees for this specific shift
+            if (shiftName === 'morning') {
+                shiftEmployees.morning = [...shiftEmployees.morning, ...employees];
+            } else if (shiftName === 'day') {
+                shiftEmployees.day = [...shiftEmployees.day, ...employees];
+            } else if (shiftName === 'evening') {
+                shiftEmployees.evening = [...shiftEmployees.evening, ...employees];
+            } else if (shiftName === 'night') {
+                shiftEmployees.night = [...shiftEmployees.night, ...employees];
+            }
+            
+            log(`Updated shift storage: ${JSON.stringify(shiftEmployees)}`, 'success');
+            
+            // Re-populate all cards with their stored employees
+            const cards = document.querySelectorAll('.shift-card');
+            
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent;
+                const countElement = card.querySelector('.count');
+                const chipsContainer = card.querySelector('.employee-chips');
+                
+                let currentEmployees = [];
+                let totalEmployees = 0;
+                
+                if (title === 'Morning Shift') {
+                    currentEmployees = shiftEmployees.morning;
+                    totalEmployees = 45 + currentEmployees.length;
+                } else if (title === 'Day Shift') {
+                    currentEmployees = shiftEmployees.day;
+                    totalEmployees = 120 + currentEmployees.length;
+                } else if (title === 'Evening Shift') {
+                    currentEmployees = shiftEmployees.evening;
+                    totalEmployees = 52 + currentEmployees.length;
+                } else if (title === 'Night Shift') {
+                    currentEmployees = shiftEmployees.night;
+                    totalEmployees = 30 + currentEmployees.length;
+                }
+                
+                // Update count
+                if (countElement) {
+                    countElement.textContent = totalEmployees;
+                }
+                
+                // Update chips
+                if (chipsContainer) {
+                    chipsContainer.innerHTML = '';
+                    currentEmployees.forEach(employee => {
+                        const chip = document.createElement('div');
+                        chip.className = 'employee-chip';
+                        
+                        const initials = employee.split(' ').map(n => n[0]).join('').toUpperCase();
+                        chip.innerHTML = `
+                            <div style="
+                                width: 20px;
+                                height: 20px;
+                                border-radius: 50%;
+                                background: rgba(255, 255, 255, 0.2);
+                                display: inline-flex;
+                                align-items: center;
+                                justify-content: center;
+                                color: white;
+                                font-size: 10px;
+                                font-weight: 600;
+                                margin-right: 6px;
+                            ">${initials}</div>
+                            <span>${employee}</span>
+                        `;
+                        chipsContainer.appendChild(chip);
+                    });
+                }
+            });
+            
+            log(`Shift cards updated successfully`, 'success');
+        }
+
+        function testMorningShift() {
+            updateShiftCard('morning', ['Emma Thompson', 'John Smith']);
+        }
+
+        function testDayShift() {
+            updateShiftCard('day', ['Alice Brown', 'Charlie Davis']);
+        }
+
+        function testEveningShift() {
+            updateShiftCard('evening', ['Frank Miller', 'Grace Lee']);
+        }
+
+        function testNightShift() {
+            updateShiftCard('night', ['Ivy Chen', 'Jack Roberts']);
+        }
+
+        function testAllShifts() {
+            log('Testing all shifts sequentially...', 'info');
+            
+            setTimeout(() => testMorningShift(), 0);
+            setTimeout(() => testDayShift(), 1000);
+            setTimeout(() => testEveningShift(), 2000);
+            setTimeout(() => testNightShift(), 3000);
+            setTimeout(() => testCrossContamination(), 4000);
+        }
+
+        function testCrossContamination() {
+            log('Testing cross-contamination prevention...', 'info');
+            
+            const cards = document.querySelectorAll('.shift-card');
+            let contamination = false;
+            
+            cards.forEach((card, index) => {
+                const title = card.querySelector('h3').textContent;
+                const chips = card.querySelector('.employee-chips');
+                const chipCount = chips ? chips.children.length : 0;
+                
+                log(`${title}: ${chipCount} employee chips`, 'info');
+                
+                // Check for expected employees
+                let expectedCount = 0;
+                if (title === 'Morning Shift') expectedCount = shiftEmployees.morning.length;
+                else if (title === 'Day Shift') expectedCount = shiftEmployees.day.length;
+                else if (title === 'Evening Shift') expectedCount = shiftEmployees.evening.length;
+                else if (title === 'Night Shift') expectedCount = shiftEmployees.night.length;
+                
+                if (chipCount !== expectedCount) {
+                    contamination = true;
+                    log(`❌ CONTAMINATION in ${title}: Expected ${expectedCount}, found ${chipCount}`, 'error');
+                }
+            });
+            
+            if (!contamination) {
+                log('✅ No cross-contamination detected! All shifts have correct employees.', 'success');
+            }
+        }
+
+        function clearAllAssignments() {
+            log('Clearing all assignments...', 'info');
+            
+            // Clear global storage
+            shiftEmployees.morning = [];
+            shiftEmployees.day = [];
+            shiftEmployees.evening = [];
+            shiftEmployees.night = [];
+            
+            // Clear all chips from cards
+            const cards = document.querySelectorAll('.shift-card');
+            cards.forEach(card => {
+                const chipsContainer = card.querySelector('.employee-chips');
+                if (chipsContainer) {
+                    chipsContainer.innerHTML = '';
+                }
+                const countElement = card.querySelector('.count');
+                if (countElement) {
+                    const title = card.querySelector('h3').textContent;
+                    if (title === 'Morning Shift') countElement.textContent = 45;
+                    else if (title === 'Day Shift') countElement.textContent = 120;
+                    else if (title === 'Evening Shift') countElement.textContent = 52;
+                    else if (title === 'Night Shift') countElement.textContent = 30;
+                }
+            });
+            
+            log('✅ All assignments cleared', 'success');
+        }
+
+        // Initialize test environment
+        window.addEventListener('load', () => {
+            createMockShiftCards();
+            log('Test environment initialized', 'success');
+            log('Click the test buttons to verify shift assignment functionality', 'info');
+        });
+    </script>
+</body>
+</html>

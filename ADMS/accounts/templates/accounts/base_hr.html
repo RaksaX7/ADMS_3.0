@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}HR Admin Panel{% endblock %} - HR ADMS</title>
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom tailwind configuration to match Figma colors/fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        hr: {
+                            bg: '#050c1e',
+                            sidebar: '#060f20',
+                            card: '#0a1628',
+                            border: '#0f2a45',
+                            cyan: '#0dc4e0',
+                            cyanglow: 'rgba(13,196,224,0.1)',
+                            cyanborder: 'rgba(13,196,224,0.15)',
+                            text: '#4a7aa0',
+                            textlight: '#cbd5e1'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: theme('colors.hr.bg');
+            color: white;
+            margin: 0;
+            padding: 0;
+            overflow: hidden; /* App-like layout */
+        }
+        
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a5f;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2a507a;
+        }
+    </style>
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="flex h-screen overflow-hidden">
+
+    <!-- Mobile Menu Toggle (Visible only on small screens) -->
+    <div class="lg:hidden fixed top-4 left-4 z-50">
+        <button id="mobile-toggle" class="p-2 rounded-lg text-slate-400 bg-hr-sidebar border border-hr-border">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+    </div>
+
+    <!-- ─── Sidebar ─── -->
+    <aside id="sidebar" class="fixed lg:relative flex flex-col shrink-0 transition-transform duration-300 z-40 bg-hr-sidebar border-r border-hr-border h-screen w-[240px] max-lg:-translate-x-full lg:translate-x-0">
+        
+        <!-- Logo -->
+        <div class="flex items-center gap-3 px-6 py-5 shrink-0 border-b border-[rgba(15,42,69,0.5)]">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-gradient-to-br from-cyan-500 to-cyan-700">
+                <i data-lucide="building-2" class="w-4 h-4 text-white stroke-[2px]"></i>
+            </div>
+            <div>
+                <div class="text-white text-[15px] font-bold tracking-wide leading-tight">HR ADMS</div>
+                <div class="text-[12px] text-hr-text">Admin Panel</div>
+            </div>
+        </div>
+
+        <!-- Nav -->
+        <nav class="flex-1 overflow-y-auto py-5 px-3 space-y-1">
+            <p class="text-[11px] font-bold uppercase tracking-[0.08em] px-3 mb-2 text-hr-text">
+                Main Menu
+            </p>
+
+            <!-- Dashboard -->
+            <a href="{% url 'hr_dashboard' %}" class="flex items-center gap-3 px-3 py-[9px] rounded-xl transition-all text-[14px] font-medium 
+                {% if request.resolver_match.url_name == 'hr_dashboard' %}
+                    text-hr-cyan bg-hr-cyanglow border border-hr-cyanborder
+                {% else %}
+                    text-slate-400 hover:text-slate-200 hover:bg-white/[0.03] border border-transparent
+                {% endif %}">
+                <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0 {% if request.resolver_match.url_name == 'hr_dashboard' %}text-cyan-400{% endif %}"></i>
+                <span class="truncate">Dashboard</span>
+                {% if request.resolver_match.url_name == 'hr_dashboard' %}
+                    <span class="ml-auto w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+                {% endif %}
+            </a>
+
+            <!-- Employees -->
+            <a href="{% url 'hr_employees' %}" class="flex items-center gap-3 px-3 py-[9px] rounded-xl transition-all text-[14px] font-medium 
+                {% if request.resolver_match.url_name == 'hr_employees' %}
+                    text-hr-cyan bg-hr-cyanglow border border-hr-cyanborder
+                {% else %}
+                    text-slate-400 hover:text-slate-200 hover:bg-white/[0.03] border border-transparent
+                {% endif %}">
+                <i data-lucide="users" class="w-5 h-5 shrink-0 {% if request.resolver_match.url_name == 'hr_employees' %}text-cyan-400{% endif %}"></i>
+                <span class="truncate">Employees</span>
+                {% if request.resolver_match.url_name == 'hr_employees' %}
+                    <span class="ml-auto w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+                {% endif %}
+            </a>
+
+            <!-- Attendance -->
+            <a href="{% url 'hr_attendance' %}" class="flex items-center gap-3 px-3 py-[9px] rounded-xl transition-all text-[14px] font-medium 
+                {% if request.resolver_match.url_name == 'hr_attendance' %}
+                    text-hr-cyan bg-hr-cyanglow border border-hr-cyanborder
+                {% else %}
+                    text-slate-400 hover:text-slate-200 hover:bg-white/[0.03] border border-transparent
+                {% endif %}">
+                <i data-lucide="clock" class="w-5 h-5 shrink-0 {% if request.resolver_match.url_name == 'hr_attendance' %}text-cyan-400{% endif %}"></i>
+                <span class="truncate">Attendance</span>
+                {% if request.resolver_match.url_name == 'hr_attendance' %}
+                    <span class="ml-auto w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+                {% endif %}
+            </a>
+
+            <!-- Leave Requests -->
+            <a href="{% url 'hr_leave_management' %}" class="flex items-center gap-3 px-3 py-[9px] rounded-xl transition-all text-[14px] font-medium 
+                {% if request.resolver_match.url_name == 'hr_leave_management' %}
+                    text-hr-cyan bg-hr-cyanglow border border-hr-cyanborder
+                {% else %}
+                    text-slate-400 hover:text-slate-200 hover:bg-white/[0.03] border border-transparent
+                {% endif %}">
+                <i data-lucide="file-text" class="w-5 h-5 shrink-0 {% if request.resolver_match.url_name == 'hr_leave_management' %}text-cyan-400{% endif %}"></i>
+                <span class="truncate">Leave Requests</span>
+                {% if request.resolver_match.url_name == 'hr_leave_management' %}
+                    <span class="ml-auto w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+                {% endif %}
+            </a>
+
+            <!-- Shift Management -->
+            <a href="{% url 'hr_shift_management' %}" class="flex items-center gap-3 px-3 py-[9px] rounded-xl transition-all text-[14px] font-medium 
+                {% if request.resolver_match.url_name == 'hr_shift_management' %}
+                    text-hr-cyan bg-hr-cyanglow border border-hr-cyanborder
+                {% else %}
+                    text-slate-400 hover:text-slate-200 hover:bg-white/[0.03] border border-transparent
+                {% endif %}">
+                <i data-lucide="calendar" class="w-5 h-5 shrink-0 {% if request.resolver_match.url_name == 'hr_shift_management' %}text-cyan-400{% endif %}"></i>
+                <span class="truncate">Shift Management</span>
+                {% if request.resolver_match.url_name == 'hr_shift_management' %}
+                    <span class="ml-auto w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+                {% endif %}
+            </a>
+
+            <!-- Holiday Calendar -->
+            <a href="{% url 'hr_holiday_calendar' %}" class="flex items-center gap-3 px-3 py-[9px] rounded-xl transition-all text-[14px] font-medium 
+                {% if request.resolver_match.url_name == 'hr_holiday_calendar' %}
+                    text-hr-cyan bg-hr-cyanglow border border-hr-cyanborder
+                {% else %}
+                    text-slate-400 hover:text-slate-200 hover:bg-white/[0.03] border border-transparent
+                {% endif %}">
+                <i data-lucide="calendar-days" class="w-5 h-5 shrink-0 {% if request.resolver_match.url_name == 'hr_holiday_calendar' %}text-cyan-400{% endif %}"></i>
+                <span class="truncate">Holiday Calendar</span>
+                {% if request.resolver_match.url_name == 'hr_holiday_calendar' %}
+                    <span class="ml-auto w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+                {% endif %}
+            </a>
+
+            <!-- Reports -->
+            <a href="{% url 'hr_reports' %}" class="flex items-center gap-3 px-3 py-[9px] rounded-xl transition-all text-[14px] font-medium 
+                {% if request.resolver_match.url_name == 'hr_reports' %}
+                    text-hr-cyan bg-hr-cyanglow border border-hr-cyanborder
+                {% else %}
+                    text-slate-400 hover:text-slate-200 hover:bg-white/[0.03] border border-transparent
+                {% endif %}">
+                <i data-lucide="bar-chart-3" class="w-5 h-5 shrink-0 {% if request.resolver_match.url_name == 'hr_reports' %}text-cyan-400{% endif %}"></i>
+                <span class="truncate">Reports</span>
+                {% if request.resolver_match.url_name == 'hr_reports' %}
+                    <span class="ml-auto w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+                {% endif %}
+            </a>
+
+            <!-- Audit Logs -->
+            <a href="{% url 'hr_audit_logs' %}" class="flex items-center gap-3 px-3 py-[9px] rounded-xl transition-all text-[14px] font-medium 
+                {% if request.resolver_match.url_name == 'hr_audit_logs' %}
+                    text-hr-cyan bg-hr-cyanglow border border-hr-cyanborder
+                {% else %}
+                    text-slate-400 hover:text-slate-200 hover:bg-white/[0.03] border border-transparent
+                {% endif %}">
+                <i data-lucide="shield-check" class="w-5 h-5 shrink-0 {% if request.resolver_match.url_name == 'hr_audit_logs' %}text-cyan-400{% endif %}"></i>
+                <span class="truncate">Audit Logs</span>
+                {% if request.resolver_match.url_name == 'hr_audit_logs' %}
+                    <span class="ml-auto w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+                {% endif %}
+            </a>
+
+            <!-- Settings divider -->
+            <div class="pt-4 mt-2 border-t border-[rgba(15,42,69,0.5)]">
+                <p class="text-[11px] font-bold uppercase tracking-[0.08em] px-3 mb-2 text-hr-text">
+                    System
+                </p>
+                <a href="{% url 'hr_settings' %}" class="flex items-center gap-3 px-3 py-[9px] rounded-xl transition-all text-[14px] font-medium 
+                    {% if request.resolver_match.url_name == 'hr_settings' %}
+                        text-hr-cyan bg-hr-cyanglow border border-hr-cyanborder
+                    {% else %}
+                        text-slate-400 hover:text-slate-200 hover:bg-white/[0.03] border border-transparent
+                    {% endif %}">
+                    <i data-lucide="settings" class="w-5 h-5 shrink-0 {% if request.resolver_match.url_name == 'hr_settings' %}text-cyan-400{% endif %}"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Bottom Actions (Export PDF & Collapse) -->
+        <div class="p-3 shrink-0 border-t border-hr-border">
+            <button class="flex w-full items-center gap-3 px-3 py-2 rounded-xl transition-all text-[13px] font-medium text-slate-400 hover:text-slate-200 hover:bg-cyan-400/10 mb-2 border border-transparent">
+                <i data-lucide="file-down" class="w-4 h-4 shrink-0 text-cyan-500/60 stroke-[1.5px]"></i>
+                <span class="truncate text-xs">Export Pages as PDF</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Overlay for mobile sidebar -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden"></div>
+
+    <!-- ─── Main area ─── -->
+    <div class="flex-1 flex flex-col overflow-hidden lg:ml-0">
+        
+        <!-- Header -->
+        <header class="flex items-center justify-between px-4 lg:px-8 py-3 lg:py-4 shrink-0 bg-hr-sidebar border-b border-[rgba(15,42,69,0.5)]">
+            <div>
+                <h1 class="text-white text-xl lg:text-[22px] font-bold tracking-tight">{% block header_title %}Dashboard{% endblock %}</h1>
+                <p class="text-[12px] lg:text-[14px] mt-0.5 text-hr-text">
+                    {% block header_subtitle %}Overview — HR Administration System{% endblock %}
+                </p>
+            </div>
+
+            <div class="flex items-center gap-2 lg:gap-4">
+                <!-- Search -->
+                <div class="relative hidden lg:block">
+                    <i data-lucide="search" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-hr-text"></i>
+                    <input type="text" placeholder="Search..." 
+                        class="text-[14px] rounded-[12px] pl-[38px] pr-4 focus:outline-none transition-all w-[200px] h-[36px] bg-[#0a1628] border border-[rgba(15,42,69,0.8)] text-slate-300 focus:border-cyan-500/50">
+                </div>
+
+                <!-- Bell -->
+                <button class="relative rounded-[12px] text-slate-400 hover:text-slate-200 transition-colors flex items-center justify-center shrink-0 w-[36px] h-[36px] bg-[#0a1628] border border-[rgba(15,42,69,0.8)]">
+                    <i data-lucide="bell" class="w-[18px] h-[18px] stroke-[1.5px]"></i>
+                    <span class="absolute top-[8px] right-[8px] w-[7px] h-[7px] rounded-full bg-hr-cyan border-[1.5px] border-[#0a1628]"></span>
+                </button>
+
+                <!-- User Dropdown (Simplified for template) -->
+                <div class="relative ml-1 group">
+                    <button class="flex items-center gap-2 lg:gap-2.5 rounded-[12px] px-2 lg:px-3 text-slate-200 transition-all font-medium h-[36px] bg-[#0a1628] border border-[rgba(15,42,69,0.8)] hover:bg-[#0d1f3a]">
+                        <div class="w-6 h-6 rounded-full flex items-center justify-center text-hr-cyan shrink-0 bg-hr-cyanglow border border-cyan-500/20">
+                            <i data-lucide="user" class="w-[13px] h-[13px] stroke-[2px]"></i>
+                        </div>
+                        <span class="text-[13px] hidden sm:inline">{{ request.user.username|default:"HR Admin" }}</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
+                    </button>
+                    
+                    <!-- Dropdown Menu (on hover) -->
+                    <div class="absolute right-0 top-full mt-1 w-44 rounded-lg shadow-2xl z-50 overflow-hidden bg-[#0a1628] border border-hr-border hidden group-hover:block">
+                        <a href="{% url 'hr_settings' %}" class="flex items-center gap-2 w-full px-4 py-2.5 text-sm text-slate-300 hover:text-white hover:bg-[#0d1f3a] transition-colors text-left">
+                            <i data-lucide="settings" class="w-4 h-4"></i> Preferences
+                        </a>
+                        <div class="border-t border-hr-border"></div>
+                        <a href="{% url 'logout' %}" class="flex items-center gap-2 w-full px-4 py-2.5 text-sm text-red-400 hover:text-red-300 hover:bg-[#0d1f3a] transition-colors text-left">
+                            <i data-lucide="log-out" class="w-4 h-4"></i> Sign Out
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="flex-1 overflow-y-auto px-6 py-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                {% block content %}
+                {% endblock %}
+            </div>
+        </main>
+
+    </div>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+        
+        // Simple mobile sidebar toggle logic
+        document.getElementById('mobile-toggle').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebar-overlay').classList.toggle('hidden');
+        });
+        document.getElementById('sidebar-overlay').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+            this.classList.add('hidden');
+        });
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

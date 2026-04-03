@@ -1,0 +1,3 @@
+"""
+Overtime app configuration.
+"""

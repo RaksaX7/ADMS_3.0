@@ -1,0 +1,633 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0f0f1a">
+    <title>{% block title %}ADMS{% endblock %}</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- FuturaGlass Design System CSS -->
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    
+    <!-- Critical Mobile Fix Styles -->
+    <style>
+        /* ========================================
+           CRITICAL RESPONSIVE FIXES
+           ======================================== */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            max-width: 100vw;
+            width: 100%;
+            background: #0f0f1a;
+        }
+        
+        body.main-container {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        
+        /* Override Bootstrap container */
+        .container-fluid {
+            padding: 0;
+            margin: 0;
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+        
+        /* Global mobile improvements */
+        @media (max-width: 576px) {
+            .navbar-brand {
+                font-size: 1.1rem;
+            }
+            
+            .navbar {
+                padding: 0.5rem 0.75rem;
+                margin: 0;
+            }
+            
+            .navbar-toggler {
+                padding: 0.25rem 0.4rem;
+                font-size: 0.875rem;
+            }
+            
+            .nav-link {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.9rem;
+            }
+            
+            .dropdown-menu {
+                font-size: 0.9rem;
+            }
+            
+            .dropdown-item {
+                padding: 0.5rem 1rem;
+            }
+        }
+        
+        /* Improve touch targets */
+        .navbar-toggler,
+        .nav-link,
+        .dropdown-item,
+        .btn {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        
+        /* Better scrolling performance */
+        .navbar-collapse {
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        /* Safe area for phones with notches */
+        @supports (padding: max(0px)) {
+            .navbar {
+                padding-top: max(0.5rem, env(safe-area-inset-top));
+            }
+        }
+    </style>
+    
+    <style>
+        /* ========================================
+           BOTTOM NAVIGATION - FIXED
+           ======================================== */
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            height: 70px;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            padding: 0 8px;
+            padding-bottom: env(safe-area-inset-bottom, 0);
+            margin: 0;
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.5);
+            flex: 1;
+            max-width: 70px;
+            height: 50px;
+            transition: all 0.3s ease;
+            position: relative;
+            border-radius: 12px;
+        }
+
+        .bottom-nav-item.active {
+            color: #6366f1;
+        }
+
+        .bottom-nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 3px;
+            background: #6366f1;
+            border-radius: 3px;
+        }
+
+        .bottom-nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .bottom-nav-label {
+            font-size: 10px;
+            font-weight: 500;
+        }
+        
+        /* ========================================
+           FLOATING SCAN BUTTON - FIXED
+           ======================================== */
+        
+        .scan-nav-item {
+            position: relative;
+            background: linear-gradient(135deg, #22c55e, #16a34a) !important;
+            border-radius: 50% !important;
+            width: 60px !important;
+            height: 60px !important;
+            min-width: 60px !important;
+            max-width: 60px !important;
+            flex: none !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            border: 3px solid rgba(255, 255, 255, 0.2) !important;
+            box-shadow: 0 4px 20px rgba(34, 197, 94, 0.4) !important;
+            transform: translateY(-20px) !important;
+            margin: 0 4px !important;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .scan-nav-item:hover {
+            transform: translateY(-20px) scale(1.05) !important;
+            box-shadow: 0 6px 25px rgba(34, 197, 94, 0.5) !important;
+        }
+
+        .scan-nav-item .bottom-nav-icon {
+            font-size: 24px !important;
+            color: white !important;
+            margin-bottom: 0 !important;
+        }
+
+        .scan-nav-item .bottom-nav-label {
+            font-size: 8px !important;
+            color: white !important;
+            font-weight: 600 !important;
+            margin-top: 2px !important;
+        }
+        
+        /* ========================================
+           RESPONSIVE ADJUSTMENTS
+           ======================================== */
+        
+        @media (max-width: 360px) {
+            .bottom-nav {
+                height: 65px;
+                padding: 0 4px;
+            }
+            
+            .bottom-nav-item {
+                max-width: 60px;
+            }
+            
+            .scan-nav-item {
+                width: 55px !important;
+                height: 55px !important;
+                min-width: 55px !important;
+                max-width: 55px !important;
+                transform: translateY(-18px) !important;
+            }
+            
+            .scan-nav-item .bottom-nav-icon {
+                font-size: 22px !important;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .bottom-nav {
+                height: 65px;
+            }
+        }
+        
+        /* ========================================
+           QR SCANNER MODAL STYLES
+           ======================================== */
+        
+        #qrScannerModal .modal-content {
+            background: rgba(26, 26, 46, 0.98) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+        }
+        
+        #qrScannerModal .modal-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 16px 20px;
+        }
+        
+        #qrScannerModal .modal-title {
+            color: #fff;
+            font-weight: 600;
+        }
+        
+        #qrScannerModal .modal-body {
+            padding: 20px;
+            background: transparent;
+        }
+        
+        #qrScannerModal .modal-footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 16px 20px;
+        }
+        
+        #qr-reader {
+            width: 100%;
+            max-width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        #qr-reader video {
+            border-radius: 12px;
+        }
+        
+        #qr-reader__scan_region {
+            background: transparent !important;
+        }
+        
+        #qr-reader__dashboard {
+            display: none !important;
+        }
+        
+        /* Glass card for modal */
+        .glass-card {
+            background: rgba(26, 26, 46, 0.95) !important;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        
+        /* ========================================
+           CONTENT PADDING FOR BOTTOM NAV
+           ======================================== */
+        
+        .content-wrapper {
+            padding-bottom: 90px;
+        }
+        
+        /* Hide bottom nav on admin pages */
+        .admin-page .bottom-nav {
+            display: none !important;
+        }
+    </style>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="main-container">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'dashboard' %}">
+                <i class="fas fa-user-clock"></i> ADMS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'dashboard' %}"><i class="fas fa-tachometer-alt me-1"></i>Dashboard</a>
+                    </li>
+                    {% if user.is_staff %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'admin_attendance' %}"><i class="fas fa-qrcode me-1"></i>QR Session</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'employees' %}"><i class="fas fa-users me-1"></i>Employees</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'attendance' %}"><i class="fas fa-calendar-check me-1"></i>Attendance</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'analytics:dashboard' %}"><i class="fas fa-chart-line me-1"></i>Analytics</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'settings_app:settings_dashboard' %}"><i class="fas fa-cogs me-1"></i>Settings</a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'user_dashboard' %}"><i class="fas fa-qrcode me-1"></i>Mark Attendance</a>
+                        </li>
+                    {% endif %}
+                </ul>
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user me-1"></i>{{ user.username }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="{% url 'logout' %}"><i class="fas fa-sign-out-alt me-1"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <div class="container-fluid content-wrapper">
+        {% block content %}
+        {% endblock %}
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom Scripts -->
+    <script>
+    // Highlight current active page in navigation
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentPath = window.location.pathname;
+        const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+        
+        navLinks.forEach(link => {
+            if (link.getAttribute('href') === currentPath) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+    });
+    </script>
+    {% block extra_js %}{% endblock %}
+
+    <!-- QR Scanner Library -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.4/html5-qrcode.min.js"></script>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        let html5QrCode = null;
+        let isScanning = false;
+
+        function openQRScanner() {
+            const modalElement = document.getElementById('qrScannerModal');
+            if (!modalElement) {
+                console.error('QR Scanner modal not found');
+                return;
+            }
+            
+            const modal = new bootstrap.Modal(modalElement);
+            modal.show();
+        }
+
+        // Initialize QR scanner when modal is shown
+        document.addEventListener('DOMContentLoaded', function() {
+            const modalElement = document.getElementById('qrScannerModal');
+            
+            if (modalElement) {
+                modalElement.addEventListener('shown.bs.modal', function() {
+                    startQRScanner();
+                });
+
+                modalElement.addEventListener('hidden.bs.modal', function() {
+                    stopQRScanner();
+                });
+            }
+        });
+
+        function startQRScanner() {
+            const qrReaderElement = document.getElementById('qr-reader');
+            if (!qrReaderElement) {
+                console.error('QR reader element not found');
+                return;
+            }
+
+            // Clear previous content
+            qrReaderElement.innerHTML = '';
+
+            try {
+                html5QrCode = new Html5Qrcode("qr-reader");
+                
+                const config = {
+                    fps: 10,
+                    qrbox: { width: 250, height: 250 },
+                    aspectRatio: 1.0
+                };
+
+                html5QrCode.start(
+                    { facingMode: "environment" },
+                    config,
+                    onScanSuccess,
+                    onScanError
+                ).then(() => {
+                    isScanning = true;
+                    console.log('QR scanner started successfully');
+                }).catch(err => {
+                    console.error('Error starting QR scanner:', err);
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Camera Error',
+                        text: 'Unable to access camera. Please ensure camera permissions are granted.',
+                        confirmButtonText: 'OK'
+                    });
+                });
+            } catch (error) {
+                console.error('Error initializing QR scanner:', error);
+            }
+        }
+
+        function stopQRScanner() {
+            if (html5QrCode && isScanning) {
+                html5QrCode.stop().then(() => {
+                    isScanning = false;
+                    console.log('QR scanner stopped');
+                }).catch(err => {
+                    console.error('Error stopping QR scanner:', err);
+                });
+            }
+        }
+
+        function onScanSuccess(decodedText, decodedResult) {
+            console.log('QR Code detected:', decodedText);
+            
+            // Stop scanner
+            stopQRScanner();
+            
+            // Close modal
+            const modalElement = document.getElementById('qrScannerModal');
+            const modal = bootstrap.Modal.getInstance(modalElement);
+            if (modal) {
+                modal.hide();
+            }
+
+            // Show loading
+            Swal.fire({
+                title: 'Processing...',
+                text: 'Verifying QR code...',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            // Send to Django backend
+            fetch('{% url "scan_qr_code" %}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: JSON.stringify({ qr_code: decodedText })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success!',
+                        text: data.message || 'Attendance marked successfully!',
+                        showConfirmButton: false,
+                        timer: 2000
+                    }).then(() => {
+                        location.reload();
+                    });
+                } else if (data.status === 'info') {
+                    Swal.fire({
+                        icon: 'info',
+                        title: 'Info',
+                        text: data.message || 'Attendance already marked.',
+                        confirmButtonText: 'OK'
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: data.message || 'Failed to mark attendance.',
+                        confirmButtonText: 'OK'
+                    });
+                }
+            })
+            .catch(error => {
+                console.error('Network error:', error);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Network Error',
+                    text: 'Could not connect to the server. Please try again.',
+                    confirmButtonText: 'OK'
+                });
+            });
+        }
+
+        function onScanError(error) {
+            // Ignore errors during scanning (no QR code found)
+            // console.warn('QR scan error:', error);
+        }
+
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+    </script>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+        <a href="{% url 'user_dashboard' %}" class="bottom-nav-item {% if request.resolver_match.url_name == 'user_dashboard' %}active{% endif %}">
+            <i class="fas fa-home bottom-nav-icon"></i>
+            <span class="bottom-nav-label">Home</span>
+        </a>
+        <a href="{% url 'employee_attendance_history' %}" class="bottom-nav-item {% if request.resolver_match.url_name == 'employee_attendance_history' %}active{% endif %}">
+            <i class="fas fa-history bottom-nav-icon"></i>
+            <span class="bottom-nav-label">Logs</span>
+        </a>
+        <button type="button" class="bottom-nav-item scan-nav-item" onclick="openQRScanner()">
+            <i class="fas fa-qrcode bottom-nav-icon"></i>
+            <span class="bottom-nav-label">Scan</span>
+        </button>
+        <a href="{% url 'employee_leave_portal' %}" class="bottom-nav-item {% if request.resolver_match.url_name == 'employee_leave_portal' %}active{% endif %}">
+            <i class="fas fa-umbrella-beach bottom-nav-icon"></i>
+            <span class="bottom-nav-label">Leave</span>
+        </a>
+        <a href="{% url 'employee_profile' %}" class="bottom-nav-item {% if request.resolver_match.url_name == 'employee_profile' %}active{% endif %}">
+            <i class="fas fa-user bottom-nav-icon"></i>
+            <span class="bottom-nav-label">Profile</span>
+        </a>
+    </nav>
+
+    <!-- QR Scanner Modal -->
+    <div class="modal fade" id="qrScannerModal" tabindex="-1" aria-labelledby="qrScannerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content glass-card">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="qrScannerModalLabel">
+                        <i class="fas fa-qrcode me-2"></i>Scan QR Code
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="qr-reader" style="width: 100%; min-height: 250px;"></div>
+                    <p class="text-center text-white-50 mt-3 mb-0" style="font-size: 0.85rem;">
+                        Point your camera at the QR code
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance - HR ADMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --sidebar-width: 260px;
+            --navbar-height: 70px;
+            --bg-color: #0B1120;
+            --sidebar-bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.6);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --accent-cyan: #06b6d4;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-color);
+            color: var(--text-primary);
+        }
+        
+        .layout-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--card-border);
+            padding: 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+        }
+        
+        .top-navbar {
+            height: var(--navbar-height);
+            background: var(--sidebar-bg);
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 32px;
+        }
+        
+        .navbar-left {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .navbar-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .navbar-subtitle {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 18px;
+            height: 18px;
+            background: var(--accent-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        .user-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 12px;
+        }
+        
+        .content-area {
+            padding: 24px 32px;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+        
+        .page-header-left h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        
+        .page-header-left p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .btn-export {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: transparent;
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        
+        .btn-export:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.2s;
+        }
+        
+        .stat-card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .stat-icon.green {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-emerald);
+        }
+        
+        .stat-icon.yellow {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-amber);
+        }
+        
+        .stat-icon.red {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--accent-red);
+        }
+        
+        .stat-icon.blue {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent-blue);
+        }
+        
+        .stat-info h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        
+        .stat-info p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        
+        .filters-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+        
+        .search-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .search-input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 10px 14px;
+            width: 200px;
+        }
+        
+        .search-input-wrapper input {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-size: 14px;
+            outline: none;
+            width: 100%;
+        }
+        
+        .date-picker {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .filter-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-pill {
+            padding: 6px 14px;
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .filter-pill:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+        
+        .filter-pill.active {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+        
+        .table-container {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .data-table th {
+            text-align: left;
+            padding: 14px 16px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--card-border);
+            letter-spacing: 0.05em;
+            background: rgba(15, 23, 42, 0.5);
+        }
+        
+        .data-table td {
+            padding: 14px 16px;
+            font-size: 13px;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        .data-table tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+        .employee-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .employee-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 12px;
+        }
+        
+        .work-hours {
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+        
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-badge.present {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-emerald);
+        }
+        
+        .status-badge.late {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-amber);
+        }
+        
+        .status-badge.absent {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--accent-red);
+        }
+        
+        .status-badge.leave {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent-blue);
+        }
+        
+        .status-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+        
+        .action-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
+        
+        .pagination-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            padding: 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+        }
+        
+        .pagination-info {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .pagination {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .pagination-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid var(--card-border);
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        
+        .pagination-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .pagination-btn.active {
+            background: rgba(6, 182, 212, 0.2);
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+        }
+        
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+        
+        .brand-text {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+        
+        .brand-subtext {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+        
+        .sidebar-section {
+            padding: 16px 12px;
+        }
+        
+        .sidebar-section-title {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            padding: 0 12px;
+            margin-bottom: 8px;
+            letter-spacing: 0.05em;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-bottom: 4px;
+            transition: all 0.2s ease;
+            font-size: 14px;
+        }
+        
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+        
+        .nav-item.active {
+            background: rgba(6, 182, 212, 0.2);
+            color: var(--accent-cyan);
+        }
+        
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 300;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .toast {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            background: rgba(30, 41, 59, 0.95);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            max-width: 400px;
+        }
+        
+        .toast.success {
+            border-left: 3px solid var(--accent-emerald);
+        }
+        
+        .toast.error {
+            border-left: 3px solid var(--accent-red);
+        }
+        
+        .toast.info {
+            border-left: 3px solid var(--accent-cyan);
+        }
+        
+        .toast-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        
+        .toast.success .toast-icon {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-emerald);
+        }
+        
+        .toast.error .toast-icon {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--accent-red);
+        }
+        
+        .toast.info .toast-icon {
+            background: rgba(6, 182, 212, 0.15);
+            color: var(--accent-cyan);
+        }
+        
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .filters-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .content-area {
+                padding: 16px;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <div class="brand-logo"><i class="fas fa-users"></i></div>
+                    <div>
+                        <div class="brand-text">HR ADMS</div>
+                        <div class="brand-subtext">Admin Panel</div>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Main Menu</div>
+                <a href="{% url 'hr_dashboard' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="{% url 'hr_employees' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-users"></i></span>
+                    <span>Employees</span>
+                </a>
+                <a href="{% url 'hr_attendance' %}" class="nav-item active">
+                    <span class="nav-icon"><i class="fas fa-clock"></i></span>
+                    <span>Attendance</span>
+                </a>
+                <a href="{% url 'hr_leave_management' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-calendar-minus"></i></span>
+                    <span>Leave Requests</span>
+                </a>
+                <a href="{% url 'hr_departments' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-briefcase"></i></span>
+                    <span>Shift Management</span>
+                </a>
+                <a href="{% url 'hr_payroll' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-calendar-alt"></i></span>
+                    <span>Holiday Calendar</span>
+                </a>
+                <a href="{% url 'hr_reports' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-chart-bar"></i></span>
+                    <span>Reports</span>
+                </a>
+                <a href="{% url 'hr_performance' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-shield-alt"></i></span>
+                    <span>Audit Logs</span>
+                </a>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">System</div>
+                <a href="{% url 'hr_settings' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-cog"></i></span>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <nav class="top-navbar">
+                <div class="navbar-left">
+                    <div class="navbar-title">Attendance</div>
+                    <div class="navbar-subtitle">Saturday, February 28, 2026 — HR Administration System</div>
+                </div>
+                <div class="navbar-right">
+                    <div class="search-box" onclick="showToast('Search functionality coming soon', 'info')">
+                        <i class="fas fa-search"></i>
+                        <span>Search...</span>
+                    </div>
+                    <button class="icon-btn" onclick="showToast('No new notifications', 'info')">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">4</span>
+                    </button>
+                    <div class="user-menu" onclick="showToast('User menu coming soon', 'info')">
+                        <div class="user-avatar">H</div>
+                        <span class="user-name">HR Admin</span>
+                        <i class="fas fa-chevron-down" style="font-size: 10px; color: var(--text-secondary);"></i>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="content-area">
+                <div class="page-header">
+                    <div class="page-header-left">
+                        <h1>Attendance Management</h1>
+                        <p>Daily attendance records — 2026-02-28</p>
+                    </div>
+                    <button class="btn-export" onclick="exportAttendanceReport()">
+                        <i class="fas fa-download"></i> Export Report
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fas fa-user-check"></i></div>
+                        <div class="stat-info">
+                            <h3>9</h3>
+                            <p>Present</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon yellow"><i class="fas fa-clock"></i></div>
+                        <div class="stat-info">
+                            <h3>3</h3>
+                            <p>Late</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon red"><i class="fas fa-user-times"></i></div>
+                        <div class="stat-info">
+                            <h3>2</h3>
+                            <p>Absent</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fas fa-calendar-minus"></i></div>
+                        <div class="stat-info">
+                            <h3>1</h3>
+                            <p>On Leave</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filters-container">
+                    <div class="search-container" style="position: relative;">
+                        <div class="search-input-wrapper">
+                            <i class="fas fa-search" style="color: var(--text-secondary);"></i>
+                            <input type="text" id="searchInput" placeholder="Search employee..." oninput="handleSearch(this.value)">
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <div style="display: flex; align-items: center; gap: 8px; background: rgba(30, 41, 59, 0.8); border: 1px solid var(--card-border); border-radius: 8px; padding: 10px 14px; color: var(--text-secondary); font-size: 14px; cursor: pointer; position: relative;" onclick="toggleDatePicker()">
+                                <i class="fas fa-calendar" style="color: var(--text-secondary);"></i>
+                                <span id="dateDisplay">Select Date</span>
+                                <i class="fas fa-chevron-down" style="font-size: 10px;"></i>
+                            </div>
+                            <button class="btn-clear-date" onclick="clearDateFilter()" style="padding: 10px 14px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px; color: var(--accent-red); font-size: 14px; cursor: pointer; display: none;" id="clearDateBtn">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Custom Date Picker Dropdown -->
+                        <div id="customDatePicker" style="position: absolute; top: 60px; right: 0; background: rgba(15, 23, 42, 0.95); border: 1px solid var(--card-border); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.6); z-index: 1000; display: none; min-width: 320px; backdrop-filter: blur(10px);">
+                            <div style="padding: 20px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                                    <button onclick="changeMonth(-1)" style="background: transparent; border: none; color: var(--text-secondary); cursor: pointer; padding: 6px; border-radius: 4px; transition: all 0.2s;">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <div id="monthYear" style="color: var(--text-primary); font-weight: 600; font-size: 16px;">February 2026</div>
+                                    <button onclick="changeMonth(1)" style="background: transparent; border: none; color: var(--text-secondary); cursor: pointer; padding: 6px; border-radius: 4px; transition: all 0.2s;">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                                <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 12px;">
+                                    <div style="text-align: center; color: var(--text-secondary); font-size: 12px; font-weight: 600; padding: 8px;">Sun</div>
+                                    <div style="text-align: center; color: var(--text-secondary); font-size: 12px; font-weight: 600; padding: 8px;">Mon</div>
+                                    <div style="text-align: center; color: var(--text-secondary); font-size: 12px; font-weight: 600; padding: 8px;">Tue</div>
+                                    <div style="text-align: center; color: var(--text-secondary); font-size: 12px; font-weight: 600; padding: 8px;">Wed</div>
+                                    <div style="text-align: center; color: var(--text-secondary); font-size: 12px; font-weight: 600; padding: 8px;">Thu</div>
+                                    <div style="text-align: center; color: var(--text-secondary); font-size: 12px; font-weight: 600; padding: 8px;">Fri</div>
+                                    <div style="text-align: center; color: var(--text-secondary); font-size: 12px; font-weight: 600; padding: 8px;">Sat</div>
+                                </div>
+                                <div id="calendarGrid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;">
+                                    <!-- Calendar days will be generated here -->
+                                </div>
+                                <div style="display: flex; gap: 12px; margin-top: 16px;">
+                                    <button onclick="selectToday()" style="flex: 1; padding: 12px; background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(59, 130, 246, 0.4); border-radius: 8px; color: #3b82f6; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s;">Today</button>
+                                    <button onclick="clearDateFilter()" style="flex: 1; padding: 12px; background: transparent; border: 1px solid var(--card-border); border-radius: 8px; color: var(--text-secondary); font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s;">Clear</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="filter-pills">
+                        <span class="filter-pill active" onclick="filterByDept('All', this)">All</span>
+                        <span class="filter-pill" onclick="filterByDept('Engineering', this)">Engineering</span>
+                        <span class="filter-pill" onclick="filterByDept('Marketing', this)">Marketing</span>
+                        <span class="filter-pill" onclick="filterByDept('HR', this)">HR</span>
+                        <span class="filter-pill" onclick="filterByDept('Finance', this)">Finance</span>
+                        <span class="filter-pill" onclick="filterByDept('Operations', this)">Operations</span>
+                        <span class="filter-pill" onclick="filterByDept('Sales', this)">Sales</span>
+                    </div>
+                </div>
+                
+                <div class="filters-container" style="margin-top: -8px;">
+                    <div class="filter-pills">
+                        <span class="filter-pill active" onclick="filterByStatus('All', this)">All Status</span>
+                        <span class="filter-pill" onclick="filterByStatus('Present', this)">Present</span>
+                        <span class="filter-pill" onclick="filterByStatus('Late', this)">Late</span>
+                        <span class="filter-pill" onclick="filterByStatus('Absent', this)">Absent</span>
+                        <span class="filter-pill" onclick="filterByStatus('Leave', this)">Leave</span>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Department</th>
+                                <th>Date</th>
+                                <th>Check In</th>
+                                <th>Check Out</th>
+                                <th>Work Hours</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTableBody">
+                            <tr data-dept="Engineering" data-status="Present">
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="employee-avatar" style="background: linear-gradient(135deg, #06b6d4, #0891b2);">ET</div>
+                                        <span>Emma Thompson</span>
+                                    </div>
+                                </td>
+                                <td>Engineering</td>
+                                <td>2026-03-07</td>
+                                <td>08:45</td>
+                                <td>17:30</td>
+                                <td class="work-hours">8h 45m</td>
+                                <td><span class="status-badge present">Present</span></td>
+                                <td><button class="action-btn" onclick="editRecord('Emma Thompson')"><i class="fas fa-edit"></i></button></td>
+                            </tr>
+                            <tr data-dept="Marketing" data-status="Late">
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="employee-avatar" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">JW</div>
+                                        <span>James Wilson</span>
+                                    </div>
+                                </td>
+                                <td>Marketing</td>
+                                <td>2026-03-07</td>
+                                <td>09:22</td>
+                                <td>18:15</td>
+                                <td class="work-hours">8h 53m</td>
+                                <td><span class="status-badge late">Late</span></td>
+                                <td><button class="action-btn" onclick="editRecord('James Wilson')"><i class="fas fa-edit"></i></button></td>
+                            </tr>
+                            <tr data-dept="HR" data-status="Leave">
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="employee-avatar" style="background: linear-gradient(135deg, #10b981, #059669);">SC</div>
+                                        <span>Sarah Chen</span>
+                                    </div>
+                                </td>
+                                <td>HR</td>
+                                <td>2026-03-07</td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td><span class="status-badge leave">Leave</span></td>
+                                <td><button class="action-btn" onclick="editRecord('Sarah Chen')"><i class="fas fa-edit"></i></button></td>
+                            </tr>
+                            <tr data-dept="Finance" data-status="Present">
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="employee-avatar" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">MB</div>
+                                        <span>Michael Brown</span>
+                                    </div>
+                                </td>
+                                <td>Finance</td>
+                                <td>2026-03-07</td>
+                                <td>08:00</td>
+                                <td>17:00</td>
+                                <td class="work-hours">9h 00m</td>
+                                <td><span class="status-badge present">Present</span></td>
+                                <td><button class="action-btn" onclick="editRecord('Michael Brown')"><i class="fas fa-edit"></i></button></td>
+                            </tr>
+                            <tr data-dept="Operations" data-status="Leave">
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="employee-avatar" style="background: linear-gradient(135deg, #f59e0b, #d97706);">JD</div>
+                                        <span>Jessica Davis</span>
+                                    </div>
+                                </td>
+                                <td>Operations</td>
+                                <td>2026-02-28</td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td><span class="status-badge leave">Leave</span></td>
+                                <td><button class="action-btn" onclick="editRecord('Jessica Davis')"><i class="fas fa-edit"></i></button></td>
+                            </tr>
+                            <tr data-dept="Sales" data-status="Present">
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="employee-avatar" style="background: linear-gradient(135deg, #ef4444, #dc2626);">RM</div>
+                                        <span>Robert Martinez</span>
+                                    </div>
+                                </td>
+                                <td>Sales</td>
+                                <td>2026-02-28</td>
+                                <td>08:05</td>
+                                <td>18:00</td>
+                                <td class="work-hours">8h 55m</td>
+                                <td><span class="status-badge present">Present</span></td>
+                                <td><button class="action-btn" onclick="editRecord('Robert Martinez')"><i class="fas fa-edit"></i></button></td>
+                            </tr>
+                            <tr data-dept="Engineering" data-status="Present">
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="employee-avatar" style="background: linear-gradient(135deg, #06b6d4, #0891b2);">LA</div>
+                                        <span>Lisa Anderson</span>
+                                    </div>
+                                </td>
+                                <td>Engineering</td>
+                                <td>2026-02-28</td>
+                                <td>08:30</td>
+                                <td>17:45</td>
+                                <td class="work-hours">9h 15m</td>
+                                <td><span class="status-badge present">Present</span></td>
+                                <td><button class="action-btn" onclick="editRecord('Lisa Anderson')"><i class="fas fa-edit"></i></button></td>
+                            </tr>
+                            <tr data-dept="Marketing" data-status="Late">
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="employee-avatar" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">DT</div>
+                                        <span>David Taylor</span>
+                                    </div>
+                                </td>
+                                <td>Marketing</td>
+                                <td>2026-02-28</td>
+                                <td>09:45</td>
+                                <td>18:30</td>
+                                <td class="work-hours">8h 45m</td>
+                                <td><span class="status-badge late">Late</span></td>
+                                <td><button class="action-btn" onclick="editRecord('David Taylor')"><i class="fas fa-edit"></i></button></td>
+                            </tr>
+                            <tr data-dept="Finance" data-status="Present">
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="employee-avatar" style="background: linear-gradient(135deg, #10b981, #059669);">AW</div>
+                                        <span>Amanda White</span>
+                                    </div>
+                                </td>
+                                <td>Finance</td>
+                                <td>2026-02-28</td>
+                                <td>08:55</td>
+                                <td>17:55</td>
+                                <td class="work-hours">9h 00m</td>
+                                <td><span class="status-badge present">Present</span></td>
+                                <td><button class="action-btn" onclick="editRecord('Amanda White')"><i class="fas fa-edit"></i></button></td>
+                            </tr>
+                            <tr data-dept="Engineering" data-status="Present">
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="employee-avatar" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">CL</div>
+                                        <span>Christopher Lee</span>
+                                    </div>
+                                </td>
+                                <td>Engineering</td>
+                                <td>2026-02-28</td>
+                                <td>08:20</td>
+                                <td>17:20</td>
+                                <td class="work-hours">9h 00m</td>
+                                <td><span class="status-badge present">Present</span></td>
+                                <td><button class="action-btn" onclick="editRecord('Christopher Lee')"><i class="fas fa-edit"></i></button></td>
+                            </tr>
+                            <tr data-dept="HR" data-status="Present">
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="employee-avatar" style="background: linear-gradient(135deg, #f59e0b, #d97706);">SJ</div>
+                                        <span>Susan Johnson</span>
+                                    </div>
+                                </td>
+                                <td>HR</td>
+                                <td>2026-02-28</td>
+                                <td>08:00</td>
+                                <td>17:00</td>
+                                <td class="work-hours">9h 00m</td>
+                                <td><span class="status-badge present">Present</span></td>
+                                <td><button class="action-btn" onclick="editRecord('Susan Johnson')"><i class="fas fa-edit"></i></button></td>
+                            </tr>
+                            <tr data-dept="Sales" data-status="Late">
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="employee-avatar" style="background: linear-gradient(135deg, #ef4444, #dc2626);">BW</div>
+                                        <span>Brian Wilson</span>
+                                    </div>
+                                </td>
+                                <td>Sales</td>
+                                <td>2026-02-28</td>
+                                <td>09:10</td>
+                                <td>18:00</td>
+                                <td class="work-hours">8h 50m</td>
+                                <td><span class="status-badge late">Late</span></td>
+                                <td><button class="action-btn" onclick="editRecord('Brian Wilson')"><i class="fas fa-edit"></i></button></td>
+                            </tr>
+                            
+                            <!-- Empty State Row -->
+                            <tr class="empty-state" id="emptyStateRow" style="display: none;">
+                                <td colspan="8">
+                                    <div style="text-align: center; padding: 60px 20px;">
+                                        <div style="width: 64px; height: 64px; background: rgba(30, 41, 59, 0.8); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: var(--text-secondary); font-size: 24px;">
+                                            <i class="fas fa-calendar-times"></i>
+                                        </div>
+                                        <h3 style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">No attendance records found</h3>
+                                        <p style="font-size: 14px; color: var(--text-secondary);">No records match the selected filter or search query.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="pagination-container">
+                    <div class="pagination-info" id="paginationInfo">Showing 1-10 of 12 records</div>
+                    <div class="pagination">
+                        <button class="pagination-btn" id="prevBtn" onclick="changePage('prev')">
+                            <i class="fas fa-chevron-left" style="font-size: 11px;"></i>
+                        </button>
+                        <button class="pagination-btn active" id="page1" onclick="changePage(1)">1</button>
+                        <button class="pagination-btn" id="page2" onclick="changePage(2)">2</button>
+                        <button class="pagination-btn" id="nextBtn" onclick="changePage('next')">
+                            <i class="fas fa-chevron-right" style="font-size: 11px;"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Edit Attendance Modal -->
+    <div class="modal-overlay" id="editAttendanceModal" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000;">
+        <div class="modal-container" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; width: 90%; max-width: 500px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);">
+            <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--card-border);">
+                <h3 class="modal-title" style="font-size: 18px; font-weight: 600; color: var(--text-primary);">Edit Attendance Record</h3>
+                <button class="modal-close" onclick="closeEditAttendanceModal()" style="width: 32px; height: 32px; border-radius: 8px; border: none; background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s ease;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="editAttendanceForm" onsubmit="handleEditAttendance(event)">
+                <div class="modal-body" style="padding: 24px;">
+                    <input type="hidden" id="editEmployeeName">
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label class="form-label" style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: var(--text-primary);">Employee Name</label>
+                        <input type="text" class="form-input" id="editNameDisplay" readonly style="width: 100%; padding: 12px 16px; border: 1px solid var(--card-border); border-radius: 8px; background: rgba(30, 41, 59, 0.8); color: var(--text-primary); font-size: 14px;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label class="form-label" style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: var(--text-primary);">Department</label>
+                        <input type="text" class="form-input" id="editDepartmentDisplay" readonly style="width: 100%; padding: 12px 16px; border: 1px solid var(--card-border); border-radius: 8px; background: rgba(30, 41, 59, 0.8); color: var(--text-primary); font-size: 14px;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label class="form-label" style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: var(--text-primary);">Date</label>
+                        <input type="date" class="form-input" id="editDate" required style="width: 100%; padding: 12px 16px; border: 1px solid var(--card-border); border-radius: 8px; background: rgba(30, 41, 59, 0.8); color: var(--text-primary); font-size: 14px;">
+                    </div>
+                    <div class="form-row" style="display: flex; gap: 16px;">
+                        <div class="form-group" style="margin-bottom: 16px; flex: 1;">
+                            <label class="form-label" style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: var(--text-primary);">Check In</label>
+                            <input type="time" class="form-input" id="editCheckIn" required style="width: 100%; padding: 12px 16px; border: 1px solid var(--card-border); border-radius: 8px; background: rgba(30, 41, 59, 0.8); color: var(--text-primary); font-size: 14px;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 16px; flex: 1;">
+                            <label class="form-label" style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: var(--text-primary);">Check Out</label>
+                            <input type="time" class="form-input" id="editCheckOut" required style="width: 100%; padding: 12px 16px; border: 1px solid var(--card-border); border-radius: 8px; background: rgba(30, 41, 59, 0.8); color: var(--text-primary); font-size: 14px;">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label class="form-label" style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: var(--text-primary);">Status</label>
+                        <select class="form-select" id="editStatus" required style="width: 100%; padding: 12px 16px; border: 1px solid var(--card-border); border-radius: 8px; background: rgba(30, 41, 59, 0.8); color: var(--text-primary); font-size: 14px; cursor: pointer;">
+                            <option value="Present">Present</option>
+                            <option value="Late">Late</option>
+                            <option value="Absent">Absent</option>
+                            <option value="Leave">Leave</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label class="form-label" style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: var(--text-primary);">Notes</label>
+                        <textarea class="form-input" id="editNotes" rows="3" placeholder="Add notes..." style="width: 100%; padding: 12px 16px; border: 1px solid var(--card-border); border-radius: 8px; background: rgba(30, 41, 59, 0.8); color: var(--text-primary); font-size: 14px; resize: vertical;"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 12px; padding: 20px 24px; border-top: 1px solid var(--card-border); background: rgba(30, 41, 59, 0.5);">
+                    <button type="button" class="btn-secondary" onclick="closeEditAttendanceModal()" style="padding: 10px 20px; background: transparent; border: 1px solid var(--card-border); border-radius: 8px; color: var(--text-secondary); font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s ease;">Cancel</button>
+                    <button type="submit" class="btn-submit" style="padding: 10px 20px; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald)); border: none; border-radius: 8px; color: white; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s ease;">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+    
+    <script>
+        // Current filters and pagination
+        let currentDept = 'All';
+        let currentStatus = 'All';
+        let currentDate = '';
+        let currentPage = 1;
+        const rowsPerPage = 10;
+        let allRows = [];
+        
+        // Custom Date Picker Variables
+        let currentMonth = 1; // February (0-indexed)
+        let currentYear = 2026;
+        let selectedDate = null;
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            allRows = Array.from(document.querySelectorAll('#attendanceTableBody tr[data-dept]'));
+            applyFilters();
+            
+            // Close date picker when clicking outside
+            document.addEventListener('click', function(event) {
+                const picker = document.getElementById('customDatePicker');
+                const dateButton = event.target.closest('[onclick="toggleDatePicker()"]');
+                
+                if (!picker.contains(event.target) && !dateButton) {
+                    picker.style.display = 'none';
+                }
+            });
+        });
+        
+        // Toast System
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icon = type === 'success' ? 'check-circle' : 
+                        type === 'error' ? 'exclamation-circle' : 'info-circle';
+            
+            toast.innerHTML = `
+                <div class="toast-icon"><i class="fas fa-${icon}"></i></div>
+                <span>${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideIn 0.3s ease reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+        
+        // Filter by Department
+        function filterByDept(dept, element) {
+            currentDept = dept;
+            currentPage = 1;
+            element.parentElement.querySelectorAll('.filter-pill').forEach(pill => pill.classList.remove('active'));
+            element.classList.add('active');
+            applyFilters();
+            showToast(`Department: ${dept}`, 'info');
+        }
+        
+        // Filter by Status
+        function filterByStatus(status, element) {
+            currentStatus = status;
+            currentPage = 1;
+            element.parentElement.querySelectorAll('.filter-pill').forEach(pill => pill.classList.remove('active'));
+            element.classList.add('active');
+            applyFilters();
+            showToast(`Status: ${status}`, 'info');
+        }
+        
+        // Date filter functions
+        function toggleDatePicker() {
+            const picker = document.getElementById('customDatePicker');
+            picker.style.display = picker.style.display === 'none' ? 'block' : 'none';
+            if (picker.style.display === 'block') {
+                generateCalendar();
+            }
+        }
+        
+        function generateCalendar() {
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const today = new Date();
+            
+            // Update month/year display
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            document.getElementById('monthYear').textContent = `${monthNames[currentMonth]} ${currentYear}`;
+            
+            // Generate calendar days
+            const grid = document.getElementById('calendarGrid');
+            grid.innerHTML = '';
+            
+            // Add empty cells for days before month starts
+            for (let i = 0; i < firstDay; i++) {
+                const emptyCell = document.createElement('div');
+                grid.appendChild(emptyCell);
+            }
+            
+            // Days of the month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayCell = document.createElement('div');
+                dayCell.textContent = day;
+                dayCell.style.textAlign = 'center';
+                dayCell.style.padding = '12px';
+                dayCell.style.borderRadius = '8px';
+                dayCell.style.cursor = 'pointer';
+                dayCell.style.color = 'var(--text-primary)';
+                dayCell.style.fontSize = '14px';
+                dayCell.style.fontWeight = '500';
+                dayCell.style.transition = 'all 0.2s';
+                
+                // Check if this is today
+                if (currentYear === today.getFullYear() && currentMonth === today.getMonth() && day === today.getDate()) {
+                    dayCell.style.border = '2px solid var(--accent-cyan)';
+                    dayCell.style.background = 'rgba(6, 182, 212, 0.1)';
+                }
+                
+                // Check if this is the selected date
+                if (selectedDate && currentYear === selectedDate.getFullYear() && currentMonth === selectedDate.getMonth() && day === selectedDate.getDate()) {
+                    dayCell.style.background = '#3b82f6';
+                    dayCell.style.color = 'white';
+                    dayCell.style.boxShadow = '0 2px 8px rgba(59, 130, 246, 0.3)';
+                }
+                
+                dayCell.onmouseover = function() {
+                    if (!selectedDate || currentYear !== selectedDate.getFullYear() || currentMonth !== selectedDate.getMonth() || day !== selectedDate.getDate()) {
+                        this.style.background = 'rgba(59, 130, 246, 0.2)';
+                        this.style.transform = 'translateY(-1px)';
+                    }
+                };
+                
+                dayCell.onmouseout = function() {
+                    if (!selectedDate || currentYear !== selectedDate.getFullYear() || currentMonth !== selectedDate.getMonth() || day !== selectedDate.getDate()) {
+                        this.style.background = 'transparent';
+                        this.style.transform = 'translateY(0)';
+                    }
+                };
+                
+                // Create closure to capture the correct day value
+                dayCell.onclick = (function(dayValue) {
+                    return function() {
+                        selectDate(dayValue);
+                    };
+                })(day);
+                
+                grid.appendChild(dayCell);
+            }
+        }
+        
+        function selectDate(day) {
+            // Use UTC date to avoid timezone issues
+            selectedDate = new Date(Date.UTC(currentYear, currentMonth, day));
+            const dateStr = selectedDate.toISOString().split('T')[0];
+            currentDate = dateStr;
+            currentPage = 1;
+            
+            console.log('Date selected:', {
+                'year': currentYear,
+                'month': currentMonth,
+                'day': day,
+                'selectedDate': selectedDate,
+                'dateStr': dateStr,
+                'currentDate': currentDate
+            });
+            
+            // Update display
+            const dateDisplay = document.getElementById('dateDisplay');
+            const formattedDate = selectedDate.toLocaleDateString('en-US', { 
+                month: '2-digit', 
+                day: '2-digit', 
+                year: 'numeric' 
+            });
+            dateDisplay.textContent = formattedDate;
+            
+            // Show clear button
+            document.getElementById('clearDateBtn').style.display = 'flex';
+            
+            // Close picker
+            document.getElementById('customDatePicker').style.display = 'none';
+            
+            showToast(`Date: ${formattedDate}`, 'info');
+            applyFilters();
+        }
+        
+        function changeMonth(direction) {
+            currentMonth += direction;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            } else if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            generateCalendar();
+        }
+        
+        function selectToday() {
+            const today = new Date();
+            currentMonth = today.getMonth();
+            currentYear = today.getFullYear();
+            selectDate(today.getDate());
+        }
+        
+        function clearDateFilter() {
+            currentDate = '';
+            selectedDate = null;
+            document.getElementById('dateDisplay').textContent = 'Select Date';
+            document.getElementById('clearDateBtn').style.display = 'none';
+            document.getElementById('customDatePicker').style.display = 'none';
+            applyFilters();
+            showToast('Date filter cleared', 'info');
+        }
+        
+        // Apply all filters and pagination
+        function applyFilters() {
+            let filteredRows = [];
+            
+            allRows.forEach(row => {
+                const matchDept = currentDept === 'All' || row.dataset.dept === currentDept;
+                const matchStatus = currentStatus === 'All' || row.dataset.status === currentStatus;
+                
+                let matchDate = true;
+                if (currentDate !== '') {
+                    const rowDate = row.cells[2].textContent.trim();
+                    // Try different date formats
+                    const dateObj = new Date(currentDate);
+                    const formattedDate1 = dateObj.toISOString().split('T')[0]; // YYYY-MM-DD
+                    const formattedDate2 = dateObj.toLocaleDateString('en-US'); // MM/DD/YYYY
+                    const formattedDate3 = dateObj.toLocaleDateString('en-GB'); // DD/MM/YYYY
+                    
+                    console.log('Date comparison:', {
+                        'selectedDate': currentDate,
+                        'rowDate': rowDate,
+                        'formatted1': formattedDate1,
+                        'formatted2': formattedDate2,
+                        'formatted3': formattedDate3,
+                        'match1': rowDate === formattedDate1,
+                        'match2': rowDate === formattedDate2,
+                        'match3': rowDate === formattedDate3
+                    });
+                    
+                    matchDate = rowDate === formattedDate1 || rowDate === formattedDate2 || rowDate === formattedDate3;
+                }
+                
+                if (matchDept && matchStatus && matchDate) {
+                    filteredRows.push(row);
+                }
+            });
+            
+            console.log('Filtered rows count:', filteredRows.length);
+            
+            // Hide all rows first
+            allRows.forEach(row => row.style.display = 'none');
+            
+            // Show/hide empty state
+            const emptyState = document.getElementById('emptyStateRow');
+            if (filteredRows.length === 0) {
+                emptyState.style.display = 'table-row';
+                updatePaginationUI(0, 0, 1);
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            
+            // Calculate pagination
+            const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+            if (currentPage > totalPages) currentPage = totalPages;
+            
+            const start = (currentPage - 1) * rowsPerPage;
+            const end = Math.min(start + rowsPerPage, filteredRows.length);
+            
+            // Show rows for current page
+            for (let i = start; i < end; i++) {
+                filteredRows[i].style.display = '';
+            }
+            
+            updatePaginationUI(start + 1, end, filteredRows.length, totalPages);
+        }
+        
+        // Update pagination UI
+        function updatePaginationUI(start, end, total, totalPages) {
+            const info = document.getElementById('paginationInfo');
+            if (total === 0) {
+                info.textContent = 'No records found';
+            } else {
+                info.textContent = `Showing ${start}-${end} of ${total} records`;
+            }
+            
+            // Update page buttons
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            // Reset styles
+            [page1, page2].forEach(btn => {
+                btn.style.background = 'transparent';
+                btn.style.color = 'var(--text-secondary)';
+                btn.style.borderColor = 'var(--card-border)';
+            });
+            
+            // Highlight current page
+            if (currentPage === 1) {
+                page1.style.background = 'rgba(6, 182, 212, 0.2)';
+                page1.style.color = 'var(--accent-cyan)';
+                page1.style.borderColor = 'var(--accent-cyan)';
+            } else if (currentPage === 2) {
+                page2.style.background = 'rgba(6, 182, 212, 0.2)';
+                page2.style.color = 'var(--accent-cyan)';
+                page2.style.borderColor = 'var(--accent-cyan)';
+            }
+            
+            // Show/hide page 2 button based on total pages
+            page2.style.display = totalPages >= 2 ? '' : 'none';
+            nextBtn.style.display = totalPages > 1 ? '' : 'none';
+            
+            // Disable prev/next at boundaries
+            prevBtn.style.opacity = currentPage === 1 ? '0.5' : '1';
+            nextBtn.style.opacity = currentPage >= totalPages ? '0.5' : '1';
+        }
+        
+        // Change page
+        function changePage(page) {
+            const filteredRows = allRows.filter(row => {
+                const matchDept = currentDept === 'All' || row.dataset.dept === currentDept;
+                const matchStatus = currentStatus === 'All' || row.dataset.status === currentStatus;
+                
+                let matchDate = true;
+                if (currentDate !== '') {
+                    const rowDate = row.cells[2].textContent.trim();
+                    const dateObj = new Date(currentDate);
+                    const formattedDate1 = dateObj.toISOString().split('T')[0];
+                    const formattedDate2 = dateObj.toLocaleDateString('en-US');
+                    const formattedDate3 = dateObj.toLocaleDateString('en-GB');
+                    
+                    matchDate = rowDate === formattedDate1 || rowDate === formattedDate2 || rowDate === formattedDate3;
+                }
+                
+                return matchDept && matchStatus && matchDate;
+            });
+            
+            const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+            
+            if (page === 'prev') {
+                if (currentPage > 1) currentPage--;
+            } else if (page === 'next') {
+                if (currentPage < totalPages) currentPage++;
+            } else {
+                currentPage = page;
+            }
+            
+            applyFilters();
+            showToast(`Page ${currentPage}`, 'info');
+        }
+        
+        // Search
+        function handleSearch(query) {
+            const emptyState = document.getElementById('emptyStateRow');
+            
+            if (query.length > 1) {
+                let filteredRows = [];
+                allRows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    if (text.includes(query.toLowerCase())) {
+                        filteredRows.push(row);
+                    }
+                });
+                
+                // Hide all rows first
+                allRows.forEach(row => row.style.display = 'none');
+                
+                if (filteredRows.length === 0) {
+                    emptyState.style.display = 'table-row';
+                    updatePaginationUI(0, 0, 1);
+                } else {
+                    emptyState.style.display = 'none';
+                    currentPage = 1;
+                    const start = 0;
+                    const end = Math.min(rowsPerPage, filteredRows.length);
+                    for (let i = start; i < end; i++) {
+                        filteredRows[i].style.display = '';
+                    }
+                    updatePaginationUI(start + 1, end, filteredRows.length, Math.ceil(filteredRows.length / rowsPerPage));
+                }
+            } else if (query.length === 0) {
+                emptyState.style.display = 'none';
+                currentPage = 1;
+                applyFilters();
+            }
+        }
+        
+        // Export Report Function
+        function exportAttendanceReport() {
+            showToast('Generating attendance report...', 'info');
+            
+            // Get current filtered data
+            let filteredRows = [];
+            allRows.forEach(row => {
+                const matchDept = currentDept === 'All' || row.dataset.dept === currentDept;
+                const matchStatus = currentStatus === 'All' || row.dataset.status === currentStatus;
+                
+                let matchDate = true;
+                if (currentDate !== '') {
+                    const rowDate = row.cells[2].textContent.trim();
+                    const dateObj = new Date(currentDate);
+                    const formattedDate1 = dateObj.toISOString().split('T')[0];
+                    const formattedDate2 = dateObj.toLocaleDateString('en-US');
+                    const formattedDate3 = dateObj.toLocaleDateString('en-GB');
+                    
+                    matchDate = rowDate === formattedDate1 || rowDate === formattedDate2 || rowDate === formattedDate3;
+                }
+                
+                if (matchDept && matchStatus && matchDate) {
+                    filteredRows.push(row);
+                }
+            });
+            
+            // Create CSV content
+            let csvContent = 'Employee Name,Department,Date,Check In,Check Out,Work Hours,Status\n';
+            
+            filteredRows.forEach(row => {
+                const cells = row.cells;
+                const employeeName = cells[0].textContent.trim();
+                const department = cells[1].textContent.trim();
+                const date = cells[2].textContent.trim();
+                const checkIn = cells[3].textContent.trim();
+                const checkOut = cells[4].textContent.trim();
+                const workHours = cells[5].textContent.trim();
+                const status = cells[6].textContent.trim();
+                
+                csvContent += `"${employeeName}","${department}","${date}","${checkIn}","${checkOut}","${workHours}","${status}"\n`;
+            });
+            
+            // Create download link
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `attendance_report_${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showToast('Attendance report exported successfully!', 'success');
+        }
+        
+        // Edit record
+        function editRecord(name) {
+            // Find employee data from table
+            const rows = document.querySelectorAll('#attendanceTableBody tr[data-dept]');
+            let employeeData = null;
+            rows.forEach(row => {
+                if (row.textContent.includes(name)) {
+                    const cells = row.cells;
+                    employeeData = {
+                        name: name,
+                        department: row.dataset.dept,
+                        date: cells[2].textContent,
+                        checkIn: cells[3].textContent,
+                        checkOut: cells[4].textContent,
+                        status: row.dataset.status
+                    };
+                }
+            });
+            
+            if (employeeData) {
+                // Populate edit modal
+                document.getElementById('editEmployeeName').value = employeeData.name;
+                document.getElementById('editNameDisplay').value = employeeData.name;
+                document.getElementById('editDepartmentDisplay').value = employeeData.department;
+                document.getElementById('editDate').value = employeeData.date;
+                document.getElementById('editCheckIn').value = employeeData.checkIn;
+                document.getElementById('editCheckOut').value = employeeData.checkOut;
+                document.getElementById('editStatus').value = employeeData.status;
+                document.getElementById('editNotes').value = '';
+                
+                // Open modal
+                const modal = document.getElementById('editAttendanceModal');
+                modal.style.display = 'flex';
+            }
+        }
+        
+        // Modal functions
+        function closeEditAttendanceModal() {
+            const modal = document.getElementById('editAttendanceModal');
+            modal.style.display = 'none';
+            document.getElementById('editAttendanceForm').reset();
+        }
+        
+        function handleEditAttendance(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('editEmployeeName').value;
+            showToast(`Attendance record for "${name}" updated successfully!`, 'success');
+            closeEditAttendanceModal();
+        }
+        
+        // Modal event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Close modal on escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeEditAttendanceModal();
+                }
+            });
+            
+            // Close modal on overlay click
+            document.getElementById('editAttendanceModal').addEventListener('click', (e) => {
+                if (e.target === document.getElementById('editAttendanceModal')) {
+                    closeEditAttendanceModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

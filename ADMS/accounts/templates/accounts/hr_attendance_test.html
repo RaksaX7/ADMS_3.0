@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Test - HR ADMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --sidebar-width: 260px;
+            --navbar-height: 70px;
+            --bg-color: #0B1120;
+            --sidebar-bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.6);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --accent-cyan: #06b6d4;
+            --accent-emerald: #10b981;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-color);
+            color: var(--text-primary);
+        }
+        
+        .layout-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--card-border);
+            padding: 20px;
+        }
+        
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+        }
+        
+        .content-area {
+            padding: 24px 32px;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+        
+        .page-header-left h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        
+        .page-header-left p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .table-container {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .data-table th {
+            text-align: left;
+            padding: 14px 16px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--card-border);
+            letter-spacing: 0.05em;
+            background: rgba(15, 23, 42, 0.5);
+        }
+        
+        .data-table td {
+            padding: 14px 16px;
+            font-size: 13px;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        .data-table tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+        .action-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-bottom: 4px;
+            transition: all 0.2s ease;
+            font-size: 14px;
+        }
+        
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+        
+        .nav-item.active {
+            background: rgba(6, 182, 212, 0.2);
+            color: var(--accent-cyan);
+        }
+    </style>
+</head>
+<body>
+    <div class="layout-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <div class="brand-logo"><i class="fas fa-users"></i></div>
+                    <div>
+                        <div class="brand-text">HR ADMS</div>
+                        <div class="brand-subtext">Admin Panel</div>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Main Menu</div>
+                <a href="{% url 'hr_dashboard' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="{% url 'hr_employees' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-users"></i></span>
+                    <span>Employees</span>
+                </a>
+                <a href="{% url 'hr_attendance' %}" class="nav-item active">
+                    <span class="nav-icon"><i class="fas fa-clock"></i></span>
+                    <span>Attendance</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <div class="content-area">
+                <div class="page-header">
+                    <div class="page-header-left">
+                        <h1>Attendance Management</h1>
+                        <p>Daily attendance records — 2026-02-28</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Department</th>
+                                <th>Date</th>
+                                <th>Check In</th>
+                                <th>Check Out</th>
+                                <th>Work Hours</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Emma Thompson</td>
+                                <td>Engineering</td>
+                                <td>2026-02-28</td>
+                                <td>08:45</td>
+                                <td>17:30</td>
+                                <td>8h 45m</td>
+                                <td>Present</td>
+                                <td><button class="action-btn" onclick="editRecord('Emma Thompson')"><i class="fas fa-edit"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td>James Wilson</td>
+                                <td>Marketing</td>
+                                <td>2026-02-28</td>
+                                <td>09:22</td>
+                                <td>18:15</td>
+                                <td>8h 53m</td>
+                                <td>Late</td>
+                                <td><button class="action-btn" onclick="editRecord('James Wilson')"><i class="fas fa-edit"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td>Sarah Chen</td>
+                                <td>HR</td>
+                                <td>2026-02-28</td>
+                                <td>08:00</td>
+                                <td>17:00</td>
+                                <td>9h 00m</td>
+                                <td>Present</td>
+                                <td><button class="action-btn" onclick="editRecord('Sarah Chen')"><i class="fas fa-edit"></i></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple edit function
+        function editRecord(name) {
+            alert('Editing record: ' + name);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Attendance Records - ADMS{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="mb-4">Attendance Records</h1>
+
+    <div class="glass-form mb-4">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label for="employee_query" class="form-label">Employee Name</label>
+                <input type="text" name="employee_query" id="employee_query" class="form-control" value="{{ request.GET.employee_query }}">
+            </div>
+            <div class="col-md-2">
+                <label for="start_date" class="form-label">Start Date</label>
+                <input type="date" name="start_date" id="start_date" class="form-control" value="{{ request.GET.start_date }}">
+            </div>
+            <div class="col-md-2">
+                <label for="end_date" class="form-label">End Date</label>
+                <input type="date" name="end_date" id="end_date" class="form-control" value="{{ request.GET.end_date }}">
+            </div>
+            <div class="col-md-2">
+                <label for="status" class="form-label">Status</label>
+                <select name="status" id="status" class="form-control">
+                    <option value="" {% if not request.GET.status %}selected{% endif %}>All</option>
+                    <option value="Present" {% if request.GET.status == 'Present' %}selected{% endif %}>Present</option>
+                    <option value="Late" {% if request.GET.status == 'Late' %}selected{% endif %}>Late</option>
+                    <option value="Absent" {% if request.GET.status == 'Absent' %}selected{% endif %}>Absent</option>
+                </select>
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <div class="w-100">
+                    <button type="submit" class="btn btn-primary w-100 mb-2">Filter</button>
+                    <a href="{% url 'attendance' %}" class="btn btn-danger w-100">Clear</a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="glass-table-container">
+        <div class="table-responsive">
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Time In</th>
+                        <th>Time Out</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in attendance_records %}
+                    <tr>
+                        <td>{{ record.employee.user.get_full_name|default:record.employee.user.username }}</td>
+                        <td>{{ record.date|date:"Y-m-d" }}</td>
+                        <td>
+                            <span class="badge 
+                                {% if record.status == 'Present' %}bg-success
+                                {% elif record.status == 'Late' %}bg-warning
+                                {% else %}bg-danger
+                                {% endif %}">
+                                {{ record.status }}
+                            </span>
+                        </td>
+                        <td>{{ record.time|time:"H:i:s" }}</td>
+                        <td>{{ record.time_out|time:"H:i:s"|default:"N/A" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center">No attendance records found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="mt-4 text-center">
+        <a href="{% url 'generate_report' %}" class="btn btn-info">Generate Report</a>
+    </div>
+</div>
+{% endblock %}

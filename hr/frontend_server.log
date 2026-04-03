@@ -1,0 +1,20 @@
+
+> @figma/my-make-file@0.0.1 dev
+> vite
+
+[2m4:14:43 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m Re-optimizing dependencies because vite config has changed
+
+  [32m[1mVITE[22m v6.3.5[39m  [2mready in [0m[1m2992[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+[2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+[2m4:27:38 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\backup\5\CODE\hr\src\app\components\ManagerLayout.tsx, /src/styles/index.css[22m
+[2m4:29:17 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\backup\5\CODE\hr\src\app\pages\ManagerDashboard\index.tsx, /src/styles/index.css[22m
+[2m4:29:34 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\backup\5\CODE\hr\src\app\pages\ManagerDashboard\SubPages.tsx, /src/styles/index.css[22m
+[2m4:33:01 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\backup\5\CODE\hr\src\app\pages\ManagerDashboard\ManagerApprovals.tsx, /src/styles/index.css[22m
+[2m4:44:27 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\backup\5\CODE\hr\src\app\pages\ManagerDashboard\SubPages.tsx, /src/styles/index.css[22m
+[2m5:07:51 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/routes.tsx, /src/styles/index.css[22m
+[2m5:07:51 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [33mhmr invalidate [39m[2m/src/app/routes.tsx[22m Could not Fast Refresh ("router" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2m5:07:51 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/App.tsx, /src/styles/index.css[22m
+[2m5:15:58 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\backup\5\CODE\hr\src\app\pages\EmployeeDashboard\index.tsx, /src/styles/index.css[22m
+[2m5:16:14 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/D:\backup\5\CODE\hr\src\app\pages\EmployeeDashboard\index.tsx, /src/styles/index.css[22m

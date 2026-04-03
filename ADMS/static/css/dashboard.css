@@ -1,0 +1,289 @@
+/* Admin Dashboard Specific Styles */
+.glass-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    font-weight: 500;
+}
+
+.glass-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: white;
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.glass-btn-primary {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(37, 99, 235, 0.2));
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+.glass-btn-primary:hover {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(37, 99, 235, 0.3));
+}
+
+.glass-btn-info {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(79, 70, 229, 0.2));
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+.glass-btn-success {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(22, 163, 74, 0.2));
+    border-color: rgba(34, 197, 94, 0.3);
+}
+
+.glass-btn-warning {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.2));
+    border-color: rgba(251, 191, 36, 0.3);
+}
+
+.glass-stat {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.glass-stat:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.glass-stat-icon {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.glass-stat-icon-present {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.3), rgba(22, 163, 74, 0.3));
+}
+
+.glass-stat-icon-absent {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.3), rgba(220, 38, 38, 0.3));
+}
+
+.glass-stat-icon-late {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.3), rgba(245, 158, 11, 0.3));
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.glass-avatar {
+    width: 5rem;
+    height: 5rem;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(37, 99, 235, 0.3));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.activity-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 0.75rem;
+    font-size: 1rem;
+    color: white;
+}
+
+.activity-icon-success {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.3), rgba(22, 163, 74, 0.3));
+}
+
+.activity-content {
+    flex: 1;
+}
+
+.text-white-50 {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.text-white {
+    color: white !important;
+}
+
+@media (max-width: 992px) {
+    .d-flex.flex-column.flex-lg-row {
+        flex-direction: column !important;
+    }
+
+    .flex-shrink-0 {
+        min-width: 0 !important;
+    }
+
+    .glass-dashboard {
+        padding: 1rem;
+    }
+
+    .glass-card {
+        padding: 1rem;
+    }
+}
+
+/* Fix black text to white in admin attendance page */
+.admin-dashboard .text-secondary,
+.admin-dashboard .text-muted,
+.admin-dashboard .form-label,
+.admin-dashboard table.table-dark th,
+.admin-dashboard table.table-dark td,
+.admin-dashboard p.text-muted {
+    color: white !important;
+}
+
+.admin-dashboard .text-secondary {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.admin-dashboard .text-muted {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.admin-dashboard .form-label {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.admin-dashboard .badge {
+    color: #000 !important; /* Keep badge text dark for contrast */
+}
+
+.admin-dashboard .btn {
+    color: white !important;
+}
+
+.admin-dashboard .form-control {
+    color: white !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.admin-dashboard .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.admin-dashboard .form-control:focus {
+    color: white !important;
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25) !important;
+}
+
+.admin-dashboard small {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.admin-dashboard code {
+    color: #ff6b6b !important;
+    background-color: rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Specifically target the stat card labels */
+.admin-dashboard .glass-card p.text-muted.small,
+.admin-dashboard .glass-card .text-muted.small.mb-0 {
+    color: white !important;
+    opacity: 0.8;
+}
+
+/* Target the "Present Today", "Late Arrivals", "Absent", "Total Employees" text */
+.admin-dashboard .glass-card .text-muted {
+    color: white !important;
+    font-weight: 500 !important;
+}
+
+/* Ultra-specific targeting for the stat card labels */
+.admin-dashboard .row.mb-4 .col-lg-3.col-md-6 .glass-card p.text-muted.small.mb-0,
+.admin-dashboard .row.mb-4 .col-lg-3.col-md-6.mb-3 .glass-card p.text-muted.small.mb-0,
+.admin-dashboard .glass-card.text-center p.text-muted.small.mb-0 {
+    color: white !important;
+    opacity: 0.9 !important;
+    font-weight: 400 !important;
+}
+
+/* Force white color on all text within glass cards in admin dashboard */
+.admin-dashboard .glass-card * {
+    color: white !important;
+}
+
+/* But keep the colored icons and badges their original colors */
+.admin-dashboard .glass-card i.fa-2x,
+.admin-dashboard .glass-card .badge {
+    color: inherit !important;
+}
+
+/* Direct targeting by content - this should work */
+.admin-dashboard .glass-card p.text-muted.small.mb-0:contains("Present Today"),
+.admin-dashboard .glass-card p.text-muted.small.mb-0:contains("Late Arrivals"),
+.admin-dashboard .glass-card p.text-muted.small.mb-0:contains("Absent"),
+.admin-dashboard .glass-card p.text-muted.small.mb-0:contains("Total Employees") {
+    color: white !important;
+    opacity: 1 !important;
+    font-weight: 600 !important;
+}
+
+/* Nuclear option: Target the exact text content */
+.admin-dashboard .glass-card p.text-muted.small.mb-0 {
+    color: white !important;
+    opacity: 1 !important;
+    font-weight: 500 !important;
+    text-shadow: 0 0 0 white !important;
+    filter: brightness(1000%) !important;
+}
+
+/* Override Bootstrap's text-muted specifically */
+.text-muted {
+    color: white !important;
+}
+
+.admin-dashboard .text-muted {
+    color: white !important;
+    opacity: 0.8 !important;
+}
+
+/* But keep the colored icons and badges their original colors */
+.admin-dashboard .glass-card i.fa-2x,
+.admin-dashboard .glass-card .badge {
+    color: inherit !important;
+}

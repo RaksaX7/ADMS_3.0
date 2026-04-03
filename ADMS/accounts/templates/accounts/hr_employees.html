@@ -1,0 +1,459 @@
+{% extends 'accounts/base_hr.html' %}
+
+{% block title %}Employee Directory | HR Admin Panel{% endblock %}
+{% block header_title %}Employee Directory{% endblock %}
+{% block header_subtitle %}8 employees found{% endblock %}
+
+{% block content %}
+<div class="space-y-5 pb-6">
+
+    <!-- Header Actions -->
+    <div class="flex items-center justify-between">
+        <div>
+            <!-- Handled by base_hr.html title/subtitle block -->
+        </div>
+        <button class="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-white transition-all hover:opacity-90"
+                style="background: linear-gradient(135deg, #06b6d4, #0891b2);">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            Add Employee
+        </button>
+    </div>
+
+    <!-- Filters -->
+    <div class="flex items-center gap-3">
+        
+        <div class="relative flex-1 max-w-sm">
+            <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style="color: #3a6080;"></i>
+            <input type="text" placeholder="Search by name, email, or position…"
+                   class="w-full pl-9 pr-4 py-2.5 text-sm rounded-lg focus:outline-none"
+                   style="background: #0a1628; border: 1px solid #0f2a45; color: #cbd5e1;">
+        </div>
+
+        <div class="flex items-center gap-2">
+            <i data-lucide="filter" class="w-4 h-4" style="color: #3a6080;"></i>
+            
+            <button class="px-3 py-1.5 text-xs rounded-lg font-medium transition-all"
+                    style="background: rgba(6,182,212,0.15); color: #22d3ee; border: 1px solid rgba(6,182,212,0.3);">
+                All
+            </button>
+            <button class="px-3 py-1.5 text-xs rounded-lg font-medium transition-all"
+                    style="background: #0a1628; color: #4a7aa0; border: 1px solid #0f2a45;">
+                Engineering
+            </button>
+            <button class="px-3 py-1.5 text-xs rounded-lg font-medium transition-all"
+                    style="background: #0a1628; color: #4a7aa0; border: 1px solid #0f2a45;">
+                Marketing
+            </button>
+            <button class="px-3 py-1.5 text-xs rounded-lg font-medium transition-all"
+                    style="background: #0a1628; color: #4a7aa0; border: 1px solid #0f2a45;">
+                HR
+            </button>
+            <button class="px-3 py-1.5 text-xs rounded-lg font-medium transition-all"
+                    style="background: #0a1628; color: #4a7aa0; border: 1px solid #0f2a45;">
+                Finance
+            </button>
+            <button class="px-3 py-1.5 text-xs rounded-lg font-medium transition-all"
+                    style="background: #0a1628; color: #4a7aa0; border: 1px solid #0f2a45;">
+                Operations
+            </button>
+            <button class="px-3 py-1.5 text-xs rounded-lg font-medium transition-all"
+                    style="background: #0a1628; color: #4a7aa0; border: 1px solid #0f2a45;">
+                Sales
+            </button>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="rounded-xl overflow-hidden" style="background: #0a1628; border: 1px solid #0f2a45;">
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead>
+                    <tr style="background: #071424;">
+                        <th class="text-left px-5 py-3 text-xs font-semibold uppercase tracking-wider" style="color: #3a6080;">Employee</th>
+                        <th class="text-left px-5 py-3 text-xs font-semibold uppercase tracking-wider" style="color: #3a6080;">Department</th>
+                        <th class="text-left px-5 py-3 text-xs font-semibold uppercase tracking-wider" style="color: #3a6080;">Position</th>
+                        <th class="text-left px-5 py-3 text-xs font-semibold uppercase tracking-wider" style="color: #3a6080;">Status</th>
+                        <th class="text-left px-5 py-3 text-xs font-semibold uppercase tracking-wider" style="color: #3a6080;">Leave Balance</th>
+                        <th class="text-left px-5 py-3 text-xs font-semibold uppercase tracking-wider" style="color: #3a6080;">Joined</th>
+                        <th class="text-left px-5 py-3 text-xs font-semibold uppercase tracking-wider" style="color: #3a6080;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <!-- Employee 1 -->
+                    <tr class="hover:bg-white/[0.02] transition-colors" style="border-bottom: 1px solid #0f2a45;">
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0 text-cyan-400"
+                                     style="background: rgba(6,182,212,0.12); border: 1px solid rgba(6,182,212,0.2);">
+                                    JD
+                                </div>
+                                <div>
+                                    <p class="text-slate-200 text-sm font-medium">John Doe</p>
+                                    <p class="text-xs" style="color: #3a6080;">john.doe@company.com</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5 text-sm" style="color: #4a7aa0;">Engineering</td>
+                        <td class="px-5 py-3.5 text-sm text-slate-300">Senior Frontend Developer</td>
+                        <td class="px-5 py-3.5">
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium"
+                                 style="background: rgba(16,185,129,0.1); color: #10b981; border: 1px solid rgba(16,185,129,0.2);">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background: #10b981;"></span>
+                                Active
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-2">
+                                <div class="flex-1 max-w-[80px] h-1.5 rounded-full overflow-hidden" style="background: #0f2a45;">
+                                    <div class="h-full rounded-full" style="width: 70%; background: #22d3ee;"></div>
+                                </div>
+                                <span class="text-sm text-slate-300">14d</span>
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5 text-sm" style="color: #4a7aa0;">2022-03-15</td>
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-1.5">
+                                <button class="p-1.5 rounded-lg text-slate-400 hover:text-cyan-400 transition-colors" style="background: rgba(6,182,212,0.05);">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button class="p-1.5 rounded-lg text-slate-400 hover:text-emerald-400 transition-colors" style="background: rgba(16,185,129,0.05);">
+                                    <i data-lucide="edit" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Employee 2 -->
+                    <tr class="hover:bg-white/[0.02] transition-colors" style="border-bottom: 1px solid #0f2a45;">
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0 text-cyan-400"
+                                     style="background: rgba(6,182,212,0.12); border: 1px solid rgba(6,182,212,0.2);">
+                                    JS
+                                </div>
+                                <div>
+                                    <p class="text-slate-200 text-sm font-medium">Jane Smith</p>
+                                    <p class="text-xs" style="color: #3a6080;">jane.smith@company.com</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5 text-sm" style="color: #4a7aa0;">Marketing</td>
+                        <td class="px-5 py-3.5 text-sm text-slate-300">Content Strategist</td>
+                        <td class="px-5 py-3.5">
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium"
+                                 style="background: rgba(16,185,129,0.1); color: #10b981; border: 1px solid rgba(16,185,129,0.2);">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background: #10b981;"></span>
+                                Active
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-2">
+                                <div class="flex-1 max-w-[80px] h-1.5 rounded-full overflow-hidden" style="background: #0f2a45;">
+                                    <div class="h-full rounded-full" style="width: 40%; background: #f59e0b;"></div>
+                                </div>
+                                <span class="text-sm text-slate-300">8d</span>
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5 text-sm" style="color: #4a7aa0;">2023-01-10</td>
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-1.5">
+                                <button class="p-1.5 rounded-lg text-slate-400 hover:text-cyan-400 transition-colors" style="background: rgba(6,182,212,0.05);">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button class="p-1.5 rounded-lg text-slate-400 hover:text-emerald-400 transition-colors" style="background: rgba(16,185,129,0.05);">
+                                    <i data-lucide="edit" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Employee 3 -->
+                    <tr class="hover:bg-white/[0.02] transition-colors" style="border-bottom: 1px solid #0f2a45;">
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0 text-cyan-400"
+                                     style="background: rgba(6,182,212,0.12); border: 1px solid rgba(6,182,212,0.2);">
+                                    MB
+                                </div>
+                                <div>
+                                    <p class="text-slate-200 text-sm font-medium">Michael Brown</p>
+                                    <p class="text-xs" style="color: #3a6080;">michael.brown@company.com</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5 text-sm" style="color: #4a7aa0;">HR</td>
+                        <td class="px-5 py-3.5 text-sm text-slate-300">Recruitment Specialist</td>
+                        <td class="px-5 py-3.5">
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium"
+                                 style="background: rgba(245,158,11,0.1); color: #f59e0b; border: 1px solid rgba(245,158,11,0.2);">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background: #f59e0b;"></span>
+                                On Leave
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-2">
+                                <div class="flex-1 max-w-[80px] h-1.5 rounded-full overflow-hidden" style="background: #0f2a45;">
+                                    <div class="h-full rounded-full" style="width: 10%; background: #ef4444;"></div>
+                                </div>
+                                <span class="text-sm text-slate-300">2d</span>
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5 text-sm" style="color: #4a7aa0;">2021-11-20</td>
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-1.5">
+                                <button class="p-1.5 rounded-lg text-slate-400 hover:text-cyan-400 transition-colors" style="background: rgba(6,182,212,0.05);">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button class="p-1.5 rounded-lg text-slate-400 hover:text-emerald-400 transition-colors" style="background: rgba(16,185,129,0.05);">
+                                    <i data-lucide="edit" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Employee 4 -->
+                    <tr class="hover:bg-white/[0.02] transition-colors" style="border-bottom: 1px solid #0f2a45;">
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0 text-cyan-400"
+                                     style="background: rgba(6,182,212,0.12); border: 1px solid rgba(6,182,212,0.2);">
+                                    ET
+                                </div>
+                                <div>
+                                    <p class="text-slate-200 text-sm font-medium">Emily Taylor</p>
+                                    <p class="text-xs" style="color: #3a6080;">emily.taylor@company.com</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5 text-sm" style="color: #4a7aa0;">Finance</td>
+                        <td class="px-5 py-3.5 text-sm text-slate-300">Financial Analyst</td>
+                        <td class="px-5 py-3.5">
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium"
+                                 style="background: rgba(16,185,129,0.1); color: #10b981; border: 1px solid rgba(16,185,129,0.2);">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background: #10b981;"></span>
+                                Active
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-2">
+                                <div class="flex-1 max-w-[80px] h-1.5 rounded-full overflow-hidden" style="background: #0f2a45;">
+                                    <div class="h-full rounded-full" style="width: 80%; background: #22d3ee;"></div>
+                                </div>
+                                <span class="text-sm text-slate-300">16d</span>
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5 text-sm" style="color: #4a7aa0;">2024-02-05</td>
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-1.5">
+                                <button class="p-1.5 rounded-lg text-slate-400 hover:text-cyan-400 transition-colors" style="background: rgba(6,182,212,0.05);">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button class="p-1.5 rounded-lg text-slate-400 hover:text-emerald-400 transition-colors" style="background: rgba(16,185,129,0.05);">
+                                    <i data-lucide="edit" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Employee 5 -->
+                    <tr class="hover:bg-white/[0.02] transition-colors" style="border-bottom: 1px solid #0f2a45;">
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0 text-cyan-400"
+                                     style="background: rgba(6,182,212,0.12); border: 1px solid rgba(6,182,212,0.2);">
+                                    DW
+                                </div>
+                                <div>
+                                    <p class="text-slate-200 text-sm font-medium">David Wilson</p>
+                                    <p class="text-xs" style="color: #3a6080;">david.wilson@company.com</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5 text-sm" style="color: #4a7aa0;">Engineering</td>
+                        <td class="px-5 py-3.5 text-sm text-slate-300">Backend System Engineer</td>
+                        <td class="px-5 py-3.5">
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium"
+                                 style="background: rgba(16,185,129,0.1); color: #10b981; border: 1px solid rgba(16,185,129,0.2);">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background: #10b981;"></span>
+                                Active
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-2">
+                                <div class="flex-1 max-w-[80px] h-1.5 rounded-full overflow-hidden" style="background: #0f2a45;">
+                                    <div class="h-full rounded-full" style="width: 55%; background: #22d3ee;"></div>
+                                </div>
+                                <span class="text-sm text-slate-300">11d</span>
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5 text-sm" style="color: #4a7aa0;">2021-08-22</td>
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-1.5">
+                                <button class="p-1.5 rounded-lg text-slate-400 hover:text-cyan-400 transition-colors" style="background: rgba(6,182,212,0.05);">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button class="p-1.5 rounded-lg text-slate-400 hover:text-emerald-400 transition-colors" style="background: rgba(16,185,129,0.05);">
+                                    <i data-lucide="edit" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Employee 6 -->
+                    <tr class="hover:bg-white/[0.02] transition-colors" style="border-bottom: 1px solid #0f2a45;">
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0 text-cyan-400"
+                                     style="background: rgba(6,182,212,0.12); border: 1px solid rgba(6,182,212,0.2);">
+                                    SA
+                                </div>
+                                <div>
+                                    <p class="text-slate-200 text-sm font-medium">Sarah Adams</p>
+                                    <p class="text-xs" style="color: #3a6080;">sarah.adams@company.com</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5 text-sm" style="color: #4a7aa0;">Operations</td>
+                        <td class="px-5 py-3.5 text-sm text-slate-300">Operations Manager</td>
+                        <td class="px-5 py-3.5">
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium"
+                                 style="background: rgba(16,185,129,0.1); color: #10b981; border: 1px solid rgba(16,185,129,0.2);">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background: #10b981;"></span>
+                                Active
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-2">
+                                <div class="flex-1 max-w-[80px] h-1.5 rounded-full overflow-hidden" style="background: #0f2a45;">
+                                    <div class="h-full rounded-full" style="width: 25%; background: #ef4444;"></div>
+                                </div>
+                                <span class="text-sm text-slate-300">5d</span>
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5 text-sm" style="color: #4a7aa0;">2020-05-18</td>
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-1.5">
+                                <button class="p-1.5 rounded-lg text-slate-400 hover:text-cyan-400 transition-colors" style="background: rgba(6,182,212,0.05);">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button class="p-1.5 rounded-lg text-slate-400 hover:text-emerald-400 transition-colors" style="background: rgba(16,185,129,0.05);">
+                                    <i data-lucide="edit" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Employee 7 -->
+                    <tr class="hover:bg-white/[0.02] transition-colors" style="border-bottom: 1px solid #0f2a45;">
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0 text-cyan-400"
+                                     style="background: rgba(6,182,212,0.12); border: 1px solid rgba(6,182,212,0.2);">
+                                    KL
+                                </div>
+                                <div>
+                                    <p class="text-slate-200 text-sm font-medium">Kevin Lee</p>
+                                    <p class="text-xs" style="color: #3a6080;">kevin.lee@company.com</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5 text-sm" style="color: #4a7aa0;">Sales</td>
+                        <td class="px-5 py-3.5 text-sm text-slate-300">Account Executive</td>
+                        <td class="px-5 py-3.5">
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium"
+                                 style="background: rgba(100,116,139,0.1); color: #94a3b8; border: 1px solid rgba(100,116,139,0.2);">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background: #94a3b8;"></span>
+                                Inactive
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-2">
+                                <div class="flex-1 max-w-[80px] h-1.5 rounded-full overflow-hidden" style="background: #0f2a45;">
+                                    <div class="h-full rounded-full" style="width: 0%; background: #ef4444;"></div>
+                                </div>
+                                <span class="text-sm text-slate-300">0d</span>
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5 text-sm" style="color: #4a7aa0;">2023-09-01</td>
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-1.5">
+                                <button class="p-1.5 rounded-lg text-slate-400 hover:text-cyan-400 transition-colors" style="background: rgba(6,182,212,0.05);">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button class="p-1.5 rounded-lg text-slate-400 hover:text-emerald-400 transition-colors" style="background: rgba(16,185,129,0.05);">
+                                    <i data-lucide="edit" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Employee 8 -->
+                    <tr class="hover:bg-white/[0.02] transition-colors" style="border-bottom: none;">
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0 text-cyan-400"
+                                     style="background: rgba(6,182,212,0.12); border: 1px solid rgba(6,182,212,0.2);">
+                                    RP
+                                </div>
+                                <div>
+                                    <p class="text-slate-200 text-sm font-medium">Rachel Patel</p>
+                                    <p class="text-xs" style="color: #3a6080;">rachel.patel@company.com</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5 text-sm" style="color: #4a7aa0;">Marketing</td>
+                        <td class="px-5 py-3.5 text-sm text-slate-300">Digital Marketing Lead</td>
+                        <td class="px-5 py-3.5">
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium"
+                                 style="background: rgba(16,185,129,0.1); color: #10b981; border: 1px solid rgba(16,185,129,0.2);">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background: #10b981;"></span>
+                                Active
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-2">
+                                <div class="flex-1 max-w-[80px] h-1.5 rounded-full overflow-hidden" style="background: #0f2a45;">
+                                    <div class="h-full rounded-full" style="width: 90%; background: #22d3ee;"></div>
+                                </div>
+                                <span class="text-sm text-slate-300">18d</span>
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5 text-sm" style="color: #4a7aa0;">2021-02-14</td>
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-1.5">
+                                <button class="p-1.5 rounded-lg text-slate-400 hover:text-cyan-400 transition-colors" style="background: rgba(6,182,212,0.05);">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button class="p-1.5 rounded-lg text-slate-400 hover:text-emerald-400 transition-colors" style="background: rgba(16,185,129,0.05);">
+                                    <i data-lucide="edit" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="flex items-center justify-between px-5 py-3" style="border-top: 1px solid #0f2a45;">
+            <p class="text-xs" style="color: #3a6080;">Showing 1–8 of 8 employees</p>
+            <div class="flex items-center gap-2">
+                <button disabled class="p-1.5 rounded-lg transition-colors opacity-30" style="background: #0a1628; border: 1px solid #0f2a45; color: #94a3b8;">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <button class="w-8 h-8 rounded-lg text-xs font-medium transition-all"
+                        style="background: rgba(6,182,212,0.15); color: #22d3ee; border: 1px solid rgba(6,182,212,0.3);">
+                    1
+                </button>
+                <button disabled class="p-1.5 rounded-lg transition-colors opacity-30" style="background: #0a1628; border: 1px solid #0f2a45; color: #94a3b8;">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

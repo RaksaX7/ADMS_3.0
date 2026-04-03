@@ -1,0 +1,299 @@
+body {
+    background: linear-gradient(135deg, #232526 0%, #414345 100%);
+    color: #e0e0e0;
+}
+.glass-employees-container {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 32px;
+    align-items: center;
+}
+/* Glassmorphism Table & Cards */
+.glass-card {
+    background: rgba(255,255,255,0.18);
+    border-radius: 18px;
+    box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255,255,255,0.22);
+    padding: 32px 28px;
+    margin-bottom: 24px;
+}
+.glass-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: rgba(255,255,255,0.10);
+    border-radius: 14px;
+    overflow: hidden;
+}
+.glass-table th, .glass-table td {
+    padding: 14px 18px;
+    color: #fff;
+    font-size: 1.08em;
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+.glass-table th {
+    background: rgba(39,174,96,0.18);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.glass-table tr:last-child td {
+    border-bottom: none;
+}
+.status-pill {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.98em;
+    background: linear-gradient(90deg,#27ae60 60%,#2980b9 100%);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(39,174,96,0.12);
+    transition: background 0.3s;
+}
+.status-pill.disabled {
+    background: linear-gradient(90deg,#e74c3c 60%,#c0392b 100%);
+}
+.icon-btn {
+    background: rgba(255,255,255,0.18);
+    border: none;
+    border-radius: 50%;
+    padding: 8px 12px;
+    margin: 0 4px;
+    color: #2980b9;
+    font-size: 1.2em;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(39,174,96,0.12);
+    transition: background 0.2s, color 0.2s;
+    outline: none;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.icon-btn:hover {
+    background: rgba(39,174,96,0.18);
+    color: #27ae60;
+}
+.role-badge {
+    padding: 6px 14px;
+    border-radius: 16px;
+    font-size: 0.97em;
+    font-weight: 600;
+    background: linear-gradient(90deg,#8e44ad 60%,#2980b9 100%);
+    color: #fff;
+    margin-right: 6px;
+}
+.role-badge.admin {
+    background: linear-gradient(90deg,#27ae60 60%,#2980b9 100%);
+}
+.role-badge.hr {
+    background: linear-gradient(90deg,#f39c12 60%,#e67e22 100%);
+}
+.role-badge.ceo {
+    background: linear-gradient(90deg,#2980b9 60%,#8e44ad 100%);
+}
+.role-badge.user {
+    background: linear-gradient(90deg,#7f8c8d 60%,#34495e 100%);
+}
+.action-btn {
+    background: rgba(255,255,255,0.08);
+    border: none;
+    border-radius: 8px;
+    color: #e0e0e0;
+    padding: 8px 18px;
+    margin-right: 8px;
+    cursor: pointer;
+    transition: background 0.3s, box-shadow 0.3s;
+    font-weight: 600;
+    font-size: 1em;
+    box-shadow: 0 1px 4px rgba(44,62,80,0.10);
+    outline: none;
+    text-decoration: none;
+    display: inline-block;
+}
+.action-btn:hover {
+    background: rgba(255,255,255,0.18);
+    box-shadow: 0 2px 8px rgba(39,174,96,0.18);
+}
+.glass-input {
+    background: rgba(44,62,80,0.18);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    color: #e0e0e0;
+    padding: 10px 12px;
+    font-size: 1em;
+    margin-top: 4px;
+    margin-bottom: 2px;
+    width: 100%;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+.glass-input:focus {
+    border: 1.5px solid #27ae60;
+    box-shadow: 0 0 0 2px rgba(39,174,96,0.12);
+}
+::-webkit-input-placeholder { color: #b2bec3; }
+::-moz-placeholder { color: #b2bec3; }
+:-ms-input-placeholder { color: #b2bec3; }
+::placeholder { color: #b2bec3; }
+/* Avatar styles */
+.avatar-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6a89cc 60%, #b8e994 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2em;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(39,174,96,0.12);
+    overflow: hidden;
+}
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+.avatar-initials {
+    font-size: 1.1em;
+    letter-spacing: 1px;
+}
+/* Hover effects */
+.employee-row:hover {
+    background: rgba(39,174,96,0.08);
+    box-shadow: 0 2px 12px rgba(39,174,96,0.12);
+}
+.icon-btn:hover {
+    background: rgba(41,128,185,0.18);
+    color: #27ae60;
+    transform: scale(1.12);
+}
+/* Modal styles */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(31,38,135,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+.modal-content {
+    background: rgba(255,255,255,0.18);
+    border-radius: 18px;
+    padding: 32px 28px;
+    box-shadow: 0 8px 32px 0 rgba(31,38,135,0.25);
+    min-width: 340px;
+    max-width: 480px;
+    position: relative;
+}
+.modal-close {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    font-size: 2rem;
+    color: #e74c3c;
+    cursor: pointer;
+    font-weight: 700;
+}
+/* Dark mode styles */
+body.dark-mode {
+    background: linear-gradient(120deg,#232526 0%,#414345 100%);
+    color: #e0e0e0;
+}
+body.dark-mode .glass-card,
+body.dark-mode .glass-table,
+body.dark-mode .modal-content {
+    background: rgba(44,62,80,0.28) !important;
+    color: #e0e0e0 !important;
+}
+body.dark-mode .avatar-circle {
+    background: rgba(44,62,80,0.38);
+}
+body.dark-mode .status-pill.active {
+    background: linear-gradient(90deg,#27ae60 60%,#2980b9 100%);
+    color: #fff;
+}
+body.dark-mode .status-pill.disabled {
+    background: linear-gradient(90deg,#e74c3c 60%,#c0392b 100%);
+    color: #fff;
+}
+body.dark-mode .role-badge.admin {
+    background: linear-gradient(90deg,#8e44ad 60%,#2980b9 100%);
+    color: #fff;
+}
+body.dark-mode .role-badge.user {
+    background: linear-gradient(90deg,#27ae60 60%,#2980b9 100%);
+    color: #fff;
+}
+body.dark-mode .role-badge.ceo {
+    background: linear-gradient(90deg,#f39c12 60%,#8e44ad 100%);
+    color: #fff;
+}
+body.dark-mode .action-btn,
+body.dark-mode .icon-btn {
+    background: rgba(41,128,185,0.18);
+    color: #27ae60;
+}
+body.dark-mode .action-btn:hover,
+body.dark-mode .icon-btn:hover {
+    background: rgba(39,174,96,0.18);
+    color: #fff;
+}
+.darkmode-toggle {
+    position: absolute;
+    top: 24px;
+    right: 48px;
+    z-index: 100;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+.glow-icon svg {
+    transition: filter 0.3s, opacity 0.3s;
+    filter: drop-shadow(0 0 8px #FFD700);
+}
+.glow-icon svg#moonIcon {
+    filter: drop-shadow(0 0 8px #B8E994);
+}
+/* Add-Employee Button Enhanced Styling */
+.add-employee-btn {
+    background: linear-gradient(90deg,#27ae60 60%,#2980b9 100%);
+    color: #fff !important;
+    border-radius: 16px;
+    padding: 12px 28px;
+    font-size: 1.15em;
+    font-weight: 700;
+    box-shadow: 0 4px 16px rgba(39,174,96,0.18);
+    margin-left: 18px;
+    transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+    border: none;
+    outline: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    position: relative;
+    top: 8px;
+}
+.add-employee-btn:hover {
+    background: linear-gradient(90deg,#2980b9 60%,#27ae60 100%);
+    box-shadow: 0 8px 24px rgba(39,174,96,0.28);
+    transform: translateY(-2px) scale(1.04);
+    color: #fff;
+}
+.add-employee-btn i {
+    font-size: 1.3em;
+    margin-right: 6px;
+}
+.add-employee-btn span {
+    font-size: 1.08em;
+    font-weight: 600;
+}

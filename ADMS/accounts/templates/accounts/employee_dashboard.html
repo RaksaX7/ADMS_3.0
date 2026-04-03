@@ -1,0 +1,1226 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}Employee Dashboard - ADMS{% endblock %}
+
+{% block extra_css %}
+<!-- Google Fonts - Inter -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ========================================
+   EMPLOYEE DASHBOARD MOBILE STYLES
+   ======================================== */
+
+/* CSS Variables - Design Tokens */
+:root {
+    --primary-500: #6366f1;
+    --primary-600: #4f46e5;
+    --primary-700: #4338ca;
+    --neon-blue: #00d4ff;
+    --neon-purple: #a855f7;
+    --neon-green: #22c55e;
+    --neon-orange: #f97316;
+    --neon-pink: #ec4899;
+    --success-500: #22c55e;
+    --warning-500: #f59e0b;
+    --danger-500: #ef4444;
+    --info-500: #3b82f6;
+    --bg-primary: #0f0f1a;
+    --bg-secondary: #1a1a2e;
+    --bg-card: rgba(26, 26, 46, 0.8);
+    --bg-card-hover: rgba(26, 26, 46, 0.95);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.8);
+    --text-muted: rgba(255, 255, 255, 0.5);
+    --text-dimmed: rgba(255, 255, 255, 0.3);
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --transition-base: 300ms ease;
+}
+
+/* Hide top navbar on employee pages */
+.navbar {
+    display: none !important;
+}
+
+/* Mobile Dashboard Container */
+.mobile-dashboard {
+    font-family: var(--font-family);
+    background: var(--bg-primary);
+    min-height: 100vh;
+    color: var(--text-primary);
+    overflow-x: hidden;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* ========================================
+   HEADER STYLES
+   ======================================== */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-md) var(--space-lg);
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--glass-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.hamburger-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition-base);
+    gap: 5px;
+}
+
+.hamburger-btn span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    transition: var(--transition-base);
+}
+
+.hamburger-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.hamburger-btn.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger-btn.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-btn.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+.app-name {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.notification-bell {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition-base);
+    text-decoration: none;
+}
+
+.notification-bell i {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+.notification-bell:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.notification-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 18px;
+    height: 18px;
+    background: var(--danger-500);
+    border-radius: var(--radius-full);
+    font-size: 0.65rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--bg-secondary);
+    color: white;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    border: 2px solid var(--primary-500);
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+}
+
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ========================================
+   SIDEBAR MENU
+   ======================================== */
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-base);
+    z-index: 200;
+}
+
+.sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.sidebar-menu {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 280px;
+    height: 100%;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--glass-border);
+    z-index: 300;
+    transition: var(--transition-base);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-menu.active {
+    left: 0;
+}
+
+.sidebar-header {
+    padding: var(--space-xl);
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(168, 85, 247, 0.2));
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.sidebar-user img {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-full);
+    border: 3px solid var(--primary-500);
+}
+
+.sidebar-user-info h4 {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    margin-bottom: var(--space-xs);
+    color: var(--text-primary);
+}
+
+.sidebar-user-info p {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+}
+
+.sidebar-nav {
+    list-style: none;
+    padding: var(--space-lg);
+    flex: 1;
+}
+
+.sidebar-nav li {
+    margin-bottom: var(--space-xs);
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: var(--transition-base);
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(168, 85, 247, 0.1));
+    color: var(--text-primary);
+}
+
+.sidebar-nav a.active {
+    border-left: 3px solid var(--primary-500);
+}
+
+.sidebar-nav i {
+    width: 20px;
+    text-align: center;
+}
+
+.sidebar-footer {
+    padding: var(--space-lg);
+    border-top: 1px solid var(--glass-border);
+}
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    width: 100%;
+    padding: var(--space-md);
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: var(--radius-md);
+    color: var(--danger-500);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition-base);
+}
+
+.logout-btn:hover {
+    background: rgba(239, 68, 68, 0.2);
+}
+
+/* ========================================
+   MAIN CONTENT
+   ======================================== */
+
+.dashboard-content {
+    padding: var(--space-lg);
+    padding-bottom: 90px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    margin-bottom: var(--space-md);
+    color: var(--text-primary);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-md);
+}
+
+.view-all {
+    color: var(--primary-500);
+    text-decoration: none;
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+}
+
+/* ========================================
+   WELCOME CARD
+   ======================================== */
+
+.welcome-card {
+    position: relative;
+    background: linear-gradient(135deg, var(--primary-600), var(--primary-700));
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-xl);
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(99, 102, 241, 0.3);
+}
+
+.welcome-bg-pattern {
+    position: absolute;
+    top: -50%;
+    right: -30%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.welcome-bg-pattern::before {
+    content: '';
+    position: absolute;
+    top: 50px;
+    left: -80px;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.welcome-content {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.welcome-text h2 {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    margin-bottom: var(--space-sm);
+}
+
+.welcome-text p {
+    font-size: var(--font-size-sm);
+    color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.welcome-text i {
+    color: var(--neon-blue);
+}
+
+.welcome-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: var(--space-md);
+    border-radius: var(--radius-lg);
+    min-width: 60px;
+}
+
+.date-day {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.date-month {
+    font-size: var(--font-size-sm);
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+}
+
+/* ========================================
+   STATISTICS CARDS
+   ======================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+}
+
+.stat-card {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    overflow: hidden;
+    transition: var(--transition-base);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--glass-shadow);
+    background: var(--bg-card-hover);
+}
+
+.stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: var(--space-md);
+}
+
+.stat-card-attendance .stat-icon {
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--neon-green);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.stat-card-hours .stat-icon {
+    background: rgba(0, 212, 255, 0.15);
+    color: var(--neon-blue);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+.stat-card-performance .stat-icon {
+    background: rgba(168, 85, 247, 0.15);
+    color: var(--neon-purple);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+.stat-card-tasks .stat-icon {
+    background: rgba(249, 115, 22, 0.15);
+    color: var(--neon-orange);
+    border: 1px solid rgba(249, 115, 22, 0.3);
+}
+
+.stat-content h4 {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: var(--space-xs);
+}
+
+.stat-value {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    margin-bottom: var(--space-xs);
+}
+
+.stat-number {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+}
+
+.stat-unit {
+    font-size: var(--font-size-base);
+    color: var(--text-muted);
+}
+
+.stat-subtitle {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.stat-progress {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    margin-top: var(--space-md);
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-green), var(--neon-blue));
+    border-radius: var(--radius-full);
+    transition: width 1s ease;
+}
+
+.stat-trend {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-md);
+}
+
+.trend-up {
+    color: var(--success-500);
+}
+
+.stat-badge {
+    font-size: var(--font-size-xs);
+    padding: 4px 8px;
+    border-radius: var(--radius-full);
+    font-weight: 500;
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-md);
+}
+
+.badge-success {
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--neon-green);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+/* ========================================
+   QUICK ACTIONS
+   ======================================== */
+
+.quick-actions {
+    margin-bottom: var(--space-xl);
+}
+
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-md);
+}
+
+.action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-lg) var(--space-md);
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: var(--transition-base);
+    text-decoration: none;
+}
+
+.action-btn i {
+    font-size: 1.3rem;
+}
+
+.action-btn span {
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--glass-shadow);
+}
+
+.action-btn-primary {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(168, 85, 247, 0.1));
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+.action-btn-primary i {
+    color: var(--primary-500);
+}
+
+.action-btn-secondary {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(16, 185, 129, 0.1));
+    border-color: rgba(34, 197, 94, 0.3);
+}
+
+.action-btn-secondary i {
+    color: var(--neon-green);
+}
+
+.action-btn-tertiary {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(59, 130, 246, 0.1));
+    border-color: rgba(0, 212, 255, 0.3);
+}
+
+.action-btn-tertiary i {
+    color: var(--neon-blue);
+}
+
+.action-btn-quaternary {
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.2), rgba(245, 158, 11, 0.1));
+    border-color: rgba(249, 115, 22, 0.3);
+}
+
+.action-btn-quaternary i {
+    color: var(--neon-orange);
+}
+
+/* ========================================
+   SCHEDULE SECTION
+   ======================================== */
+
+.schedule-section {
+    margin-bottom: var(--space-xl);
+}
+
+.schedule-card {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+}
+
+.schedule-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md) 0;
+    position: relative;
+}
+
+.schedule-item:not(:last-child) {
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.schedule-time {
+    display: flex;
+    flex-direction: column;
+    min-width: 50px;
+}
+
+.schedule-time .time {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+}
+
+.schedule-time .period {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.schedule-dot {
+    width: 12px;
+    height: 12px;
+    background: var(--neon-green);
+    border-radius: var(--radius-full);
+    box-shadow: 0 0 10px var(--neon-green);
+}
+
+.dot-pending {
+    background: var(--text-dimmed);
+    box-shadow: none;
+}
+
+.schedule-content {
+    flex: 1;
+}
+
+.schedule-content h5 {
+    font-size: var(--font-size-base);
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
+.schedule-content p {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.schedule-status {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.status-success {
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--neon-green);
+}
+
+.status-pending {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--warning-500);
+}
+
+.status-upcoming {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+}
+
+/* ========================================
+   ACTIVITY SECTION
+   ======================================== */
+
+.activity-section {
+    margin-bottom: var(--space-xl);
+}
+
+.activity-list {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    transition: var(--transition-base);
+}
+
+.activity-item:not(:last-child) {
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.activity-item:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.activity-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.activity-icon-success {
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--neon-green);
+}
+
+.activity-icon-info {
+    background: rgba(0, 212, 255, 0.15);
+    color: var(--neon-blue);
+}
+
+.activity-icon-warning {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--warning-500);
+}
+
+.activity-content {
+    flex: 1;
+}
+
+.activity-content h5 {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
+.activity-content p {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.activity-badge {
+    font-size: var(--font-size-xs);
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    font-weight: 500;
+}
+
+.badge-info {
+    background: rgba(0, 212, 255, 0.15);
+    color: var(--neon-blue);
+}
+
+.badge-warning {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--warning-500);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 360px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .actions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 768px) {
+    .dashboard-content {
+        max-width: 800px;
+        padding: var(--space-xl);
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .welcome-card {
+        padding: var(--space-2xl);
+    }
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stat-card,
+.action-btn,
+.welcome-card,
+.schedule-card,
+.activity-item {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stat-card:nth-child(2) { animation-delay: 0.2s; }
+.stat-card:nth-child(3) { animation-delay: 0.3s; }
+.stat-card:nth-child(4) { animation-delay: 0.4s; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="mobile-dashboard">
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-left">
+            <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <h1 class="app-name">ADMS</h1>
+        </div>
+        <div class="header-right">
+            <a href="{% url 'employee_notifications' %}" class="notification-bell">
+                <i class="fas fa-bell"></i>
+                {% if unread_notifications > 0 %}
+                <span class="notification-badge">{{ unread_notifications }}</span>
+                {% endif %}
+            </a>
+            <div class="user-avatar">
+                <img src="https://ui-avatars.com/api/?name={{ user.get_full_name|default:user.username }}&background=6366f1&color=fff&bold=true" alt="User Avatar">
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <nav class="sidebar-menu" id="sidebarMenu">
+        <div class="sidebar-header">
+            <div class="sidebar-user">
+                <img src="https://ui-avatars.com/api/?name={{ user.get_full_name|default:user.username }}&background=6366f1&color=fff&bold=true" alt="User">
+                <div class="sidebar-user-info">
+                    <h4>{{ user.get_full_name|default:user.username }}</h4>
+                    <p>{{ employee.get_role_display|default:"Employee" }}</p>
+                </div>
+            </div>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="{% url 'user_dashboard' %}" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="#" onclick="openQRScanner()"><i class="fas fa-qrcode"></i> Scan QR</a></li>
+            <li><a href="{% url 'employee_attendance_history' %}"><i class="fas fa-history"></i> Attendance History</a></li>
+            <li><a href="{% url 'employee_leave_portal' %}"><i class="fas fa-calendar-check"></i> Leave Request</a></li>
+            <li><a href="{% url 'employee_profile' %}"><i class="fas fa-user"></i> Profile</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <a href="{% url 'logout' %}" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+        <!-- Welcome Card -->
+        <div class="welcome-card">
+            <div class="welcome-bg-pattern"></div>
+            <div class="welcome-content">
+                <div class="welcome-text">
+                    <h2>Welcome, {{ user.get_full_name|default:user.username }}</h2>
+                    <p><i class="fas fa-map-marker-alt"></i> {{ employee.department|default:"Main Office" }}</p>
+                </div>
+                <div class="welcome-date">
+                    <span class="date-day">{% now "d" %}</span>
+                    <span class="date-month">{% now "M" %}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <section class="stats-section">
+            <h3 class="section-title">Your Statistics</h3>
+            
+            <div class="stats-grid">
+                <!-- Attendance Card -->
+                <div class="stat-card stat-card-attendance">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h4>Attendance</h4>
+                        <div class="stat-value">
+                            <span class="stat-number">{{ attendance_rate|default:"0" }}%</span>
+                        </div>
+                        <p class="stat-subtitle">{{ week_stats.present|default:"0" }}/{{ week_stats.total|default:"5" }} Days</p>
+                    </div>
+                    <div class="stat-progress">
+                        <div class="progress-bar" style="width: {{ attendance_rate|default:"0" }}%"></div>
+                    </div>
+                </div>
+
+                <!-- On Time Card -->
+                <div class="stat-card stat-card-hours">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h4>On Time</h4>
+                        <div class="stat-value">
+                            <span class="stat-number">{{ week_stats.present|default:"0" }}</span>
+                            <span class="stat-unit">days</span>
+                        </div>
+                        <p class="stat-subtitle">This Week</p>
+                    </div>
+                    <div class="stat-trend trend-up">
+                        <i class="fas fa-arrow-up"></i> Good!
+                    </div>
+                </div>
+
+                <!-- Late Card -->
+                <div class="stat-card stat-card-performance">
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h4>Late</h4>
+                        <div class="stat-value">
+                            <span class="stat-number">{{ week_stats.late|default:"0" }}</span>
+                        </div>
+                        <p class="stat-subtitle">This Week</p>
+                    </div>
+                    {% if week_stats.late == 0 %}
+                    <div class="stat-badge badge-success">Great!</div>
+                    {% endif %}
+                </div>
+
+                <!-- Absent Card -->
+                <div class="stat-card stat-card-tasks">
+                    <div class="stat-icon">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h4>Absent</h4>
+                        <div class="stat-value">
+                            <span class="stat-number">{{ week_stats.absent|default:"0" }}</span>
+                        </div>
+                        <p class="stat-subtitle">This Week</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+            <h3 class="section-title">Quick Actions</h3>
+            <div class="actions-grid">
+                <a href="#" onclick="openQRScanner()" class="action-btn action-btn-primary">
+                    <i class="fas fa-qrcode"></i>
+                    <span>Scan QR</span>
+                </a>
+                <a href="{% url 'employee_leave_portal' %}" class="action-btn action-btn-secondary">
+                    <i class="fas fa-calendar-plus"></i>
+                    <span>Leave</span>
+                </a>
+                <a href="{% url 'employee_attendance_history' %}" class="action-btn action-btn-tertiary">
+                    <i class="fas fa-file-alt"></i>
+                    <span>History</span>
+                </a>
+                <a href="{% url 'employee_profile' %}" class="action-btn action-btn-quaternary">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Today's Schedule -->
+        <section class="schedule-section">
+            <h3 class="section-title">Today's Schedule</h3>
+            <div class="schedule-card">
+                <div class="schedule-item">
+                    <div class="schedule-time">
+                        <span class="time">08:00</span>
+                        <span class="period">AM</span>
+                    </div>
+                    <div class="schedule-dot {% if not today_attendance %}dot-pending{% endif %}"></div>
+                    <div class="schedule-content">
+                        <h5>Check In</h5>
+                        <p>{% if today_attendance %}{{ today_attendance.time|time:"h:i A" }}{% else %}Not checked in yet{% endif %}</p>
+                    </div>
+                    <div class="schedule-status {% if today_attendance %}status-success{% else %}status-upcoming{% endif %}">
+                        {% if today_attendance %}<i class="fas fa-check"></i>{% else %}<i class="fas fa-hourglass-half"></i>{% endif %}
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">
+                        <span class="time">12:00</span>
+                        <span class="period">PM</span>
+                    </div>
+                    <div class="schedule-dot"></div>
+                    <div class="schedule-content">
+                        <h5>Lunch Break</h5>
+                        <p>1 hour break</p>
+                    </div>
+                    <div class="schedule-status status-pending">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">
+                        <span class="time">05:00</span>
+                        <span class="period">PM</span>
+                    </div>
+                    <div class="schedule-dot dot-pending"></div>
+                    <div class="schedule-content">
+                        <h5>Check Out</h5>
+                        <p>End of day</p>
+                    </div>
+                    <div class="schedule-status status-upcoming">
+                        <i class="fas fa-hourglass-half"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="activity-section">
+            <div class="section-header">
+                <h3 class="section-title">Recent Activity</h3>
+                <a href="{% url 'employee_attendance_history' %}" class="view-all">View All</a>
+            </div>
+            <div class="activity-list">
+                {% for record in recent_attendance %}
+                <div class="activity-item">
+                    <div class="activity-icon {% if record.status == 'PRESENT' %}activity-icon-success{% elif record.status == 'LATE' %}activity-icon-warning{% else %}activity-icon-info{% endif %}">
+                        <i class="fas fa-{% if record.status == 'PRESENT' %}check{% elif record.status == 'LATE' %}clock{% else %}times{% endif %}"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h5>{% if record.status == 'PRESENT' %}Checked In{% elif record.status == 'LATE' %}Late Check In{% else %}Absent{% endif %}</h5>
+                        <p>{{ record.date|date:"M d" }} at {{ record.time|time:"h:i A" }}</p>
+                    </div>
+                    <span class="activity-badge {% if record.status == 'PRESENT' %}badge-success{% elif record.status == 'LATE' %}badge-warning{% else %}badge-info{% endif %}">{{ record.get_status_display }}</span>
+                </div>
+                {% empty %}
+                <div class="activity-item">
+                    <div class="activity-icon activity-icon-info">
+                        <i class="fas fa-info"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h5>No Records</h5>
+                        <p>Start marking attendance to see your history</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Hamburger Menu Toggle
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const sidebarMenu = document.getElementById('sidebarMenu');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    
+    if (hamburgerBtn && sidebarMenu && sidebarOverlay) {
+        function toggleSidebar() {
+            hamburgerBtn.classList.toggle('active');
+            sidebarMenu.classList.toggle('active');
+            sidebarOverlay.classList.toggle('active');
+            document.body.style.overflow = sidebarMenu.classList.contains('active') ? 'hidden' : '';
+        }
+        
+        hamburgerBtn.addEventListener('click', toggleSidebar);
+        sidebarOverlay.addEventListener('click', toggleSidebar);
+        
+        // Close sidebar when clicking nav items
+        document.querySelectorAll('.sidebar-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (sidebarMenu.classList.contains('active')) {
+                    toggleSidebar();
+                }
+            });
+        });
+    }
+    
+    // Animate stats on scroll
+    const observerOptions = {
+        threshold: 0.5,
+        rootMargin: '0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+    
+    document.querySelectorAll('.stat-card').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        observer.observe(card);
+    });
+    
+    // Simulate loading state
+    setTimeout(() => {
+        document.querySelectorAll('.stat-card').forEach((card, index) => {
+            setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, index * 100);
+        });
+    }, 300);
+});
+</script>
+{% endblock %}

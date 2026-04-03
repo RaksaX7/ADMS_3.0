@@ -1,0 +1,215 @@
+/* 
+============================================
+Design System: FuturaGlass
+Author: Gemini
+Version: 1.0
+============================================
+
+TABLE OF CONTENTS:
+1.  CSS Variables (Root)
+2.  Global Styles & Typography
+3.  Layout & Main Container
+4.  Glassmorphism Components
+5.  Styled UI Elements
+    - Buttons
+    - Forms
+    - Tables
+6.  Utility & Helper Classes
+7.  Animations & Hover Effects
+
+============================================
+*/
+
+/* 1. CSS Variables (Root) */
+:root {
+    /* Typography */
+    --font-primary: 'Poppins', 'Inter', sans-serif;
+    --text-primary: #E0E5FF;
+    --text-secondary: #A0B3D9;
+    --text-accent: #61DAFB;
+
+    /* Background */
+    --bg-gradient-start: #0A102A;
+    --bg-gradient-end: #0D1845;
+
+    /* Glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border-color: rgba(255, 255, 255, 0.2);
+    --glass-blur: 15px;
+    --glass-border-radius: 16px;
+    --glass-shadow: 0 8px 32px rgba(0, 80, 255, 0.25);
+
+    /* Accents & Highlights */
+    --accent-primary: #00BFFF; /* DeepSkyBlue */
+    --accent-glow: rgba(0, 191, 255, 0.5);
+    --accent-danger: #FF4747;
+    --accent-danger-glow: rgba(255, 71, 71, 0.6);
+}
+
+/* 2. Global Styles & Typography */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: var(--font-primary);
+    color: var(--text-primary);
+    background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--text-accent);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--accent-primary);
+}
+
+/* 3. Layout & Main Container */
+.main-container {
+    padding: 2rem;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* 4. Glassmorphism Components */
+.glass-card, .glass-form, .glass-table-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border-color);
+    border-radius: var(--glass-border-radius);
+    box-shadow: var(--glass-shadow);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* 5. Styled UI Elements */
+
+/* Buttons */
+.btn {
+    padding: 12px 24px;
+    font-family: var(--font-primary);
+    font-weight: 500;
+    font-size: 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background: var(--glass-bg);
+    color: var(--text-accent);
+    border-color: var(--glass-border-color);
+}
+
+.btn-primary:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px var(--accent-glow);
+    background: rgba(0, 191, 255, 0.1);
+    border-color: var(--accent-primary);
+    color: #fff;
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--glass-border-color);
+    border-radius: 10px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.2);
+}
+
+/* Tables */
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.styled-table thead tr {
+    background: rgba(0, 191, 255, 0.1);
+    color: #ffffff;
+    text-align: left;
+}
+
+.styled-table th,
+.styled-table td {
+    padding: 15px 20px;
+}
+
+.styled-table tbody tr {
+    border-bottom: 1px solid var(--glass-border-color);
+    transition: background-color 0.3s ease;
+}
+
+.styled-table tbody tr:last-of-type {
+    border-bottom: none;
+}
+
+.styled-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* 6. Utility & Helper Classes */
+.text-center {
+    text-align: center;
+}
+
+.mt-1 { margin-top: 1rem; }
+.mt-2 { margin-top: 2rem; }
+.mb-1 { margin-bottom: 1rem; }
+.mb-2 { margin-bottom: 2rem; }
+
+/* 7. Animations & Hover Effects */
+.subtle-glow-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.subtle-glow-hover:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0, 80, 255, 0.3);
+}

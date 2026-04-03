@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if holiday %}Edit Holiday{% else %}Add Holiday{% endif %} - HR ADMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --sidebar-width: 260px;
+            --navbar-height: 70px;
+            --bg-color: #0B1120;
+            --sidebar-bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.6);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-cyan: #06b6d4;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-purple: #8b5cf6;
+        }
+        * { box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-primary); margin: 0; padding: 0; }
+        .layout-container { display: flex; min-height: 100vh; }
+        .sidebar { width: var(--sidebar-width); background: var(--sidebar-bg); border-right: 1px solid var(--card-border); position: fixed; top: 0; left: 0; height: 100vh; z-index: 50; overflow-y: auto; }
+        .sidebar-header { padding: 20px; border-bottom: 1px solid var(--card-border); }
+        .sidebar-brand { display: flex; align-items: center; gap: 12px; }
+        .brand-logo { width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald)); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; }
+        .brand-text { font-weight: 700; font-size: 16px; color: var(--text-primary); }
+        .brand-subtext { font-size: 11px; color: var(--text-secondary); }
+        .sidebar-section { padding: 16px 12px; }
+        .sidebar-section-title { font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--text-secondary); padding: 0 12px; margin-bottom: 8px; letter-spacing: 0.05em; }
+        .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: var(--text-secondary); text-decoration: none; margin-bottom: 4px; transition: all 0.2s ease; font-size: 14px; }
+        .nav-item:hover { background: rgba(255, 255, 255, 0.05); color: var(--text-primary); }
+        .nav-item.active { background: rgba(6, 182, 212, 0.15); color: var(--accent-cyan); border-left: 3px solid var(--accent-cyan); }
+        .nav-icon { width: 20px; text-align: center; }
+        .main-content { flex: 1; margin-left: var(--sidebar-width); background: var(--bg-color); }
+        .top-navbar { height: var(--navbar-height); background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(10px); border-bottom: 1px solid var(--card-border); display: flex; align-items: center; justify-content: space-between; padding: 0 32px; position: sticky; top: 0; z-index: 40; }
+        .navbar-left { display: flex; flex-direction: column; }
+        .navbar-title { font-size: 18px; font-weight: 600; color: var(--text-primary); }
+        .navbar-subtitle { font-size: 12px; color: var(--text-secondary); }
+        .navbar-right { display: flex; align-items: center; gap: 16px; }
+        .search-box { display: flex; align-items: center; gap: 8px; background: rgba(30, 41, 59, 0.8); border: 1px solid var(--card-border); border-radius: 8px; padding: 8px 12px; color: var(--text-secondary); font-size: 14px; width: 240px; }
+        .icon-btn { width: 36px; height: 36px; border-radius: 8px; background: rgba(30, 41, 59, 0.8); border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; color: var(--text-secondary); cursor: pointer; position: relative; transition: all 0.2s; }
+        .icon-btn:hover { background: rgba(255, 255, 255, 0.1); color: var(--text-primary); }
+        .notification-badge { position: absolute; top: -4px; right: -4px; width: 18px; height: 18px; background: var(--accent-red); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; color: white; }
+        .user-menu { display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: rgba(30, 41, 59, 0.8); border: 1px solid var(--card-border); border-radius: 8px; cursor: pointer; }
+        .user-avatar { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 12px; }
+        .user-name { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+        .content-area { padding: 24px 32px; }
+        .page-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
+        .page-header-left h1 { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+        .page-header-left p { font-size: 14px; color: var(--text-secondary); }
+        .btn-primary { display: flex; align-items: center; gap: 8px; padding: 10px 20px; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-emerald)); border: none; border-radius: 8px; color: white; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(6, 182, 212, 0.3); }
+        .btn-secondary { display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: rgba(30, 41, 59, 0.8); border: 1px solid var(--card-border); border-radius: 8px; color: var(--text-primary); font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); }
+        .form-container { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 24px; }
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; font-size: 12px; color: var(--text-secondary); font-weight: 600; margin-bottom: 8px; }
+        .form-input { width: 100%; padding: 12px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--card-border); border-radius: 8px; color: var(--text-primary); font-size: 14px; transition: all 0.2s; }
+        .form-input:focus { outline: none; border-color: var(--accent-cyan); background: rgba(255, 255, 255, 0.08); }
+        .form-select { width: 100%; padding: 12px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--card-border); border-radius: 8px; color: var(--text-primary); font-size: 14px; transition: all 0.2s; }
+        .form-select:focus { outline: none; border-color: var(--accent-cyan); background: rgba(255, 255, 255, 0.08); }
+        .form-textarea { width: 100%; padding: 12px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--card-border); border-radius: 8px; color: var(--text-primary); font-size: 14px; transition: all 0.2s; min-height: 120px; resize: vertical; }
+        .form-textarea:focus { outline: none; border-color: var(--accent-cyan); background: rgba(255, 255, 255, 0.08); }
+        .form-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .checkbox-group { display: flex; align-items: center; gap: 8px; }
+        .checkbox-input { width: 18px; height: 18px; accent-color: var(--accent-cyan); }
+        .form-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; }
+        .error-message { color: var(--accent-red); font-size: 12px; margin-top: 4px; }
+        .success-message { color: var(--accent-emerald); font-size: 12px; margin-top: 4px; }
+        @media (max-width: 768px) { 
+            .sidebar { transform: translateX(-100%); } 
+            .main-content { margin-left: 0; } 
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <div class="brand-logo"><i class="fas fa-users"></i></div>
+                    <div>
+                        <div class="brand-text">HR ADMS</div>
+                        <div class="brand-subtext">Admin Panel</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Main Menu</div>
+                <a href="{% url 'hr_dashboard' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="{% url 'hr_employees' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-users"></i></span>
+                    <span>Employees</span>
+                </a>
+                <a href="{% url 'hr_attendance' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-clock"></i></span>
+                    <span>Attendance</span>
+                </a>
+                <a href="{% url 'hr_leave_management' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-calendar-minus"></i></span>
+                    <span>Leave Requests</span>
+                </a>
+                <a href="{% url 'hr_shift_management' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-briefcase"></i></span>
+                    <span>Shift Management</span>
+                </a>
+                <a href="{% url 'hr_departments' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-sitemap"></i></span>
+                    <span>Departments</span>
+                </a>
+                <a href="{% url 'holiday_calendar' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-calendar-alt"></i></span>
+                    <span>Holiday Calendar</span>
+                </a>
+                <a href="{% url 'hr_announcements' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-bullhorn"></i></span>
+                    <span>Announcements</span>
+                </a>
+
+                <a href="{% url 'hr_reports' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-chart-bar"></i></span>
+                    <span>Reports</span>
+                </a>
+                <a href="{% url 'hr_audit_logs' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-shield-alt"></i></span>
+                    <span>Audit Logs</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">System</div>
+                <a href="{% url 'hr_settings' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-cog"></i></span>
+                    <span>Settings</span>
+                </a>
+                <a href="{% url 'logout' %}" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-sign-out-alt"></i></span>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <nav class="top-navbar">
+                <div class="navbar-left">
+                    <div class="navbar-title">{% if holiday %}Edit Holiday{% else %}Add Holiday{% endif %}</div>
+                    <div class="navbar-subtitle">{{ now|date:"l, F j, Y" }} — HR Administration System</div>
+                </div>
+                <div class="navbar-right">
+                    <div class="search-box"><i class="fas fa-search"></i><span>Search holidays...</span></div>
+                    <button class="icon-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">4</span>
+                    </button>
+                    <div class="user-menu">
+                        <div class="user-avatar">H</div>
+                        <span class="user-name">HR Admin</span>
+                        <i class="fas fa-chevron-down" style="font-size: 10px; color: var(--text-secondary);"></i>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="content-area">
+                <div class="page-header">
+                    <div class="page-header-left">
+                        <h1>{% if holiday %}Edit Holiday{% else %}Add Holiday{% endif %}</h1>
+                        <p>{% if holiday %}Update holiday details for {{ holiday.name }}{% else %}Create a new company holiday or observance{% endif %}</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <a href="{% url 'holiday_list' %}" class="btn-secondary">
+                            <i class="fas fa-list"></i> Holiday List
+                        </a>
+                        <a href="{% url 'holiday_calendar' %}" class="btn-secondary">
+                            <i class="fas fa-calendar-alt"></i> Calendar View
+                        </a>
+                    </div>
+                </div>
+
+                <div class="form-container">
+                    <form method="POST" id="holiday-form">
+                        {% csrf_token %}
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="id_name">Holiday Name</label>
+                                <input type="text" id="id_name" name="name" class="form-input" 
+                                       value="{% if holiday %}{{ holiday.name }}{% endif %}" 
+                                       placeholder="Enter holiday name" required>
+                                <div class="error-message" id="name-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="id_date">Date</label>
+                                <input type="date" id="id_date" name="date" class="form-input" 
+                                       value="{% if holiday %}{{ holiday.date|date:'Y-m-d' }}{% endif %}" required>
+                                <div class="error-message" id="date-error"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="id_holiday_type">Holiday Type</label>
+                                <select id="id_holiday_type" name="holiday_type" class="form-select" required>
+                                    <option value="">Select holiday type</option>
+                                    {% for type_choice in holiday_types %}
+                                        <option value="{{ type_choice.0 }}" {% if holiday and holiday.holiday_type == type_choice.0 %}selected{% endif %}>
+                                            {{ type_choice.1 }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                                <div class="error-message" id="type-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="id_description">Description</label>
+                                <textarea id="id_description" name="description" class="form-textarea" 
+                                          placeholder="Enter holiday description (optional)">{% if holiday %}{{ holiday.description }}{% endif %}</textarea>
+                                <div class="error-message" id="description-error"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Options</label>
+                                <div class="flex gap-8">
+                                    <div class="checkbox-group">
+                                        <input type="checkbox" id="id_is_recurring" name="is_recurring" class="checkbox-input" 
+                                               {% if holiday and holiday.is_recurring %}checked{% endif %}>
+                                        <label for="id_is_recurring" class="text-sm">Recurring Holiday</label>
+                                    </div>
+                                    {% if holiday %}
+                                    <div class="checkbox-group">
+                                        <input type="checkbox" id="id_is_active" name="is_active" class="checkbox-input" 
+                                               {% if holiday.is_active %}checked{% endif %}>
+                                        <label for="id_is_active" class="text-sm">Active</label>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <a href="{% url 'holiday_list' %}" class="btn-secondary">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i> {% if holiday %}Update Holiday{% else %}Create Holiday{% endif %}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('holiday-form');
+            const nameInput = document.getElementById('id_name');
+            const dateInput = document.getElementById('id_date');
+            const typeInput = document.getElementById('id_holiday_type');
+            const descriptionInput = document.getElementById('id_description');
+            
+            // Set minimum date to today
+            const today = new Date();
+            const todayString = today.toISOString().split('T')[0];
+            dateInput.min = todayString;
+
+            form.addEventListener('submit', function(e) {
+                let hasErrors = false;
+                
+                // Clear previous errors
+                document.getElementById('name-error').textContent = '';
+                document.getElementById('date-error').textContent = '';
+                document.getElementById('type-error').textContent = '';
+                document.getElementById('description-error').textContent = '';
+
+                // Validate name
+                if (!nameInput.value.trim()) {
+                    document.getElementById('name-error').textContent = 'Holiday name is required.';
+                    hasErrors = true;
+                }
+
+                // Validate date
+                if (!dateInput.value) {
+                    document.getElementById('date-error').textContent = 'Date is required.';
+                    hasErrors = true;
+                } else {
+                    const selectedDate = new Date(dateInput.value);
+                    if (selectedDate < new Date(todayString)) {
+                        document.getElementById('date-error').textContent = 'Date cannot be in the past.';
+                        hasErrors = true;
+                    }
+                }
+
+                // Validate type
+                if (!typeInput.value) {
+                    document.getElementById('type-error').textContent = 'Holiday type is required.';
+                    hasErrors = true;
+                }
+
+                if (hasErrors) {
+                    e.preventDefault();
+                }
+            });
+
+            // Real-time validation
+            nameInput.addEventListener('blur', function() {
+                if (!this.value.trim()) {
+                    document.getElementById('name-error').textContent = 'Holiday name is required.';
+                } else {
+                    document.getElementById('name-error').textContent = '';
+                }
+            });
+
+            dateInput.addEventListener('change', function() {
+                if (!this.value) {
+                    document.getElementById('date-error').textContent = 'Date is required.';
+                } else {
+                    const selectedDate = new Date(this.value);
+                    if (selectedDate < new Date(todayString)) {
+                        document.getElementById('date-error').textContent = 'Date cannot be in the past.';
+                    } else {
+                        document.getElementById('date-error').textContent = '';
+                    }
+                }
+            });
+
+            typeInput.addEventListener('change', function() {
+                if (!this.value) {
+                    document.getElementById('type-error').textContent = 'Holiday type is required.';
+                } else {
+                    document.getElementById('type-error').textContent = '';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Admin Dashboard - ADMS{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="mb-4">Admin Dashboard</h1>
+
+    <div class="row">
+        <!-- Total Employees -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="glass-card h-100 subtle-glow-hover">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-uppercase mb-1" style="color: var(--text-accent);">Total Employees</div>
+                            <div class="h5 mb-0 font-weight-bold">{{ total_employees }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-2x" style="color: var(--text-secondary);"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Present Today -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="glass-card h-100 subtle-glow-hover">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-uppercase mb-1" style="color: var(--text-accent);">Present Today</div>
+                            <div class="h5 mb-0 font-weight-bold">{{ present_today }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-user-check fa-2x" style="color: var(--text-secondary);"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Late Today -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="glass-card h-100 subtle-glow-hover">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-uppercase mb-1" style="color: var(--text-accent);">Late Today</div>
+                            <div class="h5 mb-0 font-weight-bold">{{ late_today }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-user-clock fa-2x" style="color: var(--text-secondary);"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Absent Today -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="glass-card h-100 subtle-glow-hover">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-uppercase mb-1" style="color: var(--text-accent);">Absent Today</div>
+                            <div class="h5 mb-0 font-weight-bold">{{ absent_today }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-user-times fa-2x" style="color: var(--text-secondary);"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="glass-table-container">
+                <h3 class="mb-3">Recent Attendance</h3>
+                <div class="table-responsive">
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Time In</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for record in recent_attendance %}
+                            <tr>
+                                <td>{{ record.employee.user.get_full_name|default:record.employee.user.username }}</td>
+                                <td>{{ record.date }}</td>
+                                <td>
+                                    <span class="badge 
+                                        {% if record.status == 'Present' %}bg-success
+                                        {% elif record.status == 'Late' %}bg-warning
+                                        {% else %}bg-danger
+                                        {% endif %}">
+                                        {{ record.status }}
+                                    </span>
+                                </td>
+                                <td>{{ record.timestamp|time:"H:i:s" }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center">No recent attendance records.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
